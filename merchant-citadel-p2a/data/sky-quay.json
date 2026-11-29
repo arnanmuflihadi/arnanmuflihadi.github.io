@@ -1,0 +1,1579 @@
+{
+ "version": "p3b-batch6",
+ "frame": "plan x east, n north; three (x, y=z_up, z=-n)",
+ "glb": "models/merchant-citadel-p3b6-skyquay.glb",
+ "pivots": {
+  "CRANE_SLEW": [
+   25.8,
+   -47.0,
+   4.6
+  ],
+  "CRANE_HOOK": [
+   35.95,
+   -47.0,
+   5.6499999999999995
+  ],
+  "WHEEL": [
+   22.6,
+   -47.0,
+   -1.07
+  ],
+  "BARGE": [
+   35.6,
+   -48.0,
+   -2.0
+  ]
+ },
+ "crane": {
+  "x": 25.8,
+  "n": -47.0,
+  "mast_top": 4.6,
+  "jib_len": 10.2,
+  "jib_back": 2.2,
+  "jib_rise": 1.3,
+  "wheel_x": 22.6,
+  "wheel_r": 1.75,
+  "wheel_w": 1.2
+ },
+ "barge": {
+  "x": 35.6,
+  "n": -48.0,
+  "deck": -2.0,
+  "L": 20.0,
+  "B": 6.4,
+  "env_h": 14.0,
+  "env_L": 24.0,
+  "env_r": 4.2
+ },
+ "berth": {
+  "x": 5.0,
+  "n": -52.0,
+  "r0": 10.5,
+  "r1": 11.2
+ },
+ "hide_island_props": {
+  "rule": "quay_props and prop_solids with n < -27 (the batch 1 quay dressing; the two court lamps at n -24.5 stay)",
+  "n_below": -27.0
+ },
+ "obstacles": [
+  {
+   "src": "SQ:SQ-01",
+   "x": -14.0,
+   "n": -33.0,
+   "w": 8.3,
+   "d": 6.3,
+   "h": 6.5,
+   "group": "wall"
+  },
+  {
+   "src": "SQ:SQ-02",
+   "x": -14.7,
+   "n": -50.0,
+   "w": 8.3,
+   "d": 14.3,
+   "h": 6.5,
+   "group": "wall"
+  },
+  {
+   "src": "SQ:SQ-03",
+   "x": 5.0,
+   "n": -70.0,
+   "w": 4.3,
+   "d": 4.3,
+   "h": 9.0,
+   "group": "wall"
+  },
+  {
+   "src": "SQ:SQ-05-post",
+   "x": 18.6,
+   "n": -62.5,
+   "w": 0.4,
+   "d": 0.4,
+   "h": 3.0,
+   "group": "post"
+  },
+  {
+   "src": "SQ:SQ-05-post",
+   "x": 26.6,
+   "n": -62.5,
+   "w": 0.4,
+   "d": 0.4,
+   "h": 3.0,
+   "group": "post"
+  },
+  {
+   "src": "SQ:SQ-05-post",
+   "x": 26.6,
+   "n": -56.5,
+   "w": 0.4,
+   "d": 0.4,
+   "h": 3.0,
+   "group": "post"
+  },
+  {
+   "src": "SQ:SQ-05-post",
+   "x": 18.6,
+   "n": -56.5,
+   "w": 0.4,
+   "d": 0.4,
+   "h": 3.0,
+   "group": "post"
+  },
+  {
+   "src": "SQ:SQ-05-post",
+   "x": 22.6,
+   "n": -62.5,
+   "w": 0.4,
+   "d": 0.4,
+   "h": 3.0,
+   "group": "post"
+  },
+  {
+   "src": "SQ:SQ-05-post",
+   "x": 22.6,
+   "n": -56.5,
+   "w": 0.4,
+   "d": 0.4,
+   "h": 3.0,
+   "group": "post"
+  },
+  {
+   "src": "SQ:SQ-04-pedestal",
+   "x": 25.8,
+   "n": -47.0,
+   "w": 3.0,
+   "d": 3.0,
+   "h": 6.0,
+   "group": "wall"
+  },
+  {
+   "src": "SQ:SQ-04-treadwheel",
+   "x": 22.6,
+   "n": -47.0,
+   "w": 1.5,
+   "d": 3.7,
+   "h": 3.6,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:threshold pier W",
+   "x": -9.6,
+   "n": -37.2,
+   "w": 1.3,
+   "d": 1.3,
+   "h": 3.2,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:threshold pier E",
+   "x": 9.6,
+   "n": -37.2,
+   "w": 1.3,
+   "d": 1.3,
+   "h": 3.2,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:map board",
+   "x": -11.6,
+   "n": -38.7,
+   "w": 1.5,
+   "d": 0.3,
+   "h": 1.9,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:inspection table",
+   "x": -16.0,
+   "n": -37.95,
+   "w": 3.5,
+   "d": 1.2,
+   "h": 1.2,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:lane crates N",
+   "x": -9.9,
+   "n": -46.5,
+   "w": 1.0,
+   "d": 2.0,
+   "h": 1.8,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:lane crates S",
+   "x": -9.9,
+   "n": -54.5,
+   "w": 1.0,
+   "d": 2.0,
+   "h": 1.8,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:lane barrels",
+   "x": -9.85,
+   "n": -49.6,
+   "w": 0.9,
+   "d": 3.0,
+   "h": 0.95,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:lane cart",
+   "x": -9.2,
+   "n": -62.4,
+   "w": 2.1,
+   "d": 4.2,
+   "h": 1.6,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:yard block A",
+   "x": 18.92,
+   "n": -42.08,
+   "w": 2.8,
+   "d": 2.0,
+   "h": 1.8,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:yard barrels",
+   "x": 21.45,
+   "n": -41.6,
+   "w": 1.3,
+   "d": 1.5,
+   "h": 1.8,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:yard block B",
+   "x": 18.92,
+   "n": -51.56,
+   "w": 2.8,
+   "d": 2.9,
+   "h": 1.8,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:yard wagon",
+   "x": 19.6,
+   "n": -38.4,
+   "w": 2.4,
+   "d": 4.2,
+   "h": 1.6,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:yard stall cart",
+   "x": 25.8,
+   "n": -38.0,
+   "w": 1.2,
+   "d": 3.1,
+   "h": 2.6,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:shed racks",
+   "x": 21.1,
+   "n": -61.6,
+   "w": 3.0,
+   "d": 0.9,
+   "h": 1.6,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:shed table",
+   "x": 25.7,
+   "n": -59.6,
+   "w": 1.2,
+   "d": 2.9,
+   "h": 1.2,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:shed sacks+crates",
+   "x": 21.2,
+   "n": -57.9,
+   "w": 3.0,
+   "d": 1.4,
+   "h": 1.8,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:berth lamp",
+   "x": -3.4000000000000004,
+   "n": -43.6,
+   "w": 0.35,
+   "d": 0.35,
+   "h": 3.4,
+   "group": "post"
+  },
+  {
+   "src": "SQ:berth lamp",
+   "x": 13.4,
+   "n": -43.6,
+   "w": 0.35,
+   "d": 0.35,
+   "h": 3.4,
+   "group": "post"
+  },
+  {
+   "src": "SQ:berth lamp",
+   "x": -3.4000000000000004,
+   "n": -60.4,
+   "w": 0.35,
+   "d": 0.35,
+   "h": 3.4,
+   "group": "post"
+  },
+  {
+   "src": "SQ:berth lamp",
+   "x": 13.4,
+   "n": -60.4,
+   "w": 0.35,
+   "d": 0.35,
+   "h": 3.4,
+   "group": "post"
+  },
+  {
+   "src": "SQ:bollard",
+   "x": 27.5,
+   "n": -40.6,
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.85,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:bollard",
+   "x": 27.4,
+   "n": -56.6,
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.85,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:bollard",
+   "x": 27.6,
+   "n": -49.6,
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.85,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:bollard",
+   "x": 27.6,
+   "n": -53.4,
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.85,
+   "group": "prop"
+  },
+  {
+   "src": "SQ:bench",
+   "x": 0.8,
+   "n": -74.6,
+   "w": 2.8,
+   "d": 0.6,
+   "h": 0.55,
+   "group": "prop",
+   "rot": -0.31416
+  },
+  {
+   "src": "SQ:bench",
+   "x": 9.4,
+   "n": -74.6,
+   "w": 2.8,
+   "d": 0.6,
+   "h": 0.55,
+   "group": "prop",
+   "rot": 0.31416
+  },
+  {
+   "src": "SQ:rail",
+   "x": -18.75,
+   "n": -38.6,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": -18.75,
+   "n": -40.6,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": -18.75,
+   "n": -42.6,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": -18.0,
+   "n": -58.289,
+   "w": 1.861,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -1.29883
+  },
+  {
+   "src": "SQ:rail",
+   "x": -17.75,
+   "n": -60.186,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": -17.5,
+   "n": -62.082,
+   "w": 1.861,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -1.29883
+  },
+  {
+   "src": "SQ:rail",
+   "x": -16.939,
+   "n": -63.85,
+   "w": 1.85,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -1.22831
+  },
+  {
+   "src": "SQ:rail",
+   "x": -15.922,
+   "n": -65.428,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.7854
+  },
+  {
+   "src": "SQ:rail",
+   "x": -14.507,
+   "n": -66.843,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.7854
+  },
+  {
+   "src": "SQ:rail",
+   "x": -13.093,
+   "n": -68.257,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.7854
+  },
+  {
+   "src": "SQ:rail",
+   "x": -11.856,
+   "n": -69.744,
+   "w": 1.887,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.97388
+  },
+  {
+   "src": "SQ:rail",
+   "x": -10.788,
+   "n": -71.302,
+   "w": 1.89,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.96562
+  },
+  {
+   "src": "SQ:rail",
+   "x": -9.727,
+   "n": -72.863,
+   "w": 1.884,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.98216
+  },
+  {
+   "src": "SQ:rail",
+   "x": -8.497,
+   "n": -74.353,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.7854
+  },
+  {
+   "src": "SQ:rail",
+   "x": -7.083,
+   "n": -75.767,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.7854
+  },
+  {
+   "src": "SQ:rail",
+   "x": -5.498,
+   "n": -76.945,
+   "w": 1.992,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.49186
+  },
+  {
+   "src": "SQ:rail",
+   "x": -3.759,
+   "n": -77.651,
+   "w": 1.786,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.26728
+  },
+  {
+   "src": "SQ:rail",
+   "x": -1.899,
+   "n": -77.868,
+   "w": 1.996,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.01843
+  },
+  {
+   "src": "SQ:rail",
+   "x": 0.098,
+   "n": -77.85,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.0
+  },
+  {
+   "src": "SQ:rail",
+   "x": 2.098,
+   "n": -77.85,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.0
+  },
+  {
+   "src": "SQ:rail",
+   "x": 4.098,
+   "n": -77.85,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.0
+  },
+  {
+   "src": "SQ:rail",
+   "x": 6.098,
+   "n": -77.85,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.0
+  },
+  {
+   "src": "SQ:rail",
+   "x": 8.098,
+   "n": -77.85,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.0
+  },
+  {
+   "src": "SQ:rail",
+   "x": 10.098,
+   "n": -77.85,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.0
+  },
+  {
+   "src": "SQ:rail",
+   "x": 12.093,
+   "n": -77.892,
+   "w": 1.991,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": -0.04244
+  },
+  {
+   "src": "SQ:rail",
+   "x": 14.008,
+   "n": -77.723,
+   "w": 1.889,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.22629
+  },
+  {
+   "src": "SQ:rail",
+   "x": 15.722,
+   "n": -76.923,
+   "w": 1.974,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.63775
+  },
+  {
+   "src": "SQ:rail",
+   "x": 17.222,
+   "n": -75.628,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.7854
+  },
+  {
+   "src": "SQ:rail",
+   "x": 18.648,
+   "n": -74.231,
+   "w": 1.994,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.76449
+  },
+  {
+   "src": "SQ:rail",
+   "x": 20.167,
+   "n": -72.962,
+   "w": 1.974,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.62675
+  },
+  {
+   "src": "SQ:rail",
+   "x": 21.758,
+   "n": -71.792,
+   "w": 1.974,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.64198
+  },
+  {
+   "src": "SQ:rail",
+   "x": 23.1,
+   "n": -70.45,
+   "w": 1.863,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.93743
+  },
+  {
+   "src": "SQ:rail",
+   "x": 24.181,
+   "n": -68.919,
+   "w": 1.887,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 0.97388
+  },
+  {
+   "src": "SQ:rail",
+   "x": 25.065,
+   "n": -67.285,
+   "w": 1.848,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.1781
+  },
+  {
+   "src": "SQ:rail",
+   "x": 25.834,
+   "n": -65.603,
+   "w": 1.853,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.10559
+  },
+  {
+   "src": "SQ:rail",
+   "x": 26.542,
+   "n": -63.896,
+   "w": 1.853,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.2506
+  },
+  {
+   "src": "SQ:rail",
+   "x": 27.042,
+   "n": -62.103,
+   "w": 1.874,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.3465
+  },
+  {
+   "src": "SQ:rail",
+   "x": 27.5,
+   "n": -60.293,
+   "w": 1.861,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.29883
+  },
+  {
+   "src": "SQ:rail",
+   "x": 27.75,
+   "n": -58.397,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 27.75,
+   "n": -56.397,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.0,
+   "n": -54.5,
+   "w": 1.861,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.29883
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.25,
+   "n": -52.604,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.25,
+   "n": -48.604,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.25,
+   "n": -46.604,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.25,
+   "n": -44.604,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.25,
+   "n": -42.604,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.25,
+   "n": -40.604,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.25,
+   "n": -38.604,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.25,
+   "n": -36.604,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.25,
+   "n": -34.604,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.25,
+   "n": -32.604,
+   "w": 2.0,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.5708
+  },
+  {
+   "src": "SQ:rail",
+   "x": 28.0,
+   "n": -30.707,
+   "w": 1.861,
+   "d": 0.18,
+   "h": 1.1,
+   "group": "prop",
+   "rot": 1.84276
+  },
+  {
+   "src": "SQ:gangway gate",
+   "x": 28.25,
+   "n": -51.5,
+   "w": 0.2,
+   "d": 2.400000000000003,
+   "h": 1.1,
+   "group": "prop"
+  }
+ ],
+ "rails": [
+  {
+   "x": -18.75,
+   "n": -38.6,
+   "len": 2.0,
+   "rot": -1.5708
+  },
+  {
+   "x": -18.75,
+   "n": -40.6,
+   "len": 2.0,
+   "rot": -1.5708
+  },
+  {
+   "x": -18.75,
+   "n": -42.6,
+   "len": 2.0,
+   "rot": -1.5708
+  },
+  {
+   "x": -18.0,
+   "n": -58.289,
+   "len": 1.861,
+   "rot": -1.29883
+  },
+  {
+   "x": -17.75,
+   "n": -60.186,
+   "len": 2.0,
+   "rot": -1.5708
+  },
+  {
+   "x": -17.5,
+   "n": -62.082,
+   "len": 1.861,
+   "rot": -1.29883
+  },
+  {
+   "x": -16.939,
+   "n": -63.85,
+   "len": 1.85,
+   "rot": -1.22831
+  },
+  {
+   "x": -15.922,
+   "n": -65.428,
+   "len": 2.0,
+   "rot": -0.7854
+  },
+  {
+   "x": -14.507,
+   "n": -66.843,
+   "len": 2.0,
+   "rot": -0.7854
+  },
+  {
+   "x": -13.093,
+   "n": -68.257,
+   "len": 2.0,
+   "rot": -0.7854
+  },
+  {
+   "x": -11.856,
+   "n": -69.744,
+   "len": 1.887,
+   "rot": -0.97388
+  },
+  {
+   "x": -10.788,
+   "n": -71.302,
+   "len": 1.89,
+   "rot": -0.96562
+  },
+  {
+   "x": -9.727,
+   "n": -72.863,
+   "len": 1.884,
+   "rot": -0.98216
+  },
+  {
+   "x": -8.497,
+   "n": -74.353,
+   "len": 2.0,
+   "rot": -0.7854
+  },
+  {
+   "x": -7.083,
+   "n": -75.767,
+   "len": 2.0,
+   "rot": -0.7854
+  },
+  {
+   "x": -5.498,
+   "n": -76.945,
+   "len": 1.992,
+   "rot": -0.49186
+  },
+  {
+   "x": -3.759,
+   "n": -77.651,
+   "len": 1.786,
+   "rot": -0.26728
+  },
+  {
+   "x": -1.899,
+   "n": -77.868,
+   "len": 1.996,
+   "rot": 0.01843
+  },
+  {
+   "x": 0.098,
+   "n": -77.85,
+   "len": 2.0,
+   "rot": 0.0
+  },
+  {
+   "x": 2.098,
+   "n": -77.85,
+   "len": 2.0,
+   "rot": 0.0
+  },
+  {
+   "x": 4.098,
+   "n": -77.85,
+   "len": 2.0,
+   "rot": 0.0
+  },
+  {
+   "x": 6.098,
+   "n": -77.85,
+   "len": 2.0,
+   "rot": 0.0
+  },
+  {
+   "x": 8.098,
+   "n": -77.85,
+   "len": 2.0,
+   "rot": 0.0
+  },
+  {
+   "x": 10.098,
+   "n": -77.85,
+   "len": 2.0,
+   "rot": 0.0
+  },
+  {
+   "x": 12.093,
+   "n": -77.892,
+   "len": 1.991,
+   "rot": -0.04244
+  },
+  {
+   "x": 14.008,
+   "n": -77.723,
+   "len": 1.889,
+   "rot": 0.22629
+  },
+  {
+   "x": 15.722,
+   "n": -76.923,
+   "len": 1.974,
+   "rot": 0.63775
+  },
+  {
+   "x": 17.222,
+   "n": -75.628,
+   "len": 2.0,
+   "rot": 0.7854
+  },
+  {
+   "x": 18.648,
+   "n": -74.231,
+   "len": 1.994,
+   "rot": 0.76449
+  },
+  {
+   "x": 20.167,
+   "n": -72.962,
+   "len": 1.974,
+   "rot": 0.62675
+  },
+  {
+   "x": 21.758,
+   "n": -71.792,
+   "len": 1.974,
+   "rot": 0.64198
+  },
+  {
+   "x": 23.1,
+   "n": -70.45,
+   "len": 1.863,
+   "rot": 0.93743
+  },
+  {
+   "x": 24.181,
+   "n": -68.919,
+   "len": 1.887,
+   "rot": 0.97388
+  },
+  {
+   "x": 25.065,
+   "n": -67.285,
+   "len": 1.848,
+   "rot": 1.1781
+  },
+  {
+   "x": 25.834,
+   "n": -65.603,
+   "len": 1.853,
+   "rot": 1.10559
+  },
+  {
+   "x": 26.542,
+   "n": -63.896,
+   "len": 1.853,
+   "rot": 1.2506
+  },
+  {
+   "x": 27.042,
+   "n": -62.103,
+   "len": 1.874,
+   "rot": 1.3465
+  },
+  {
+   "x": 27.5,
+   "n": -60.293,
+   "len": 1.861,
+   "rot": 1.29883
+  },
+  {
+   "x": 27.75,
+   "n": -58.397,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 27.75,
+   "n": -56.397,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.0,
+   "n": -54.5,
+   "len": 1.861,
+   "rot": 1.29883
+  },
+  {
+   "x": 28.25,
+   "n": -52.604,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.25,
+   "n": -48.604,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.25,
+   "n": -46.604,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.25,
+   "n": -44.604,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.25,
+   "n": -42.604,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.25,
+   "n": -40.604,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.25,
+   "n": -38.604,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.25,
+   "n": -36.604,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.25,
+   "n": -34.604,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.25,
+   "n": -32.604,
+   "len": 2.0,
+   "rot": 1.5708
+  },
+  {
+   "x": 28.0,
+   "n": -30.707,
+   "len": 1.861,
+   "rot": 1.84276
+  }
+ ],
+ "inventory": [
+  {
+   "id": "SQ-01",
+   "name": "Quay Office & Weighhouse",
+   "role": "administration: harbourmaster, weighing, arrival inspection",
+   "archetype": "SQ01",
+   "x": -14.0,
+   "n": -33.0,
+   "rot_deg": 0,
+   "footprint_m": [
+    8,
+    6
+   ],
+   "storeys": 2
+  },
+  {
+   "id": "SQ-02",
+   "name": "Bonded Transit Store",
+   "role": "transit storage: goods held between the berth and the town",
+   "archetype": "SQ02",
+   "x": -14.7,
+   "n": -50.0,
+   "rot_deg": 90,
+   "footprint_m": [
+    14,
+    8
+   ],
+   "storeys": 2
+  },
+  {
+   "id": "SQ-03",
+   "name": "Prow Mooring Tower",
+   "role": "landmark: mooring signal tower and prow lookout",
+   "archetype": "SQ03",
+   "x": 5.0,
+   "n": -70.0,
+   "rot_deg": 0,
+   "footprint_m": [
+    4,
+    4
+   ],
+   "storeys": 3
+  },
+  {
+   "id": "SQ-05",
+   "name": "Porters' Cargo Shed",
+   "role": "cargo handling: covered packing and sorting floor",
+   "archetype": "SQ05",
+   "x": 22.6,
+   "n": -59.5,
+   "rot_deg": 0,
+   "footprint_m": [
+    8,
+    6
+   ],
+   "storeys": 1
+  },
+  {
+   "id": "SQ-04",
+   "name": "Treadwheel Cargo Crane",
+   "role": "cargo handling: lifts goods between the moored barge and the yard",
+   "x": 25.8,
+   "n": -47.0,
+   "custom": true
+  },
+  {
+   "id": "SQ-06",
+   "name": "Moored sky-barge (static, decorative)",
+   "role": "storytelling: a cargo craft tied up at the east flank; no flight, no boarding",
+   "x": 35.6,
+   "n": -48.0,
+   "custom": true
+  },
+  {
+   "id": "SQ-07",
+   "name": "Arrival threshold piers",
+   "role": "arrival: frames the ramp to Arrival Court",
+   "x": 0,
+   "n": -37.2,
+   "custom": true
+  },
+  {
+   "id": "SQ-08",
+   "name": "Rim rails, gangway gate, mooring lines",
+   "role": "edge safety and mooring edge",
+   "custom": false
+  }
+ ],
+ "triangles": {
+  "SQ_ARCH": 118844,
+  "SQ_PROPS": 104076,
+  "SQ_CRANE_SLEW": 248,
+  "SQ_CRANE_HOOK": 3232,
+  "SQ_WHEEL": 1092,
+  "SQ_BARGE": 13532
+ },
+ "materials": {
+  "MI_WoodTrim": [
+   "SQ_ARCH"
+  ],
+  "MI_Plaster": [
+   "SQ_ARCH"
+  ],
+  "MI_UnevenBrick": [
+   "SQ_ARCH",
+   "SQ_PROPS"
+  ],
+  "MI_WoodTrim_Wear": [
+   "SQ_ARCH",
+   "SQ_PROPS"
+  ],
+  "MI_MetalOrnaments": [
+   "SQ_ARCH"
+  ],
+  "MI_WindowGlass": [
+   "SQ_ARCH"
+  ],
+  "MI_Brick": [
+   "SQ_ARCH"
+  ],
+  "MI_RockTrim": [
+   "SQ_ARCH"
+  ],
+  "MI_RoundTiles": [
+   "SQ_ARCH"
+  ],
+  "TMP_interior_core": [
+   "SQ_ARCH"
+  ],
+  "MI_Trim_Metal": [
+   "SQ_ARCH",
+   "SQ_PROPS",
+   "SQ_CRANE_HOOK",
+   "SQ_BARGE"
+  ],
+  "CUS_sign_iron": [
+   "SQ_ARCH",
+   "SQ_PROPS",
+   "SQ_CRANE_SLEW",
+   "SQ_CRANE_HOOK",
+   "SQ_WHEEL",
+   "SQ_BARGE"
+  ],
+  "CUS_guild_gold": [
+   "SQ_ARCH",
+   "SQ_PROPS"
+  ],
+  "CUS_cloth_burgundy": [
+   "SQ_ARCH",
+   "SQ_BARGE"
+  ],
+  "CUS_cloth_cream": [
+   "SQ_ARCH",
+   "SQ_BARGE"
+  ],
+  "CUS_sign_timber": [
+   "SQ_ARCH",
+   "SQ_PROPS",
+   "SQ_CRANE_SLEW",
+   "SQ_WHEEL",
+   "SQ_BARGE"
+  ],
+  "MI_Trim_Furniture": [
+   "SQ_ARCH",
+   "SQ_PROPS",
+   "SQ_CRANE_HOOK",
+   "SQ_BARGE"
+  ],
+  "MI_Banner@burgundy": [
+   "SQ_ARCH",
+   "SQ_PROPS",
+   "SQ_BARGE"
+  ],
+  "CUS_rope": [
+   "SQ_ARCH",
+   "SQ_CRANE_SLEW",
+   "SQ_CRANE_HOOK",
+   "SQ_BARGE"
+  ],
+  "MI_Banner@blue": [
+   "SQ_ARCH"
+  ],
+  "CUS_pave_gold": [
+   "SQ_ARCH"
+  ],
+  "CUS_pave_burgundy": [
+   "SQ_ARCH"
+  ],
+  "CUS_SQ_deck": [
+   "SQ_ARCH",
+   "SQ_WHEEL",
+   "SQ_BARGE"
+  ],
+  "CUS_SQ_hull": [
+   "SQ_ARCH",
+   "SQ_BARGE"
+  ],
+  "CUS_SQ_berth": [
+   "SQ_ARCH"
+  ],
+  "CUS_SQ_stone_dark": [
+   "SQ_ARCH",
+   "SQ_PROPS",
+   "SQ_CRANE_SLEW"
+  ],
+  "CUS_parchment": [
+   "SQ_PROPS"
+  ],
+  "CUS_guild_burgundy": [
+   "SQ_PROPS"
+  ],
+  "CUS_guild_blue": [
+   "SQ_PROPS"
+  ],
+  "MI_Trim_Props_Vertex": [
+   "SQ_PROPS"
+  ],
+  "MI_Trim_Cloth": [
+   "SQ_PROPS"
+  ],
+  "MI_Banner": [
+   "SQ_PROPS"
+  ],
+  "CUS_cloth_blue": [
+   "SQ_BARGE"
+  ],
+  "CUS_SQ_hatch": [
+   "SQ_BARGE"
+  ]
+ },
+ "lib": {
+  "instances": 335,
+  "unique_assets": 49,
+  "unique_downloaded_models": 38,
+  "material_variant_ids": 2,
+  "custom_ids": 10,
+  "triangles": 235240,
+  "triangles_custom": 2108,
+  "usage": {
+   "CUS-AssayBalance": 1,
+   "CUS-Awning_burgundy": 1,
+   "CUS-Hoist": 1,
+   "CUS-MapBoard": 1,
+   "CUS-PavingSeal": 1,
+   "CUS-SQ_Bollard": 4,
+   "CUS-SQ_Flagpole": 1,
+   "CUS-SQ_LampPost": 4,
+   "CUS-SQ_MooringArm": 1,
+   "CUS-SQ_Pier": 2,
+   "FP-Bag": 6,
+   "FP-Banner_1@blue": 2,
+   "FP-Banner_1@burgundy": 5,
+   "FP-Barrel": 11,
+   "FP-Barrel_Holder": 2,
+   "FP-Bench": 2,
+   "FP-Chain_Coil": 1,
+   "FP-Crate_Metal": 2,
+   "FP-Crate_Wooden": 34,
+   "FP-Lantern_Wall": 11,
+   "FP-Pouch_Large": 2,
+   "FP-Rope_1": 1,
+   "FP-Rope_2": 2,
+   "FP-Stall_Cart_Empty": 1,
+   "FP-Table_Large": 2,
+   "MV-Balcony_Simple_Straight": 2,
+   "MV-Corner_ExteriorWide_Wood": 18,
+   "MV-Corner_Exterior_Brick": 16,
+   "MV-Door_1_Flat": 1,
+   "MV-Door_8_Round": 6,
+   "MV-Prop_Wagon": 2,
+   "MV-Prop_WoodenFence_Single": 52,
+   "MV-Roof_Front_Brick6": 2,
+   "MV-Roof_Front_Brick8": 2,
+   "MV-Roof_RoundTiles_6x8": 2,
+   "MV-Roof_RoundTiles_8x14": 1,
+   "MV-Roof_Tower_RoundTiles": 1,
+   "MV-Wall_Plaster_Door_Flat": 1,
+   "MV-Wall_Plaster_Straight": 8,
+   "MV-Wall_Plaster_Window_Thin_Round": 12,
+   "MV-Wall_Plaster_Window_Wide_Flat": 9,
+   "MV-Wall_Plaster_WoodGrid": 14,
+   "MV-Wall_UnevenBrick_Door_Round": 6,
+   "MV-Wall_UnevenBrick_Straight": 34,
+   "MV-Wall_UnevenBrick_Window_Wide_Flat": 8,
+   "MV-Wall_UnevenBrick_Window_Wide_Round": 4,
+   "MV-Window_Thin_Round1": 12,
+   "MV-Window_Wide_Flat1": 17,
+   "MV-Window_Wide_Round1": 4
+  },
+  "tris_each": {
+   "MV-Wall_UnevenBrick_Straight": 56,
+   "MV-Wall_UnevenBrick_Door_Round": 136,
+   "MV-Door_8_Round": 1142,
+   "MV-Wall_UnevenBrick_Window_Wide_Flat": 88,
+   "MV-Window_Wide_Flat1": 160,
+   "MV-Wall_Plaster_WoodGrid": 248,
+   "MV-Wall_Plaster_Window_Wide_Flat": 96,
+   "MV-Wall_Plaster_Straight": 86,
+   "MV-Wall_Plaster_Window_Thin_Round": 166,
+   "MV-Window_Thin_Round1": 418,
+   "MV-Corner_Exterior_Brick": 3102,
+   "MV-Corner_ExteriorWide_Wood": 36,
+   "MV-Roof_RoundTiles_6x8": 3796,
+   "MV-Roof_Front_Brick6": 328,
+   "FP-Lantern_Wall": 2822,
+   "CUS-AssayBalance": 192,
+   "CUS-Awning_burgundy": 48,
+   "FP-Banner_1@burgundy": 448,
+   "MV-Wall_Plaster_Door_Flat": 92,
+   "MV-Door_1_Flat": 314,
+   "MV-Roof_RoundTiles_8x14": 5484,
+   "MV-Roof_Front_Brick8": 364,
+   "CUS-Hoist": 124,
+   "FP-Banner_1@blue": 448,
+   "MV-Wall_UnevenBrick_Window_Wide_Round": 116,
+   "MV-Window_Wide_Round1": 354,
+   "MV-Roof_Tower_RoundTiles": 4024,
+   "MV-Balcony_Simple_Straight": 1120,
+   "CUS-SQ_MooringArm": 224,
+   "CUS-SQ_Flagpole": 58,
+   "CUS-SQ_Pier": 72,
+   "CUS-MapBoard": 284,
+   "FP-Table_Large": 986,
+   "FP-Crate_Wooden": 1576,
+   "FP-Pouch_Large": 730,
+   "FP-Bag": 858,
+   "FP-Barrel": 824,
+   "MV-Prop_Wagon": 1672,
+   "FP-Crate_Metal": 2738,
+   "FP-Stall_Cart_Empty": 3936,
+   "FP-Rope_2": 1460,
+   "FP-Rope_1": 1748,
+   "FP-Chain_Coil": 3744,
+   "FP-Barrel_Holder": 2676,
+   "CUS-SQ_LampPost": 36,
+   "FP-Bench": 404,
+   "CUS-SQ_Bollard": 156,
+   "CUS-PavingSeal": 266,
+   "MV-Prop_WoodenFence_Single": 40
+  }
+ }
+}

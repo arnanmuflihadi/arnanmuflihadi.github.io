@@ -1,0 +1,146 @@
+--- wildlife.js
++++ wildlife.js
+@@ -329,6 +329,9 @@
+   function settlePrey(a, point, visible = true) {
+     clearGrazingPose(a);
+     restoreCoat(a);
++    a.fed = false;
++    a.generation = (a.generation || 0) + 1;
++    a.mixer.stopAllAction(); a.cur = null;
+     a.root.scale.setScalar(1);
+     a.pos.set(point.x, heightAt(point.x, point.z), point.z);
+     a.root.rotation.set(0, a.yaw, 0);
+@@ -339,7 +342,7 @@
+     play(a, 'idle');
+     setBlob(a);
+   }
+-  function respawnPoint(a, player, camera) {
++  function respawnPoint(a, player, camera, manual = false) {
+     const {x, z} = a.home;
+     curM = a.spec.m;
+     for (const distance of [0, 1.8, 3.2, 4.6]) {
+@@ -347,9 +350,11 @@
+       for (let i = 0; i < count; i++) {
+         const angle = a.phase + i * TAU / count;
+         const sx = x + Math.cos(angle) * distance, sz = z + Math.sin(angle) * distance;
+-        if (Math.hypot(sx - camera.x, sz - camera.z) <= 145 || Math.hypot(sx - player.x, sz - player.z) <= 40) continue;
++        if (manual && hunting.playerPosition && Math.hypot(sx - hunting.playerPosition.x, sz - hunting.playerPosition.z) < 1.5) continue;
++        if (!manual && (Math.hypot(sx - camera.x, sz - camera.z) <= 145 || Math.hypot(sx - player.x, sz - player.z) <= 40)) continue;
++        if (hunting.dragonPosition && Math.hypot(sx - hunting.dragonPosition.x, sz - hunting.dragonPosition.z) < 6.2 && Math.abs(heightAt(sx, sz) - hunting.dragonPosition.y) < 6) continue;
+         if (!groundOk(sx, sz) || !lineOk(x, z, sx, sz)) continue;
+-        if (agents.every(other => other === a || !hunting.alive(other) || Math.hypot(other.pos.x - sx, other.pos.z - sz) > 1.1)) {
++        if (agents.every(other => other === a || other.state === 'RESPAWN_PENDING' || Math.abs(other.pos.y - heightAt(sx, sz)) > 3 || Math.hypot(other.pos.x - sx, other.pos.z - sz) > Math.max(1.1, a.spec.m + (other.spec.m || 0)))) {
+           return {x: sx, z: sz};
+         }
+       }
+@@ -357,6 +362,8 @@
+     return null;
+   }
+   function resetWildlife(a) {
++    a.fed = false;
++    a.generation = (a.generation || 0) + 1;
+     const saved = a.spawnState;
+     clearGrazingPose(a);
+     restoreCoat(a);
+@@ -378,8 +385,16 @@
+   const hunting = predators ? {
+     agents,
+     alive: a => !['CAPTURED', 'DYING', 'DEAD', 'RESPAWN_PENDING'].includes(a.state),
++    capability(a) {
++      if (a.group !== 'ground') return null;
++      if (a.state === 'DEAD' && !a.fed && ['Cow', 'Sheep', 'Llama', 'Pig'].includes(a.sp)) return 'carcass';
++      if (!a.spec.preyEligible) return null;
++      if (a.sp === 'Chick' && a.preyHeight <= .30 && a.preyWidth <= .45) return 'small';
++      if (a.sp === 'Lamb' && a.preyHeight <= .76 && a.preyWidth <= .85) return 'medium';
++      return null;
++    },
+     eligible(a) {
+-      if (!(this.alive(a) || a.state === 'DEAD') || a.group !== 'ground') return false;
++      if (!(this.alive(a) || a.state === 'DEAD') || !this.capability(a)) return false;
+       curM = a.spec.m;
+       return groundOk(a.pos.x, a.pos.z);
+     },
+@@ -441,12 +456,22 @@
+       let count = 0;
+       for (const a of agents) {
+         if (!['DYING', 'DEAD', 'RESPAWN_PENDING'].includes(a.state)) continue;
+-        resetWildlife(a);
++        if (a.group === 'ground') {
++          const spot = respawnPoint(a, null, null, true);
++          if (!spot) continue;
++          settlePrey(a, spot);
++        } else resetWildlife(a);
+         a.log.push('RESPAWNED');
+         count++;
+       }
+       return count;
+     },
++    finishGroundMeal(a) {
++      if (a.state !== 'CAPTURED' || !a.capturedDead || a.fed) return false;
++      this.release(a);
++      a.fed = true;
++      return true;
++    },
+     consume(a) {
+       if (a.state !== 'CAPTURED') return false;
+       setState(a, 'CONSUMED');
+@@ -465,6 +490,7 @@
+     const t0 = performance.now(); frame++; stats.simulated = 0; stats.mixers = 0; stats.visible = 0; const px = player.x, pz = player.z;
+     for (const a of agents) {
+       if (hunting) {
++        hunting.playerPosition = player;
+         a.disturbCooldown = Math.max(0, (a.disturbCooldown || 0) - dt);
+         if (a.state === 'CAPTURED') continue;
+         if (a.state === 'DYING') {
+--- wildlife-gait.js
++++ wildlife-gait.js
+@@ -77,12 +77,12 @@
+     // so a walking sheep far away steps at 7.5 Hz instead of gliding in a frozen mid-stride pose; idle and grazing animals stay untouched
+     const now = performance.now(), fr = (W.b5frame = (W.b5frame || 0) + 1);
+     for (const a of W.agents) {
+-      if (!a.root.visible || W.ctl.forceFull) { a.b5mt = now; continue; } const cd = Math.hypot(a.pos.x - cam.x, a.pos.z - cam.z, a.pos.y - cam.y);
++      if ((W.hunting && !W.hunting.alive(a)) || !a.root.visible || W.ctl.forceFull) { a.b5mt = now; continue; } const cd = Math.hypot(a.pos.x - cam.x, a.pos.z - cam.z, a.pos.y - cam.y);
+       if (cd < 70 || cd > 130) { a.b5mt = now; continue; } const moving = a.group !== 'ground' || (a.vel || 0) > 0.07; if (!moving) { a.b5mt = now; continue; }
+       if ((fr + (a.phase * 7 | 0)) % 8 === 0) { a.mixer.update(Math.min(0.25, (now - (a.b5mt ?? now)) / 1000)); a.b5mt = now; report.farAnim = (report.farAnim || 0) + 1; }
+     }
+     for (const a of W.agents) {                                             // the body travels with its planted feet: speed follows the clip phase (mean unchanged)
+-      if (a.group !== 'ground' || a.cur !== 'walk' || !(a.vel > 0.07) || a.vel > a.spec.walk * 1.2 || a.state === 'FLEE' || !a.root.visible) continue; const tab = W.protos[a.sp].walkPhase; if (!tab) continue;   // walking only: a flee on the walk clip (rigs without a run clip) keeps its constant speed
++      if ((W.hunting && !W.hunting.alive(a)) || a.group !== 'ground' || a.cur !== 'walk' || !(a.vel > 0.07) || a.vel > a.spec.walk * 1.2 || a.state === 'FLEE' || !a.root.visible) continue; const tab = W.protos[a.sp].walkPhase; if (!tab) continue;   // walking only: a flee on the walk clip (rigs without a run clip) keeps its constant speed
+       if (Math.hypot(a.pos.x - cam.x, a.pos.z - cam.z, a.pos.y - cam.y) >= 32 && !W.ctl.forceFull) continue;   // full-rate agents only (the original update throttles farther ones)
+       const act = a.act.walk, f = (act.time / act.getClip().duration) * tab.length, i0 = Math.floor(f) % tab.length, i1 = (i0 + 1) % tab.length, k = tab[i0] + (tab[i1] - tab[i0]) * (f - Math.floor(f));
+       const ds = (k - 1) * a.vel * dt, x = a.pos.x + Math.sin(a.yaw) * ds, z = a.pos.z + Math.cos(a.yaw) * ds;
+--- wildlife-footlock.js
++++ wildlife-footlock.js
+@@ -32,7 +32,7 @@
+   if (SPECIES.length) {
+     report.species = SPECIES; const orig = W.update;
+     W.update = function (dt, player, cam, mounted) { orig.call(this, dt, player, cam, mounted); const t0 = performance.now();
+-      for (const a of W.agents) { if (!SPECIES.includes(a.sp) || !a.root.visible || a.group !== 'ground') continue; if (Math.hypot(a.pos.x - cam.x, a.pos.z - cam.z) > 30 && !W.ctl.forceFull) continue; solve(a); report.agents++; }
++      for (const a of W.agents) { if (W.hunting && !W.hunting.alive(a)) { for (const leg of a.fl || []) { leg.lock = null; leg.w = 0; } continue; } if (!SPECIES.includes(a.sp) || !a.root.visible || a.group !== 'ground') continue; if (Math.hypot(a.pos.x - cam.x, a.pos.z - cam.z) > 30 && !W.ctl.forceFull) continue; solve(a); report.agents++; }
+       report.ms += performance.now() - t0; report.frames++; };
+   }
+   // ---------------------------------------------------------------- measurement: straight walk, ankle slide while planted
+--- p2a.js
++++ p2a.js
+@@ -229,7 +226,11 @@
+       import('../assets/js/floating-atlas/dragon-combat.js?v=scorch1'),
+     ]);
+     const flightWorld = {
+-      scene, groundHeight: heightAt, get obstacles() {return walkObs;},
++      scene, groundHeight: heightAt,
++      soundLevel: () => {
++        const state = window.P2A?.audio?.state;
++        return !state || state.muted ? 0 : state.volume;
++      }, get obstacles() {return walkObs;},
+       flightGround: {
+         id: 'merchant-citadel',
+         heightAt: (x, z, margin) => (margin > .5 ? isl.comfortable(x, z) : isl.walkable(x, z)) ? heightAt(x, z) : null,
+@@ -251,7 +252,7 @@
+     input.yaw = dragon.initialYaw;
+     follow.reset();
+     $('#hud h1').textContent = 'Merchant Citadel — Dragon hunting preview';
+-    $('#hud p').textContent = 'Press E near the saddle. Press F in flight to land near an open clearing. Hold J or left mouse to breathe fire. Hold right mouse and drag to aim. On the ground, approach an animal and press G to bite and eat.';
++    $('#hud p').textContent = 'Press E near the saddle. Press F in flight to land near an open clearing. Hold J or left mouse to breathe fire. Hold right mouse and drag to aim. Approach a chick or lamb and press G to bite. In flight, press G to glide low, C to descend, G to bite and Space to climb out.';
+     const respawnButton = $('#respawn-wildlife');
+     respawnButton.hidden = false;
+     respawnButton.onclick = () => {

@@ -1,0 +1,212 @@
+{
+ "version": 1,
+ "island": "merchant-citadel",
+ "note": "Q3-C survey data. Gauge stones stand at the water's edge of the real WATER_STREAM mesh; 'stand' is a measured, walkable bank point within 2 m; 'water' is the stream surface there (m); 'reading' is where the water meets the carved scale, in cm against the founding line (0). The game re-measures the water height at install. G3 sits below the bend (the gully at x 50-57 has no comfortable bank).",
+ "set": {
+  "id": "mc.set.staff",
+  "name": "Dewi's water staff",
+  "short": "water staff"
+ },
+ "gauges": [
+  {
+   "id": "mc.gauge.g1",
+   "short": "G1",
+   "name": "Gauge stone G1 · Crag-foot spring",
+   "stone": [
+    37.69,
+    101.49
+   ],
+   "stand": [
+    38.7,
+    100.46
+   ],
+   "water": 5.98,
+   "reading": 0,
+   "tolerance": 3,
+   "where": "the spring at the foot of the Counting Crag",
+   "text": "A squared stone at the spring at the foot of the Counting Crag, carved with the founding water line and a scale every 5 cm."
+  },
+  {
+   "id": "mc.gauge.g2",
+   "short": "G2",
+   "name": "Gauge stone G2 · Hall Lawn bank",
+   "stone": [
+    44.41,
+    94.33
+   ],
+   "stand": [
+    43.85,
+    95.09
+   ],
+   "water": 0.57,
+   "reading": -2,
+   "tolerance": 3,
+   "where": "the Hall Lawn bank",
+   "text": "A squared stone at the Hall Lawn bank, carved with the founding water line and a scale every 5 cm."
+  },
+  {
+   "id": "mc.gauge.g3",
+   "short": "G3",
+   "name": "Gauge stone G3 · below the bend",
+   "stone": [
+    57.8,
+    76.6
+   ],
+   "stand": [
+    59.14,
+    75.04
+   ],
+   "water": -4.87,
+   "reading": -28,
+   "tolerance": 3,
+   "where": "the bank below the bend",
+   "text": "A squared stone at the bank below the bend, carved with the founding water line and a scale every 5 cm."
+  },
+  {
+   "id": "mc.gauge.g4",
+   "short": "G4",
+   "name": "Gauge stone G4 · terrace head",
+   "stone": [
+    64.39,
+    70.09
+   ],
+   "stand": [
+    65.21,
+    69.61
+   ],
+   "water": -7.03,
+   "reading": -30,
+   "tolerance": 3,
+   "where": "the head of the tea terraces",
+   "text": "A squared stone at the head of the tea terraces, carved with the founding water line and a scale every 5 cm."
+  },
+  {
+   "id": "mc.gauge.g5",
+   "short": "G5",
+   "name": "Gauge stone G5 · Cloudfall reach",
+   "stone": [
+    79.04,
+    66.93
+   ],
+   "stand": [
+    78.1,
+    67.11
+   ],
+   "water": -8.47,
+   "reading": -31,
+   "tolerance": 3,
+   "where": "the Cloudfall reach",
+   "text": "A squared stone at the Cloudfall reach, carved with the founding water line and a scale every 5 cm."
+  }
+ ],
+ "segments": [
+  {
+   "id": "g1-g2",
+   "from": "mc.gauge.g1",
+   "to": "mc.gauge.g2",
+   "label": "G1 to G2"
+  },
+  {
+   "id": "g2-g3",
+   "from": "mc.gauge.g2",
+   "to": "mc.gauge.g3",
+   "label": "G2 to G3"
+  },
+  {
+   "id": "g3-g4",
+   "from": "mc.gauge.g3",
+   "to": "mc.gauge.g4",
+   "label": "G3 to G4"
+  },
+  {
+   "id": "g4-g5",
+   "from": "mc.gauge.g4",
+   "to": "mc.gauge.g5",
+   "label": "G4 to G5"
+  }
+ ],
+ "answer": "g2-g3",
+ "wrong": {
+  "g1-g2": "Dewi: \"G1 and G2 agree within two centimetres. Whatever is taking the water, it is not up there.\"",
+  "g3-g4": "Dewi: \"G3 and G4 read the same, give or take two centimetres. The water was already gone by G3.\"",
+  "g4-g5": "Dewi: \"G4 to G5, one centimetre. Nothing is lost on the terraces themselves.\""
+ },
+ "decision": "mc.q05.segment",
+ "measurements": [
+  {
+   "id": "mc.meas.g1",
+   "item": "mc.gauge.g1",
+   "match": [
+    {
+     "set": "mc.set.staff",
+     "reading": [
+      -3,
+      3
+     ]
+    }
+   ],
+   "title": "G1 reads 0 cm, on the line",
+   "text": "At the spring at the foot of the Counting Crag the water still touches the founding line."
+  },
+  {
+   "id": "mc.meas.g2",
+   "item": "mc.gauge.g2",
+   "match": [
+    {
+     "set": "mc.set.staff",
+     "reading": [
+      -5,
+      1
+     ]
+    }
+   ],
+   "title": "G2 reads -2 cm",
+   "text": "At the Hall Lawn bank the water meets the carved scale 2 cm below the founding line."
+  },
+  {
+   "id": "mc.meas.g3",
+   "item": "mc.gauge.g3",
+   "match": [
+    {
+     "set": "mc.set.staff",
+     "reading": [
+      -31,
+      -25
+     ]
+    }
+   ],
+   "title": "G3 reads -28 cm",
+   "text": "At the bank below the bend the water meets the carved scale 28 cm below the founding line."
+  },
+  {
+   "id": "mc.meas.g4",
+   "item": "mc.gauge.g4",
+   "match": [
+    {
+     "set": "mc.set.staff",
+     "reading": [
+      -33,
+      -27
+     ]
+    }
+   ],
+   "title": "G4 reads -30 cm",
+   "text": "At the head of the tea terraces the water meets the carved scale 30 cm below the founding line."
+  },
+  {
+   "id": "mc.meas.g5",
+   "item": "mc.gauge.g5",
+   "match": [
+    {
+     "set": "mc.set.staff",
+     "reading": [
+      -34,
+      -28
+     ]
+    }
+   ],
+   "title": "G5 reads -31 cm",
+   "text": "At the Cloudfall reach the water meets the carved scale 31 cm below the founding line."
+  }
+ ]
+}

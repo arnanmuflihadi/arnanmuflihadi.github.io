@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "island": "merchant-citadel",
+  "note": "Q2 vertical slice content: reputation tracks, quest items and evidence. Story source: docs/planning/merchant-citadel/quest-planning/03-main-storyline.md (Q0), reconciled in docs/planning/merchant-citadel/q2-quest-engine/NARRATIVE-RECONCILIATION.md.",
+  "currency": { "id": "keping", "name": "keping" },
+  "rep": [
+    { "id": "guild", "name": "Guild", "about": "The merchants' guild: Hartono, Mira and the Counting House." },
+    { "id": "commons", "name": "Commons", "about": "Bazaar traders, bakers and porters." },
+    { "id": "growers", "name": "Growers & Caravans", "about": "Tea growers and caravan folk." }
+  ],
+  "items": [
+    { "id": "mc.item.siti-receipt", "name": "Siti's flour bill", "category": "document", "text": "Gondo Prawiro, provisioner. Wheat flour, 2 sacks at 11 keping. Pinned behind it, last month's bill: 8 keping a sack." },
+    { "id": "mc.item.store-page", "name": "Bonded store entry", "category": "document", "text": "Copied from Pak Usman's store book: \"Barge Kenanga. Wheat flour, 12 sacks, seals whole. Released to G. Prawiro: 12 sacks.\"" },
+    { "id": "mc.item.manifest", "name": "Manifest of the Kenanga", "category": "document", "text": "Mill at Lembah Hijau. Wheat flour, 12 sacks of 50 kg, 600 kg in all, weighed fresh from the mill. Harbourmaster's copy, signed L. Wardhani." },
+    { "id": "mc.item.tally-copy", "name": "Counting House tally", "category": "document", "text": "Gate scale, barge Kenanga, wheat flour, 12 sacks: 564 kg. Weighed a week after unloading. Copied by M. Kusuma." },
+    { "id": "mc.item.quay-pass", "name": "Quay Pass", "category": "key", "text": "Laksmi's brass pass. Porters and crane hands will talk to you freely." },
+    { "id": "mc.item.guild-token", "name": "Guild token", "category": "key", "text": "A small brass token stamped with the Counting House scale. Lets you ask the guild for documents." }
+  ],
+  "clues": [
+    { "id": "mc.clue.price", "kind": "clue", "title": "Flour went up", "text": "Siti pays 11 keping a sack for flour. Last month it was 8.", "source": "Siti, bakery" },
+    { "id": "mc.clue.gondo-third", "kind": "clue", "title": "Gondo's lost third", "text": "Gondo says a third of the Kenanga's flour was lost at the quay, so he charges more.", "source": "Gondo, provisioner's stall" },
+    { "id": "mc.clue.store-twelve", "kind": "clue", "title": "Twelve in, twelve out", "text": "The bonded store received all 12 sacks with whole seals and released all 12 to Gondo.", "source": "Pak Usman's store book" },
+    { "id": "mc.clue.damp", "kind": "clue", "title": "Damp sacks", "text": "The Kenanga sacks in the cargo shed are damp along the bottom. Every seal is whole.", "source": "Porters' cargo shed" },
+    { "id": "mc.clue.six-days", "kind": "clue", "title": "Six days at the berth", "text": "The crane's tally board: the Kenanga waited six days at the berth before unloading, moored beside the barge-washing trough.", "source": "Crane tally board" },
+    { "id": "mc.clue.manifest-600", "kind": "clue", "title": "600 kg at the mill", "text": "The manifest: 12 sacks, 600 kg, weighed fresh from the mill.", "source": "Manifest of the Kenanga" },
+    { "id": "mc.clue.tally-564", "kind": "clue", "title": "564 kg at the gate", "text": "The Counting House gate scale weighed the same 12 sacks at 564 kg a week later.", "source": "Mira, Counting House" }
+  ],
+  "deductions": [
+    { "id": "mc.ded.not-lost", "kind": "deduction", "title": "No flour was lost", "text": "All 12 sacks reached Gondo. His lost third never happened; he raised the price on a story.", "from": ["mc.clue.gondo-third", "mc.clue.store-twelve"] },
+    { "id": "mc.ded.damp-loss", "kind": "deduction", "title": "Six per cent, not a third", "text": "The flour lost 6 % of its weight sitting damp and waiting, from 600 kg to 564 kg. Nobody stole it; the waiting did.", "from": ["mc.clue.damp", "mc.clue.manifest-600", "mc.clue.tally-564"] }
+  ]
+}

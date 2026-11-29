@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "island": "merchant-citadel",
+  "note": "Quest objects placed on existing, reachable props (no new buildings, no interiors). 'at' is plan [x, n]; 'stand' is a free spot within reach where a player can stand (used by markers and test drivers), 'top' is the height of the surface the object sits on above the local ground (measured in the browser), 'mesh' a small authored prop or null when the existing scenery is the object. 'uses' are tried in order: the first whose 'when' holds runs (text + effects). 'gone' hides the object for good (stored as a flag, so it survives reloads).",
+  "objects": [
+    { "id": "mc.obj.store-book", "name": "Store book", "verb": "Read", "at": [28.0, 17.2], "stand": [28.9, 18.7], "top": 0.82, "yaw": 3.0, "mesh": "book", "r": 2.0,
+      "uses": [
+        { "when": { "item": "mc.item.store-page" }, "text": "The Kenanga line is already copied into your ledger: twelve sacks in, twelve out." },
+        { "when": { "flag": "mc.flag.usman-book" }, "text": "You copy the line in Pak Usman's careful hand: \"Barge Kenanga. Wheat flour, 12 sacks, seals whole. Released to G. Prawiro: 12 sacks.\"",
+          "effects": [ { "id": "mc.obj.store-book:page", "do": "giveItem", "item": "mc.item.store-page" }, { "id": "mc.obj.store-book:clue", "do": "addClue", "clue": "mc.clue.store-twelve" } ] },
+        { "text": "Pak Usman's store book, open at this week's page. Better ask him before you read his ledger." }
+      ] },
+    { "id": "mc.obj.shed-sacks", "name": "Flour sacks", "verb": "Inspect", "at": [21.3, -57.3], "stand": [21.6, -56.2], "top": 1.0, "mesh": null, "r": 2.2,
+      "uses": [
+        { "text": "Kenanga flour, stencilled with the mill's mark. The bottom of every sack is dark with damp. Every seal is whole: nobody has opened them.",
+          "effects": [ { "id": "mc.obj.shed-sacks:clue", "do": "addClue", "clue": "mc.clue.damp" } ] }
+      ] },
+    { "id": "mc.obj.manifest", "name": "Papers under a tally weight", "verb": "Take", "at": [25.6, -59.2], "stand": [24.3, -59.3], "top": 0.98, "yaw": 1.45, "mesh": "papers", "r": 2.0,
+      "uses": [
+        { "when": { "quest": "mc.q02.missing-manifest", "state": "active" }, "gone": true, "text": "Under the brass tally weight: the Kenanga's manifest, signed by Laksmi. Twelve sacks, 600 kg, weighed fresh at the mill.",
+          "effects": [ { "id": "mc.obj.manifest:item", "do": "giveItem", "item": "mc.item.manifest" }, { "id": "mc.obj.manifest:clue", "do": "addClue", "clue": "mc.clue.manifest-600" } ] },
+        { "text": "Shipping papers held down by a brass tally weight. Someone else's business, for now." }
+      ] },
+    { "id": "mc.obj.crane-tally", "name": "Crane tally board", "verb": "Read", "at": [21.55, -45.0], "stand": [20.4, -44.7], "top": 0.0, "yaw": -1.5708, "mesh": "board", "r": 2.0,
+      "uses": [
+        { "text": "Chalk tallies by barge and day. The Kenanga: moored six days before unloading, berth 2, beside the barge-washing trough.",
+          "effects": [ { "id": "mc.obj.crane-tally:clue", "do": "addClue", "clue": "mc.clue.six-days" } ] }
+      ] }
+  ],
+  "npcProps": [
+    { "npc": "porter1", "prop": "crate", "mode": "carry" },
+    { "npc": "porter2", "prop": "crate", "mode": "carry" },
+    { "npc": "usman", "prop": "sack", "mode": "carry" },
+    { "npc": "mira", "prop": "ledger", "mode": "hand", "hand": "hand_l" },
+    { "npc": "tejo", "prop": "hammer", "mode": "hand", "hand": "hand_r" },
+    { "npc": "ratna", "prop": "sickle", "mode": "hand", "hand": "hand_r" }
+  ],
+  "seats": [
+    { "npc": "traveller1", "at": [0.8, -74.3], "face": [0.5, -73.3], "clip": "Sitting_Idle_Loop" }
+  ]
+}

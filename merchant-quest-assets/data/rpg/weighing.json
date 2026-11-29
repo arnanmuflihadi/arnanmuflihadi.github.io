@@ -1,0 +1,332 @@
+{
+ "version": 1,
+ "island": "merchant-citadel",
+ "note": "Q3-B equal-arm balance data (docs/planning/merchant-citadel/q3-design/03-weighing.md). Masses in grams. A set's weights carry a label; their true mass is label x factor. The game only ever reports the sum of labels. Tea sample changed from the Q3-A draft (4 000 g exceeded every set) to 2 000 g. Q3-C: stations list only the samples the player holds (?q3bench=1 shows all) and the sets whose `when` holds.",
+ "sets": [
+  {
+   "id": "mc.set.coin",
+   "name": "Hendra's coin weights",
+   "short": "coin weights",
+   "factor": 1.0,
+   "tolerance": 5,
+   "weights": [
+    1000,
+    500,
+    200,
+    200,
+    100,
+    50,
+    20,
+    10,
+    10,
+    5
+   ]
+  },
+  {
+   "id": "mc.set.guild",
+   "name": "Guild iron",
+   "short": "guild iron",
+   "factor": 0.98,
+   "tolerance": 10,
+   "weights": [
+    1000,
+    500,
+    200,
+    200,
+    100,
+    50,
+    20,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "mc.set.gondo",
+   "name": "Gondo's counter weights",
+   "short": "Gondo's weights",
+   "factor": 0.96,
+   "tolerance": 10,
+   "weights": [
+    1000,
+    500,
+    200,
+    100
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "mc.sample.gondo-kilo",
+   "name": "Gondo's \"1 kg\" weight",
+   "shape": "iron",
+   "mass": 960,
+   "text": "A dark iron weight stamped 1 KG. The stamp is worn; the base is bright with fresh file marks."
+  },
+  {
+   "id": "mc.sample.bought-flour",
+   "name": "A \"kilogram\" of Gondo's flour",
+   "shape": "sack",
+   "mass": 960,
+   "text": "Weighed out and tied by Gondo on his own counter, sold as one kilogram."
+  },
+  {
+   "id": "mc.sample.kenanga-flour",
+   "name": "Kenanga flour sample",
+   "shape": "sack",
+   "mass": 1000,
+   "after": {
+    "flag": "mc.flag.rack-dried",
+    "mass": 940
+   },
+   "text": "A cloth bag of the Kenanga's flour, filled at the quay."
+  },
+  {
+   "id": "mc.sample.tea-tray",
+   "name": "Ratna's tea tray",
+   "shape": "tray",
+   "mass": 2000,
+   "after": {
+    "flag": "mc.flag.rack-dried",
+    "mass": 1880
+   },
+   "text": "A shallow tray of rolled tea from the Tea House drying racks."
+  },
+  {
+   "id": "mc.sample.swapped-kilo",
+   "name": "Gondo's \"record\" kilogram",
+   "shape": "iron",
+   "mass": 1000,
+   "text": "Handed over \"for the guild's record\". The stamp is sharp and new; the base is clean, without a scratch."
+  }
+ ],
+ "stations": [
+  {
+   "id": "mc.st.weighhouse",
+   "name": "Weighhouse balance",
+   "at": [
+    -15.6,
+    -37.95
+   ],
+   "yaw": 0,
+   "surface": "the Weighhouse inspection table",
+   "set": "mc.set.guild",
+   "scale": 1.5,
+   "prio": 3,
+   "note": "Clear part of the inspection table top (x -16.05 .. -14.25; a crate covers -17.1 .. -16.2, a pot stands at -14.85), facing the lane. Laksmi's first stop (-14.4, -38.8) is 1.2 m away, so the station ranks like a person (prio 3): facing and distance pick between her and the balance. Moved here from the Tea House terrace (35.8, 54.8) after the owner approved the Sky Quay camera-box fix (2026-11-26).",
+   "sets": [
+    {
+     "set": "mc.set.guild"
+    },
+    {
+     "set": "mc.set.coin",
+     "when": {
+      "item": "mc.item.coin-set"
+     }
+    },
+    {
+     "set": "mc.set.gondo",
+     "when": {
+      "item": "mc.sample.gondo-kilo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mc.st.teahouse",
+   "name": "Tea House balance",
+   "at": [
+    35.8,
+    54.8
+   ],
+   "yaw": 3.14159,
+   "surface": "the Tea House terrace table",
+   "set": "mc.set.coin",
+   "sets": [
+    {
+     "set": "mc.set.coin"
+    }
+   ],
+   "scale": 1.5,
+   "note": "Q3-C: Nyai Sekar's balance for the drying experiment (Q06). Same table as the Q3-B test placement; her coin weights are checked by Hendra, so the honest coin set is used."
+  }
+ ],
+ "measurements": [
+  {
+   "id": "mc.meas.gondo-kilo-coin",
+   "item": "mc.sample.gondo-kilo",
+   "match": [
+    {
+     "set": "mc.set.coin",
+     "reading": [
+      955,
+      965
+     ]
+    }
+   ],
+   "title": "Gondo's \"1 kg\" is 960 g",
+   "text": "Balanced against Hendra's coin weights: 960 grams, not 1 000."
+  },
+  {
+   "id": "mc.meas.gondo-kilo-guild",
+   "item": "mc.sample.gondo-kilo",
+   "match": [
+    {
+     "set": "mc.set.guild",
+     "reading": [
+      970,
+      990
+     ]
+    }
+   ],
+   "title": "Gondo's \"1 kg\" balances 980 g of guild iron",
+   "text": "On guild iron it balances at 980 grams. Light either way."
+  },
+  {
+   "id": "mc.meas.bought-flour",
+   "item": "mc.sample.bought-flour",
+   "match": [
+    {
+     "set": "mc.set.coin",
+     "reading": [
+      955,
+      965
+     ]
+    },
+    {
+     "set": "mc.set.guild",
+     "reading": [
+      970,
+      990
+     ]
+    }
+   ],
+   "title": "A \"kilogram\" of Gondo's flour is light",
+   "text": "Gondo's kilogram of flour balances well under 1 000 g on honest weights."
+  },
+  {
+   "id": "mc.meas.bought-flour-gondo-set",
+   "item": "mc.sample.bought-flour",
+   "match": [
+    {
+     "set": "mc.set.gondo",
+     "reading": [
+      990,
+      1010
+     ]
+    }
+   ],
+   "title": "Gondo's flour weighs 1 kg on his own weights",
+   "text": "Against Gondo's counter weights the flour reads exactly one kilogram."
+  },
+  {
+   "id": "mc.meas.kenanga-fresh",
+   "item": "mc.sample.kenanga-flour",
+   "match": [
+    {
+     "set": "mc.set.coin",
+     "reading": [
+      995,
+      1005
+     ]
+    },
+    {
+     "set": "mc.set.guild",
+     "reading": [
+      1010,
+      1030
+     ]
+    }
+   ],
+   "title": "Kenanga flour: 1 kg at the quay",
+   "text": "The sample from the quay weighs one kilogram on honest weights."
+  },
+  {
+   "id": "mc.meas.rack-flour",
+   "item": "mc.sample.kenanga-flour",
+   "match": [
+    {
+     "set": "mc.set.coin",
+     "reading": [
+      935,
+      945
+     ]
+    },
+    {
+     "set": "mc.set.guild",
+     "reading": [
+      950,
+      970
+     ]
+    }
+   ],
+   "title": "After a night on the rack: 940 g",
+   "text": "The same bag of flour, a night on the drying rack later: 940 grams. It got lighter in the dry air."
+  },
+  {
+   "id": "mc.meas.tea-dried",
+   "item": "mc.sample.tea-tray",
+   "match": [
+    {
+     "set": "mc.set.coin",
+     "reading": [
+      1875,
+      1885
+     ]
+    },
+    {
+     "set": "mc.set.guild",
+     "reading": [
+      1910,
+      1930
+     ]
+    }
+   ],
+   "title": "Ratna's tea lost 6 % on the rack",
+   "text": "The tea tray went from 2 000 g to 1 880 g overnight on the rack."
+  },
+  {
+   "id": "mc.meas.swapped-kilo",
+   "item": "mc.sample.swapped-kilo",
+   "match": [
+    {
+     "set": "mc.set.coin",
+     "reading": [
+      995,
+      1005
+     ]
+    },
+    {
+     "set": "mc.set.guild",
+     "reading": [
+      1010,
+      1030
+     ]
+    }
+   ],
+   "title": "The \"record\" kilogram weighs true",
+   "text": "The kilogram Gondo handed over for the record balances a true kilogram. It is not the one on his counter."
+  },
+  {
+   "id": "mc.meas.tea-fresh",
+   "item": "mc.sample.tea-tray",
+   "match": [
+    {
+     "set": "mc.set.coin",
+     "reading": [
+      1995,
+      2005
+     ]
+    },
+    {
+     "set": "mc.set.guild",
+     "reading": [
+      2030,
+      2050
+     ]
+    }
+   ],
+   "title": "Ratna's tea tray: 2 000 g fresh",
+   "text": "Fresh from the terraces, the tea tray weighs two kilograms on honest weights."
+  }
+ ]
+}

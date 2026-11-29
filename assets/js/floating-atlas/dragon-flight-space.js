@@ -1,0 +1,191 @@
+import * as T from '../vendor/three-atlas.module.js?v=16';
+import {safePosition} from './support.js?v=73';
+import {blocked} from './collision.js?v=73';
+
+export const testPlatform = Object.freeze({x: 124, y: 17, z: 47, radius: 15});
+export const flightEnvelope = Object.freeze({radius: 6.1, lower: 3.2, upper: 6.7});
+const previewBounds = Object.freeze({x: 180, z: 155, minY: 3, maxY: 135});
+const foldedHull = [[0, 0, 1.05, 3.3], [0, 2, .65, 1.7], [0, -2, .85, 1.5], [0, -3.7, .48, 1],
+  [-1.35, -.7, .56, 1.5], [1.35, -.7, .56, 1.5]];
+const footprint = [[0, 0], ...[.52, 1].flatMap(r => Array.from({length: 12}, (_, i) => {
+  const a = i * Math.PI / 6;
+  return [Math.cos(a) * r, Math.sin(a) * r];
+}))];
+
+export function onTestPlatform(x, z, margin = 0) {
+  return Math.hypot(x - testPlatform.x, z - testPlatform.z) <= testPlatform.radius - margin;
+}
+
+export function createFlightSpace(world, town) {
+  // Loaded realms can supply {id, heightAt(x, z, margin), groundBlocked,
+  // cliffs}. Return null outside supported ground, including the edge margin.
+  const island = world.flightGround || {id: 'transit', heightAt: (x, z) => safePosition(x, z) ?
+    (town?.heightAt || world.groundHeight)(x, z) : null};
+  const platform = {id: 'test-platform', heightAt: (x, z, margin) =>
+    world.flightTestPlatform !== false && onTestPlatform(x, z, margin) ? testPlatform.y : null};
+  const regions = () => world.flightRegions || [];
+  const bounds = () => world.flightBounds || previewBounds;
+  function surfaceAt(x, z, margin = 0, hit) {
+    let height = island.heightAt(x, z, margin), region = height === null ? null : island;
+    const deck = platform.heightAt(x, z, margin);
+    if (deck !== null && (height === null || deck > height)) { height = deck; region = platform; }
+    for (const candidate of regions()) {
+      const y = candidate.heightAt(x, z, margin);
+      if (Number.isFinite(y) && (height === null || y > height)) { height = y; region = candidate; }
+    }
+    if (hit) hit.region = region;
+    return height;
+  }
+  function heightAt(x, z) {
+    if (world.flightGround) return surfaceAt(x, z) ?? world.groundHeight(x, z);
+    if (regions().length) return surfaceAt(x, z) ?? (town?.heightAt || world.groundHeight)(x, z);
+    return onTestPlatform(x, z) ? testPlatform.y : (town?.heightAt || world.groundHeight)(x, z);
+  }
+  const safe = (x, z) => surfaceAt(x, z, .6) !== null;
+  const blockers = () => world.obstacles;
+  const cliffs = world.scene.getObjectByName('Chiseled geological strata / closed underside');
+  const ray = new T.Raycaster(), direction = new T.Vector3();
+  function solidAt(x, y, z, radius, bottom, top) {
+    for (const o of blockers()) {
+      if (o.h < y + bottom || (o.minY ?? -100) > y + top) continue;
+      const dx = x - o.x, dz = z - o.z, a = o.oriented;
+      const c = Math.cos(a?.rotation || 0), s = Math.sin(a?.rotation || 0);
+      const u = Math.max(0, Math.abs(dx * c - dz * s) - (a?.w || o.w) / 2);
+      const v = Math.max(0, Math.abs(dx * s + dz * c) - (a?.d || o.d) / 2);
+      if (u * u + v * v < radius * radius) return true;
+    }
+    return false;
+  }
+  function landingAt(x, z) {
+    const site = {};
+    const y = surfaceAt(x, z, .6, site);
+    if (y === null) return null;
+    const sample = {};
+    for (const [dx, dz] of footprint) {
+      const sx = x + dx * flightEnvelope.radius, sz = z + dz * flightEnvelope.radius;
+      const h = surfaceAt(sx, sz, .6, sample);
+      if (sample.region !== site.region || Math.abs(h - y) > .64) return null;
+    }
+    if (solidAt(x, y, z, flightEnvelope.radius, -.15, flightEnvelope.upper + 5)) return null;
+    return new T.Vector3(x, y, z);
+  }
+  function verticalClear(p, ground = -Infinity) {
+    const limits = bounds();
+    if (Math.abs(p.x) > limits.x || Math.abs(p.z) > limits.z || p.y > limits.maxY || p.y < limits.minY) return false;
+    if (solidAt(p.x, p.y, p.z, flightEnvelope.radius, -flightEnvelope.lower, flightEnvelope.upper)) return false;
+    for (const [dx, dz] of footprint) {
+      if (heightAt(p.x + dx * flightEnvelope.radius, p.z + dz * flightEnvelope.radius) > Math.max(ground + .64, p.y - flightEnvelope.lower)) return false;
+    }
+    return true;
+  }
+  const airClear = p => verticalClear(p);
+  function cliffDistance(from, to) {
+    direction.subVectors(to, from);
+    const length = direction.length();
+    if (length < 1e-5) return length;
+    ray.set(from, direction.divideScalar(length));
+    ray.far = length;
+    let nearest = cliffs ? ray.intersectObject(cliffs, false)[0]?.distance ?? length : length;
+    for (const region of [island, ...regions()]) {
+      for (const mesh of region.cliffs || []) nearest = Math.min(nearest, ray.intersectObject(mesh, true)[0]?.distance ?? length);
+    }
+    return nearest;
+  }
+  function routeClear(from, to) {
+    const sample = new T.Vector3();
+    const steps = Math.max(1, Math.ceil(from.distanceTo(to) / 1.2));
+    for (let i = 1; i <= steps; i++) {
+      if (!airClear(sample.lerpVectors(from, to, i / steps))) return false;
+    }
+    return cliffDistance(from, to) >= from.distanceTo(to) - .01;
+  }
+  function groundBlocked(x, z, obstacles, radius = .34) {
+    const hit = {};
+    if (surfaceAt(x, z, radius + .35, hit) === null) return true;
+    if (hit.region !== island || world.flightGround) return hit.region.groundBlocked?.(x, z, obstacles, radius) ?? false;
+    return blocked(x, z, obstacles, radius);
+  }
+  function riderPathClear(from, to) {
+    for (let i = 1; i <= 6; i++) {
+      const t = i / 6, x = T.MathUtils.lerp(from.x, to.x, t), z = T.MathUtils.lerp(from.z, to.z, t);
+      if (!safe(x, z) || Math.abs(heightAt(x, z) - to.y) > .50 || groundBlocked(x, z, blockers(), .38)) return false;
+    }
+    return true;
+  }
+  function dismountAt(position, yaw) {
+    const dx = Math.cos(yaw), dz = -Math.sin(yaw);
+    for (const side of [-1, 1]) {
+      const x = position.x + dx * 2.65 * side, z = position.z + dz * 2.65 * side;
+      const y = heightAt(x, z);
+      const exit = new T.Vector3(x, y, z);
+      if (safe(x, z) && Math.abs(y - position.y) < .45 && !groundBlocked(x, z, blockers(), .46) &&
+          riderPathClear(exit, position)) return exit;
+    }
+    return null;
+  }
+  const regionAt = (x, z) => {
+    const hit = {};
+    surfaceAt(x, z, 0, hit);
+    return hit.region?.id;
+  };
+  // Ground movement uses the folded body, separately from the full wing sweep
+  // required for takeoff or landing. Sample the front, flanks and tail on turns.
+  function walkAt(position, yaw) {
+    const {x, z} = position, y = surfaceAt(x, z, .6);
+    if (y === null || Math.abs(y - position.y) > .23) return null;
+    const s = Math.sin(yaw), c = Math.cos(yaw);
+    for (const [u, v, r, top] of foldedHull) {
+      const sx = x + u * c + v * s, sz = z - u * s + v * c;
+      const h = surfaceAt(sx, sz, r + .45);
+      if (h === null || Math.abs(h - y) > .56 || solidAt(sx, y, sz, r, .10, top)) return null;
+    }
+    return y;
+  }
+  return {heightAt, safe, landingAt, airClear, verticalClear, routeClear, cliffDistance, dismountAt, groundBlocked,
+    riderPathClear, regionAt, walkAt, get walkBounds() { return Math.max(bounds().x, bounds().z); }};
+}
+
+export function createTestPlatform(scene) {
+  const {x, y, z, radius} = testPlatform;
+  const root = new T.Group();
+  root.name = 'Temporary flight-test platform';
+  root.position.set(x, y, z);
+  const ground = new T.Mesh(new T.CylinderGeometry(radius, radius, 1, 48),
+    new T.MeshStandardMaterial({color: '#aaa492', roughness: .94}));
+  ground.position.y = -.5;
+  ground.receiveShadow = true;
+  root.add(ground);
+  const rock = new T.Mesh(new T.CylinderGeometry(radius, 4, 12, 18),
+    new T.MeshStandardMaterial({color: '#687871', roughness: 1, flatShading: true}));
+  rock.position.y = -7;
+  root.add(rock);
+  const ring = new T.Mesh(new T.TorusGeometry(radius - .75, .095, 6, 64),
+    new T.MeshBasicMaterial({color: '#c8b789', side: T.DoubleSide}));
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = .015;
+  root.add(ring);
+  const labelCanvas = document.createElement('canvas');
+  labelCanvas.width = 512;
+  labelCanvas.height = 128;
+  const context = labelCanvas.getContext('2d');
+  context.fillStyle = '#263b34';
+  context.fillRect(0, 0, 512, 128);
+  context.fillStyle = '#f7e7b7';
+  context.font = 'bold 30px system-ui';
+  context.textAlign = 'center';
+  context.fillText('FLIGHT TEST PLATFORM', 256, 58);
+  context.font = '20px system-ui';
+  context.fillText('Temporary landing surface', 256, 91);
+  const texture = new T.CanvasTexture(labelCanvas);
+  texture.colorSpace = T.SRGBColorSpace;
+  const sign = new T.Mesh(new T.PlaneGeometry(6, 1.5),
+    new T.MeshBasicMaterial({map: texture, side: T.DoubleSide}));
+  sign.position.set(0, 1.25, -radius + 1);
+  root.add(sign);
+  scene.add(root);
+  return {root, dispose() {
+    root.removeFromParent();
+    root.traverse(o => {o.geometry?.dispose(); o.material?.dispose();});
+    texture.dispose();
+  }};
+}

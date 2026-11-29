@@ -1,0 +1,284 @@
+{
+ "version": 1,
+ "island": "merchant-citadel",
+ "note": "Q3-B deduction board (docs/planning/merchant-citadel/q3-design/04-deduction-board.md). Part 1 cards keep their ids and automatic behaviour; they only gain a card type here. Part 2 cards, manual deductions and theories are defined now so saves stay valid; the quests that hand them out arrive in Q3-C.",
+ "cardTypes": {
+  "mc.clue.price": "statement",
+  "mc.clue.gondo-third": "statement",
+  "mc.clue.store-twelve": "record",
+  "mc.clue.damp": "observation",
+  "mc.clue.six-days": "record",
+  "mc.clue.manifest-600": "record",
+  "mc.clue.tally-564": "record",
+  "mc.ded.not-lost": "deduction",
+  "mc.ded.damp-loss": "deduction",
+  "mc.clue.damp-is-heavier": "statement",
+  "mc.clue.file-marks": "observation",
+  "mc.ded.shaved-iron": "deduction",
+  "mc.ded.dry-air": "deduction",
+  "mc.clue.new-stamp": "observation",
+  "mc.clue.two-in-100": "observation",
+  "mc.clue.water-drop": "record",
+  "mc.clue.sluice": "observation",
+  "mc.clue.pipe-line": "observation",
+  "mc.clue.trough-water": "statement",
+  "mc.ded.stream-tapped": "deduction",
+  "mc.ded.water-to-quay": "deduction",
+  "mc.ded.swapped": "deduction",
+  "mc.ded.quay-water": "deduction"
+ },
+ "clues": [
+  {
+   "id": "mc.clue.damp-is-heavier",
+   "kind": "clue",
+   "title": "Damp flour is heavier",
+   "text": "Ratna: \"Flour that takes up damp gets heavier, not lighter. Every baker on the quay knows it.\"",
+   "source": "Ratna, Tea House"
+  },
+  {
+   "id": "mc.clue.file-marks",
+   "kind": "clue",
+   "title": "Fresh file marks",
+   "text": "The base of Gondo's 1 kg weight is bright with fresh file marks. Someone took metal off it.",
+   "source": "Gondo's counter weights"
+  }
+ ],
+ "deductions": [
+  {
+   "id": "mc.ded.shaved-iron",
+   "kind": "deduction",
+   "mode": "manual",
+   "from": [],
+   "title": "Gondo's kilogram is 40 g light",
+   "text": "Gondo's \"1 kg\" weight is 960 g. Every kilogram he sells is 40 g short, and the price went up on top."
+  },
+  {
+   "id": "mc.ded.dry-air",
+   "kind": "deduction",
+   "mode": "manual",
+   "from": [],
+   "title": "Dry air, not damp",
+   "text": "Up here the air is dry. Flour that waits loses water and gets lighter: 6 % in six days. The damp on the sacks could only have made them heavier."
+  },
+  {
+   "id": "mc.ded.swapped",
+   "kind": "deduction",
+   "mode": "manual",
+   "from": [],
+   "title": "He swapped his weights",
+   "text": "The kilogram Gondo handed over for the record weighs true and has never stood on a counter. The one he sells with is somewhere else."
+  },
+  {
+   "id": "mc.ded.quay-water",
+   "kind": "deduction",
+   "mode": "manual",
+   "from": [],
+   "title": "The quay takes the terraces' water",
+   "text": "The Kenanga's sacks were damp beside a washing trough fed by the terraces' stream. The quay washes barges with the water the tea needs."
+  }
+ ],
+ "theories": [
+  {
+   "id": "mc.thy.gondo-true",
+   "title": "Gondo's flour weighs true",
+   "text": "On Gondo's own weights his kilogram of flour reads exactly 1 kg. He only charges more.",
+   "challengedBy": [
+    "mc.meas.gondo-kilo-coin",
+    "mc.meas.gondo-kilo-guild",
+    "mc.meas.bought-flour",
+    "mc.clue.file-marks"
+   ]
+  },
+  {
+   "id": "mc.ded.damp-loss",
+   "title": "Six per cent, not a third",
+   "part1": true,
+   "challengedBy": [
+    "mc.clue.damp-is-heavier",
+    "mc.meas.rack-flour"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "result": "mc.ded.shaved-iron",
+   "kind": "deduction",
+   "revises": "mc.thy.gondo-true",
+   "needs": [
+    {
+     "any": [
+      "mc.meas.gondo-kilo-coin",
+      "mc.meas.gondo-kilo-guild",
+      "mc.meas.bought-flour"
+     ]
+    },
+    {
+     "any": [
+      "mc.clue.gondo-third",
+      "mc.clue.price",
+      "mc.clue.file-marks"
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "text": "Gondo's kilogram is 40 g light, so every sale is short."
+    },
+    {
+     "text": "Gondo's flour is damp, so it weighs less.",
+     "why": "Damp flour would weigh more, not less. And this was his iron weight, not his flour."
+    },
+    {
+     "text": "The guild's scale is broken.",
+     "why": "Two different honest sets agree on the same 960 g. The scale is not the problem."
+    },
+    {
+     "text": "Gondo lost a third of his flour after all.",
+     "why": "A light weight short-changes every sale. It says nothing about lost sacks."
+    }
+   ],
+   "answer": 0,
+   "because": "A true kilogram balances 1 000 g of honest weights. His balanced 960 g."
+  },
+  {
+   "result": "mc.ded.dry-air",
+   "kind": "deduction",
+   "revises": "mc.ded.damp-loss",
+   "needs": [
+    {
+     "any": [
+      "mc.meas.rack-flour",
+      "mc.meas.tea-dried"
+     ]
+    },
+    {
+     "any": [
+      "mc.clue.six-days",
+      "mc.ded.damp-loss",
+      "mc.clue.damp-is-heavier"
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "text": "Flour dries out up here while it waits, and gets lighter."
+    },
+    {
+     "text": "The porters took a little flour from every sack.",
+     "why": "The seals were whole, and the bag on the rack lost weight with nobody touching it."
+    },
+    {
+     "text": "The rack scale is wrong.",
+     "why": "The same balance and the same weights read 1 000 g the day before."
+    },
+    {
+     "text": "The damp made the flour lighter.",
+     "why": "Water adds weight. Flour that takes up damp gets heavier."
+    }
+   ],
+   "answer": 0,
+   "because": "The same bag lost 6 % overnight in the open air with nobody touching it. That is the 6 % the Kenanga lost in six days at the berth."
+  },
+  {
+   "result": "mc.thy.gondo-true",
+   "kind": "theory",
+   "needs": [
+    "mc.meas.bought-flour-gondo-set",
+    {
+     "any": [
+      "mc.clue.price",
+      "mc.clue.gondo-third"
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "text": "Gondo's flour weighs true. He only charges more."
+    },
+    {
+     "text": "Gondo's weights are light.",
+     "why": "Nothing here says so yet: you weighed his flour against his own weights, which can only agree with each other."
+    },
+    {
+     "text": "The flour is damp.",
+     "why": "Nothing you weighed says anything about damp."
+    }
+   ],
+   "answer": 0,
+   "because": "Weighed on his own counter weights, his kilogram reads 1 kg. Whether his weights are honest is another question."
+  },
+  {
+   "result": "mc.ded.swapped",
+   "kind": "deduction",
+   "needs": [
+    "mc.meas.swapped-kilo",
+    {
+     "any": [
+      "mc.clue.new-stamp",
+      "mc.clue.gondo-third",
+      "mc.clue.price"
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "text": "He handed over a different kilogram from the one he sells with."
+    },
+    {
+     "text": "Gondo's weights were honest all along.",
+     "why": "A true kilogram with a brand-new stamp proves only that this one is true. It has never stood on his counter."
+    },
+    {
+     "text": "The guild's iron is wrong.",
+     "why": "The record kilogram reads true on honest weights. The iron is not the question here."
+    }
+   ],
+   "answer": 0,
+   "because": "A kilogram that has never touched a counter cannot tell you what his counter sells."
+  },
+  {
+   "result": "mc.ded.quay-water",
+   "kind": "deduction",
+   "needs": [
+    {
+     "any": [
+      "mc.clue.damp",
+      "mc.clue.six-days"
+     ]
+    },
+    {
+     "any": [
+      "mc.ded.stream-tapped",
+      "mc.ded.water-to-quay"
+     ]
+    }
+   ],
+   "offers": [
+    {
+     "text": "The quay washes barges with the terraces' water, and the sacks waited beside it."
+    },
+    {
+     "text": "The damp made the flour lose weight.",
+     "why": "Damp makes flour heavier. That is the conclusion you already revised."
+    },
+    {
+     "text": "The rain soaked the sacks.",
+     "why": "It has not rained in weeks: that is why the terraces are dry."
+    },
+    {
+     "text": "The terraces are too steep to hold water.",
+     "why": "G3 to G5 lose almost nothing. The water leaves above the terraces."
+    }
+   ],
+   "answer": 0,
+   "because": "The trough beside the berth runs on the stream's water; the sacks were damp from it, and the terraces went short."
+  }
+ ],
+ "hints": {
+  "mc.ded.shaved-iron": "A measurement of something Gondo sold you, and what Gondo told you about his prices.",
+  "mc.ded.dry-air": "Something that changed weight while you watched, and how long the Kenanga's flour waited.",
+  "mc.thy.gondo-true": "What Gondo's flour weighs on his own counter, and what he charges for it.",
+  "mc.ded.swapped": "What the record kilogram weighed, and what you noticed about its stamp.",
+  "mc.ded.quay-water": "Where the Kenanga's sacks were damp, and where the stream's water goes."
+ }
+}

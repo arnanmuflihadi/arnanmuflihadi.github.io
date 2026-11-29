@@ -1,0 +1,1844 @@
+{
+ "version": 1,
+ "note": "Merchant Citadel townsfolk (owner request 2026-11-25: 'use new character in this island and populate the island with npc'). Coordinates are plan (x east, n north). A step is either a waypoint [x, n] or a stop {at, face, clip, dur:[min,max], walk}. 'walk' is the clip used to reach that stop. Characters: Quaternius Universal Base Characters + Modular Outfits Fantasy (CC0), clips: Universal Animation Library 1 + 2 (CC0).",
+ "npcs": [
+  {
+   "id": "laksmi",
+   "name": "Laksmi",
+   "role": "Harbourmaster",
+   "variant": "f_ranger_open",
+   "tint": "#8f9fbf",
+   "h": 1.72,
+   "district": "Sky Quay",
+   "steps": [
+    {
+     "at": [
+      -14.4,
+      -38.8
+     ],
+     "face": [
+      -2,
+      -42
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      10,
+      16
+     ]
+    },
+    {
+     "at": [
+      -13.2,
+      -40.2
+     ],
+     "face": [
+      -2,
+      -45
+     ],
+     "clip": "Idle_FoldArms_Loop",
+     "dur": [
+      6,
+      10
+     ]
+    }
+   ],
+   "lines": [
+    "Five per cent short. On a tea crate. Either the sky is eating tea or someone is.",
+    "Barge leaves at sore. Mind the crane.",
+    "Weigh it twice, sign it once."
+   ]
+  },
+  {
+   "id": "darto",
+   "name": "Darto",
+   "role": "Porters' foreman",
+   "variant": "m_peasant_b",
+   "tint": "#c9b79a",
+   "h": 1.76,
+   "district": "Sky Quay",
+   "steps": [
+    {
+     "at": [
+      19.2,
+      -57.2
+     ],
+     "face": [
+      24,
+      -58
+     ],
+     "clip": "Idle_FoldArms_Loop",
+     "dur": [
+      9,
+      14
+     ]
+    },
+    {
+     "at": [
+      18.8,
+      -55.0
+     ],
+     "face": [
+      12,
+      -50
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      5,
+      8
+     ]
+    }
+   ],
+   "lines": [
+    "My lads never touched that crate.",
+    "Ask the crane how heavy the day was.",
+    "We carry. Others count. Guess who gets blamed."
+   ]
+  },
+  {
+   "id": "porter1",
+   "name": "Porter",
+   "role": "Porter",
+   "variant": "m_peasant_c",
+   "tint": "#b9a184",
+   "h": 1.7,
+   "district": "Sky Quay",
+   "speed": 1.25,
+   "steps": [
+    {
+     "at": [
+      20.2,
+      -60.4
+     ],
+     "face": [
+      19,
+      -62
+     ],
+     "clip": "PickUp_Table",
+     "dur": [
+      2.2,
+      2.6
+     ],
+     "walk": "Walk_Loop"
+    },
+    {
+     "at": [
+      26.2,
+      -53.4
+     ],
+     "face": [
+      33,
+      -51
+     ],
+     "clip": "Interact",
+     "dur": [
+      2,
+      3
+     ],
+     "walk": "Walk_Carry_Loop"
+    }
+   ],
+   "lines": [
+    "Mind your feet, surveyor.",
+    "Tea crates, tea crates, tea crates."
+   ]
+  },
+  {
+   "id": "porter2",
+   "name": "Porter",
+   "role": "Porter",
+   "variant": "m_peasant_a",
+   "tint": "#a89a82",
+   "h": 1.74,
+   "district": "Sky Quay",
+   "speed": 1.2,
+   "steps": [
+    {
+     "at": [
+      20.6,
+      -45.0
+     ],
+     "face": [
+      20,
+      -42
+     ],
+     "clip": "PickUp_Table",
+     "dur": [
+      2.2,
+      2.6
+     ],
+     "walk": "Walk_Loop"
+    },
+    {
+     "at": [
+      26.4,
+      -58.4
+     ],
+     "face": [
+      28,
+      -60
+     ],
+     "clip": "Interact",
+     "dur": [
+      2,
+      3
+     ],
+     "walk": "Walk_Carry_Loop"
+    }
+   ],
+   "lines": [
+    "The yard to the shed, the shed to the yard. All day."
+   ]
+  },
+  {
+   "id": "ayu",
+   "name": "Ayu",
+   "role": "Barge pilot",
+   "variant": "f_ranger_open",
+   "tint": "#d6c6a4",
+   "h": 1.64,
+   "district": "Sky Quay",
+   "steps": [
+    {
+     "at": [
+      5.0,
+      -74.4
+     ],
+     "face": [
+      5,
+      -95
+     ],
+     "clip": "Idle_Rail_Loop",
+     "dur": [
+      12,
+      18
+     ]
+    },
+    {
+     "at": [
+      6.4,
+      -73.0
+     ],
+     "face": [
+      20,
+      -80
+     ],
+     "clip": "Idle_Rail_Call",
+     "dur": [
+      3,
+      4
+     ]
+    }
+   ],
+   "lines": [
+    "See that cloud bank? We fly under it tomorrow.",
+    "I lost my wind-charm somewhere round here. Typical."
+   ]
+  },
+  {
+   "id": "traveller1",
+   "name": "Traveller",
+   "role": "Traveller",
+   "variant": "m_ranger_hood",
+   "tint": "#9c8f7a",
+   "h": 1.78,
+   "district": "Quay Road",
+   "speed": 1.3,
+   "steps": [
+    [
+     0.6,
+     -36.0
+    ],
+    [
+     0.8,
+     -24.0
+    ],
+    {
+     "at": [
+      3.4,
+      -9.5
+     ],
+     "face": [
+      0,
+      10
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      3,
+      6
+     ]
+    },
+    [
+     0.8,
+     -24.0
+    ],
+    {
+     "at": [
+      3.0,
+      -36.5
+     ],
+     "face": [
+      5,
+      -52
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      3,
+      5
+     ]
+    }
+   ],
+   "lines": [
+    "Long road up from the quay."
+   ]
+  },
+  {
+   "id": "arif",
+   "name": "Sersan Arif",
+   "role": "Citadel watch",
+   "variant": "m_ranger_hood",
+   "tint": "#a7b3a0",
+   "h": 1.8,
+   "district": "Arrival Court",
+   "steps": [
+    {
+     "at": [
+      3.6,
+      -3.4
+     ],
+     "face": [
+      0,
+      -14
+     ],
+     "clip": "Idle_Lantern_Loop",
+     "dur": [
+      10,
+      16
+     ]
+    },
+    {
+     "at": [
+      -3.4,
+      -3.6
+     ],
+     "face": [
+      0,
+      -14
+     ],
+     "clip": "Idle_FoldArms_Loop",
+     "dur": [
+      8,
+      12
+     ],
+     "walk": "Walk_Formal_Loop"
+    }
+   ],
+   "lines": [
+    "Keep it orderly, traveller.",
+    "Quarrels at the Market Cross again. Every day."
+   ]
+  },
+  {
+   "id": "sinar",
+   "name": "Sinar",
+   "role": "Outfitter",
+   "variant": "f_peasant_a",
+   "tint": "#e2d4b8",
+   "h": 1.62,
+   "district": "Arrival Court",
+   "steps": [
+    {
+     "at": [
+      -6.4,
+      2.2
+     ],
+     "face": [
+      0,
+      2
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      8,
+      12
+     ]
+    },
+    {
+     "at": [
+      -6.6,
+      3.4
+     ],
+     "face": [
+      -10,
+      3
+     ],
+     "clip": "Interact",
+     "dur": [
+      3,
+      5
+     ]
+    }
+   ],
+   "lines": [
+    "Rope, boots, lanterns. Everything but luck.",
+    "A charm? I might have a copy somewhere."
+   ]
+  },
+  {
+   "id": "carrier",
+   "name": "Pak Budi",
+   "role": "Carrier's clerk",
+   "variant": "m_peasant_a",
+   "tint": "#c4b294",
+   "h": 1.7,
+   "district": "Arrival Court",
+   "steps": [
+    {
+     "at": [
+      6.0,
+      2.6
+     ],
+     "face": [
+      0,
+      2
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      7,
+      11
+     ]
+    },
+    {
+     "at": [
+      6.4,
+      1.2
+     ],
+     "face": [
+      10,
+      1
+     ],
+     "clip": "Interact",
+     "dur": [
+      3,
+      4
+     ]
+    }
+   ],
+   "lines": [
+    "Parcels for the terraces leave at siang."
+   ]
+  },
+  {
+   "id": "hendra",
+   "name": "Hendra",
+   "role": "Money changer",
+   "variant": "m_peasant_a",
+   "tint": "#d8cbb0",
+   "h": 1.69,
+   "district": "Simpang Timbangan",
+   "steps": [
+    {
+     "at": [
+      -3.9,
+      10.4
+     ],
+     "face": [
+      0,
+      10
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      8,
+      12
+     ]
+    },
+    {
+     "at": [
+      -4.0,
+      11.8
+     ],
+     "face": [
+      0,
+      12
+     ],
+     "clip": "Yes",
+     "dur": [
+      2,
+      3
+     ]
+    }
+   ],
+   "lines": [
+    "Nine coins, one light. Two weighings. Interested?",
+    "An honest balance never argues."
+   ]
+  },
+  {
+   "id": "siti",
+   "name": "Siti",
+   "role": "Baker",
+   "variant": "f_peasant_b",
+   "tint": "#efe2c8",
+   "h": 1.6,
+   "district": "Merchant Street",
+   "steps": [
+    {
+     "at": [
+      -4.1,
+      22.4
+     ],
+     "face": [
+      0,
+      22
+     ],
+     "clip": "Interact",
+     "dur": [
+      5,
+      8
+     ]
+    },
+    {
+     "at": [
+      -4.2,
+      23.8
+     ],
+     "face": [
+      0,
+      24
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      5,
+      8
+     ]
+    }
+   ],
+   "lines": [
+    "Flour went up again. Don't ask me why.",
+    "Bread for the porters goes out before sore."
+   ]
+  },
+  {
+   "id": "potter2",
+   "name": "Bu Endang",
+   "role": "Potter",
+   "variant": "f_peasant_c",
+   "tint": "#c8a98c",
+   "h": 1.62,
+   "district": "Merchant Street",
+   "steps": [
+    {
+     "at": [
+      4.1,
+      27.6
+     ],
+     "face": [
+      0,
+      28
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      8,
+      12
+     ]
+    },
+    {
+     "at": [
+      4.2,
+      26.4
+     ],
+     "face": [
+      8,
+      26
+     ],
+     "clip": "PickUp_Table",
+     "dur": [
+      2.2,
+      2.6
+     ]
+    }
+   ],
+   "lines": [
+    "Jars, bowls, honest measures."
+   ]
+  },
+  {
+   "id": "shopper1",
+   "name": "Shopper",
+   "role": "Resident",
+   "variant": "f_peasant_a",
+   "tint": "#b8c2c8",
+   "h": 1.63,
+   "district": "Merchant Street",
+   "speed": 1.1,
+   "steps": [
+    [
+     0.6,
+     6.0
+    ],
+    [
+     0.8,
+     18.0
+    ],
+    {
+     "at": [
+      -2.6,
+      22.6
+     ],
+     "face": [
+      -5,
+      22.4
+     ],
+     "clip": "Interact",
+     "dur": [
+      3,
+      5
+     ]
+    },
+    [
+     -0.6,
+     30.0
+    ],
+    {
+     "at": [
+      3.2,
+      38.4
+     ],
+     "face": [
+      0,
+      45
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      2,
+      4
+     ]
+    },
+    [
+     0.8,
+     20.0
+    ]
+   ],
+   "lines": [
+    "Bread first, then the bazaar."
+   ]
+  },
+  {
+   "id": "shopper2",
+   "name": "Shopper",
+   "role": "Resident",
+   "variant": "m_peasant_c",
+   "tint": "#a3b0a0",
+   "h": 1.72,
+   "district": "Merchant Street",
+   "speed": 1.15,
+   "steps": [
+    [
+     -0.8,
+     36.0
+    ],
+    [
+     -0.6,
+     20.0
+    ],
+    {
+     "at": [
+      3.0,
+      13.6
+     ],
+     "face": [
+      6,
+      13
+     ],
+     "clip": "Interact",
+     "dur": [
+      3,
+      5
+     ]
+    },
+    [
+     0.4,
+     8.0
+    ],
+    {
+     "at": [
+      -3.0,
+      5.0
+     ],
+     "face": [
+      0,
+      20
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      2,
+      4
+     ]
+    },
+    [
+     -0.6,
+     24.0
+    ]
+   ],
+   "lines": [
+    "Maps, books, and too many questions."
+   ]
+  },
+  {
+   "id": "gondo",
+   "name": "Gondo",
+   "role": "Provisioner",
+   "variant": "m_peasant_b",
+   "tint": "#e0b070",
+   "h": 1.68,
+   "district": "Central Bazaar",
+   "steps": [
+    {
+     "at": [
+      3.9,
+      35.4
+     ],
+     "face": [
+      0,
+      35
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      8,
+      12
+     ]
+    },
+    {
+     "at": [
+      4.0,
+      36.8
+     ],
+     "face": [
+      0,
+      38
+     ],
+     "clip": "Idle_No_Loop",
+     "dur": [
+      2,
+      3
+     ]
+    }
+   ],
+   "lines": [
+    "Best rice on the island, by any scale!",
+    "The porters shave the sacks, you know."
+   ]
+  },
+  {
+   "id": "yusuf",
+   "name": "Yusuf",
+   "role": "Caravan buyer",
+   "variant": "m_ranger_open",
+   "tint": "#c7a78a",
+   "h": 1.77,
+   "district": "Central Bazaar",
+   "steps": [
+    {
+     "at": [
+      1.9,
+      45.0
+     ],
+     "face": [
+      0,
+      49
+     ],
+     "clip": "Idle_No_Loop",
+     "dur": [
+      4,
+      6
+     ]
+    },
+    {
+     "at": [
+      2.4,
+      43.6
+     ],
+     "face": [
+      4,
+      36
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      6,
+      9
+     ]
+    }
+   ],
+   "lines": [
+    "His rice is light on his scale only.",
+    "My uncle says the old Stone never lied."
+   ]
+  },
+  {
+   "id": "hallw",
+   "name": "Stallholder",
+   "role": "Provisions stall",
+   "variant": "f_peasant_c",
+   "tint": "#d7c39f",
+   "h": 1.61,
+   "district": "Market Hall West",
+   "steps": [
+    {
+     "at": [
+      -11.9,
+      47.0
+     ],
+     "face": [
+      -13,
+      47
+     ],
+     "clip": "Interact",
+     "dur": [
+      4,
+      7
+     ]
+    },
+    {
+     "at": [
+      -11.9,
+      50.0
+     ],
+     "face": [
+      -13,
+      50
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      5,
+      8
+     ]
+    }
+   ],
+   "lines": [
+    "Rice by the measure, beans by the scoop."
+   ]
+  },
+  {
+   "id": "halle",
+   "name": "Stallholder",
+   "role": "Crafts stall",
+   "variant": "m_peasant_c",
+   "tint": "#b0a090",
+   "h": 1.73,
+   "district": "Market Hall East",
+   "steps": [
+    {
+     "at": [
+      14.6,
+      50.6
+     ],
+     "face": [
+      13,
+      50.6
+     ],
+     "clip": "Interact",
+     "dur": [
+      4,
+      7
+     ]
+    },
+    {
+     "at": [
+      14.6,
+      47.2
+     ],
+     "face": [
+      13,
+      47.2
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      5,
+      8
+     ]
+    }
+   ],
+   "lines": [
+    "Baskets, rope, brass. Haggle if you like."
+   ]
+  },
+  {
+   "id": "indah",
+   "name": "Indah",
+   "role": "Cloth seller",
+   "variant": "f_peasant_b",
+   "tint": "#d8a0a8",
+   "h": 1.64,
+   "district": "Central Bazaar",
+   "steps": [
+    {
+     "at": [
+      21.8,
+      45.6
+     ],
+     "face": [
+      17,
+      46
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      7,
+      11
+     ]
+    },
+    {
+     "at": [
+      21.8,
+      44.2
+     ],
+     "face": [
+      24,
+      44
+     ],
+     "clip": "Interact",
+     "dur": [
+      3,
+      4
+     ]
+    }
+   ],
+   "lines": [
+    "Dyes from the meadow. The colours fade if the rain doesn't come."
+   ]
+  },
+  {
+   "id": "shopper3",
+   "name": "Shopper",
+   "role": "Resident",
+   "variant": "f_ranger_open",
+   "tint": "#b0a8c0",
+   "h": 1.66,
+   "district": "Central Bazaar",
+   "speed": 1.05,
+   "steps": [
+    [
+     0.6,
+     40.0
+    ],
+    [
+     -2.9,
+     49.0
+    ],
+    {
+     "at": [
+      -4.4,
+      51.4
+     ],
+     "face": [
+      -6,
+      52
+     ],
+     "clip": "Interact",
+     "dur": [
+      3,
+      5
+     ]
+    },
+    [
+     0.0,
+     53.5
+    ],
+    [
+     2.9,
+     49.0
+    ],
+    {
+     "at": [
+      4.4,
+      46.4
+     ],
+     "face": [
+      6,
+      46
+     ],
+     "clip": "Interact",
+     "dur": [
+      3,
+      5
+     ]
+    },
+    [
+     0.8,
+     41.0
+    ]
+   ],
+   "lines": [
+    "Everything costs more this week."
+   ]
+  },
+  {
+   "id": "shopper4",
+   "name": "Shopper",
+   "role": "Resident",
+   "variant": "m_peasant_a",
+   "tint": "#9aa6b4",
+   "h": 1.71,
+   "district": "Central Bazaar",
+   "speed": 1.1,
+   "steps": [
+    [
+     -8.0,
+     41.0
+    ],
+    [
+     -13.0,
+     42.8
+    ],
+    {
+     "at": [
+      -14.4,
+      47.0
+     ],
+     "face": [
+      -12,
+      48
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      4,
+      6
+     ]
+    },
+    [
+     -13.0,
+     42.8
+    ],
+    [
+     -5.0,
+     40.0
+    ],
+    {
+     "at": [
+      -3.4,
+      38.6
+     ],
+     "face": [
+      0,
+      49
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      3,
+      5
+     ]
+    }
+   ],
+   "lines": [
+    "The hall's cooler than the street."
+   ]
+  },
+  {
+   "id": "fajar",
+   "name": "Fajar",
+   "role": "Registry clerk",
+   "variant": "m_peasant_c",
+   "tint": "#c09090",
+   "h": 1.7,
+   "district": "Registry Office",
+   "steps": [
+    {
+     "at": [
+      21.6,
+      37.6
+     ],
+     "face": [
+      17,
+      39
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      9,
+      14
+     ]
+    },
+    {
+     "at": [
+      21.8,
+      36.6
+     ],
+     "face": [
+      17,
+      41
+     ],
+     "clip": "Interact",
+     "dur": [
+      3,
+      4
+     ]
+    }
+   ],
+   "lines": [
+    "The charter? Thirty years since anyone asked."
+   ]
+  },
+  {
+   "id": "tejo",
+   "name": "Tejo",
+   "role": "Smith",
+   "variant": "m_peasant_b",
+   "tint": "#8a7a6a",
+   "h": 1.78,
+   "district": "Artisan Lane",
+   "steps": [
+    {
+     "at": [
+      -17.4,
+      10.9
+     ],
+     "face": [
+      -21,
+      11
+     ],
+     "clip": "Fixing_Kneeling",
+     "dur": [
+      8,
+      12
+     ]
+    },
+    {
+     "at": [
+      -16.6,
+      12.2
+     ],
+     "face": [
+      -12,
+      12
+     ],
+     "clip": "Idle_FoldArms_Loop",
+     "dur": [
+      4,
+      6
+     ]
+    }
+   ],
+   "lines": [
+    "Iron doesn't lie about its weight."
+   ]
+  },
+  {
+   "id": "wulan",
+   "name": "Wulan",
+   "role": "Potter",
+   "variant": "f_peasant_a",
+   "tint": "#c8a080",
+   "h": 1.62,
+   "district": "Artisan Lane",
+   "steps": [
+    {
+     "at": [
+      -16.8,
+      19.8
+     ],
+     "face": [
+      -21,
+      20
+     ],
+     "clip": "PickUp_Table",
+     "dur": [
+      2.2,
+      2.6
+     ]
+    },
+    {
+     "at": [
+      -16.4,
+      21.0
+     ],
+     "face": [
+      -12,
+      21
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      6,
+      9
+     ]
+    }
+   ],
+   "lines": [
+    "The well's low again. My clay cracks before it's thrown."
+   ]
+  },
+  {
+   "id": "lukas",
+   "name": "Pak Lukas",
+   "role": "Joiner",
+   "variant": "m_peasant_c",
+   "tint": "#a08c70",
+   "h": 1.75,
+   "district": "Artisan Lane",
+   "steps": [
+    {
+     "at": [
+      -16.7,
+      29.7
+     ],
+     "face": [
+      -21,
+      29
+     ],
+     "clip": "TreeChopping_Loop",
+     "dur": [
+      7,
+      11
+     ]
+    },
+    {
+     "at": [
+      -16.0,
+      31.0
+     ],
+     "face": [
+      -12,
+      31
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      4,
+      6
+     ]
+    }
+   ],
+   "lines": [
+    "Timber shrinks when it dries. Everything does."
+   ]
+  },
+  {
+   "id": "mira",
+   "name": "Mira",
+   "role": "Chief clerk",
+   "variant": "f_peasant_c",
+   "tint": "#b8a0a8",
+   "h": 1.65,
+   "district": "Service Court",
+   "steps": [
+    {
+     "at": [
+      23.4,
+      22.4
+     ],
+     "face": [
+      20,
+      24
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      8,
+      12
+     ]
+    },
+    {
+     "at": [
+      22.6,
+      21.6
+     ],
+     "face": [
+      23,
+      19
+     ],
+     "clip": "Interact",
+     "dur": [
+      3,
+      5
+     ]
+    }
+   ],
+   "lines": [
+    "The ledgers are in order. The question is whether the world is.",
+    "Ask me exactly what you want to know."
+   ]
+  },
+  {
+   "id": "usman",
+   "name": "Pak Usman",
+   "role": "Warehouse keeper",
+   "variant": "m_peasant_a",
+   "tint": "#b4a88c",
+   "h": 1.69,
+   "district": "Service Court",
+   "speed": 1.1,
+   "steps": [
+    {
+     "at": [
+      28.0,
+      19.4
+     ],
+     "face": [
+      31,
+      19
+     ],
+     "clip": "PickUp_Table",
+     "dur": [
+      2.2,
+      2.6
+     ],
+     "walk": "Walk_Loop"
+    },
+    {
+     "at": [
+      24.4,
+      18.2
+     ],
+     "face": [
+      22,
+      17
+     ],
+     "clip": "Interact",
+     "dur": [
+      2,
+      3
+     ],
+     "walk": "Walk_Carry_Loop"
+    }
+   ],
+   "lines": [
+    "Nine sacks in, eight and a half out. Every week."
+   ]
+  },
+  {
+   "id": "hartono",
+   "name": "Hartono",
+   "role": "Guild Master",
+   "variant": "m_peasant_a",
+   "tint": "#c07a7a",
+   "h": 1.74,
+   "district": "Guild",
+   "speed": 1.05,
+   "walk": "Walk_Formal_Loop",
+   "steps": [
+    {
+     "at": [
+      25.6,
+      19.4
+     ],
+     "face": [
+      23.5,
+      21.3
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      10,
+      16
+     ]
+    },
+    [
+     16.0,
+     20.0
+    ],
+    [
+     16.0,
+     38.5
+    ],
+    [
+     19.2,
+     41.0
+    ],
+    [
+     19.2,
+     58.6
+    ],
+    [
+     9.0,
+     59.6
+    ],
+    {
+     "at": [
+      6.4,
+      66.8
+     ],
+     "face": [
+      0,
+      84
+     ],
+     "clip": "Idle_FoldArms_Loop",
+     "dur": [
+      10,
+      16
+     ]
+    },
+    [
+     9.0,
+     59.6
+    ],
+    [
+     19.2,
+     58.6
+    ],
+    [
+     19.2,
+     41.0
+    ],
+    [
+     16.0,
+     38.5
+    ],
+    [
+     16.0,
+     20.0
+    ]
+   ],
+   "lines": [
+    "One scale, one truth, at the gate.",
+    "Efficiency is a kindness, surveyor."
+   ]
+  },
+  {
+   "id": "wiryo",
+   "name": "Wiryo",
+   "role": "Assay master",
+   "variant": "m_elder",
+   "tint": "#f0ece2",
+   "h": 1.66,
+   "district": "Civic Terrace",
+   "speed": 0.8,
+   "steps": [
+    {
+     "at": [
+      -9.0,
+      66.6
+     ],
+     "face": [
+      0,
+      60
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      12,
+      18
+     ]
+    },
+    {
+     "at": [
+      -16.6,
+      61.6
+     ],
+     "face": [
+      -19,
+      61
+     ],
+     "clip": "Idle_FoldArms_Loop",
+     "dur": [
+      8,
+      12
+     ]
+    }
+   ],
+   "lines": [
+    "Some weights are heavier than they look.",
+    "The Stone remembers. People forget."
+   ]
+  },
+  {
+   "id": "dewi",
+   "name": "Dewi",
+   "role": "Chart maker",
+   "variant": "f_ranger_open",
+   "tint": "#a8c0b8",
+   "h": 1.67,
+   "district": "Terrace towers",
+   "steps": [
+    {
+     "at": [
+      17.6,
+      61.0
+     ],
+     "face": [
+      12,
+      58
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      8,
+      12
+     ]
+    },
+    {
+     "at": [
+      18.4,
+      59.6
+     ],
+     "face": [
+      18,
+      55
+     ],
+     "clip": "Interact",
+     "dur": [
+      3,
+      5
+     ]
+    }
+   ],
+   "lines": [
+    "Every map is an argument about what matters.",
+    "Have you walked the rim yet? I need five survey marks."
+   ]
+  },
+  {
+   "id": "sekar",
+   "name": "Nyai Sekar",
+   "role": "Tea House keeper",
+   "variant": "f_peasant_b",
+   "tint": "#e8d0b0",
+   "h": 1.6,
+   "district": "Tea House",
+   "steps": [
+    {
+     "at": [
+      38.0,
+      61.0
+     ],
+     "face": [
+      36,
+      56
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      10,
+      16
+     ]
+    },
+    {
+     "at": [
+      34.4,
+      60.8
+     ],
+     "face": [
+      40,
+      58
+     ],
+     "clip": "Consume",
+     "dur": [
+      3,
+      4
+     ]
+    }
+   ],
+   "lines": [
+    "Sit, drink, and tell me what you heard.",
+    "Everyone talks at a tea house. Even the guild."
+   ]
+  },
+  {
+   "id": "ratna",
+   "name": "Ratna",
+   "role": "Tea grower",
+   "variant": "f_peasant_a",
+   "tint": "#b4c49c",
+   "h": 1.61,
+   "district": "Tea Terraces",
+   "steps": [
+    {
+     "at": [
+      50.6,
+      60.2
+     ],
+     "face": [
+      50,
+      62
+     ],
+     "clip": "Farm_Harvest",
+     "dur": [
+      8,
+      12
+     ]
+    },
+    {
+     "at": [
+      55.6,
+      59.6
+     ],
+     "face": [
+      56,
+      61
+     ],
+     "clip": "Farm_Harvest",
+     "dur": [
+      8,
+      12
+     ]
+    },
+    {
+     "at": [
+      53.2,
+      59.8
+     ],
+     "face": [
+      45,
+      57
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      4,
+      6
+     ]
+    }
+   ],
+   "lines": [
+    "Surveyors. You weigh everything except the water.",
+    "Tea comes in wet and leaves dry. Write that down."
+   ]
+  },
+  {
+   "id": "picker",
+   "name": "Tea picker",
+   "role": "Grower",
+   "variant": "f_peasant_c",
+   "tint": "#a8b890",
+   "h": 1.58,
+   "district": "Tea Terraces",
+   "steps": [
+    {
+     "at": [
+      54.8,
+      36.4
+     ],
+     "face": [
+      62,
+      37
+     ],
+     "clip": "Farm_Watering",
+     "dur": [
+      8,
+      12
+     ]
+    },
+    {
+     "at": [
+      56.4,
+      41.2
+     ],
+     "face": [
+      63,
+      41
+     ],
+     "clip": "Farm_PlantSeed",
+     "dur": [
+      6,
+      9
+     ]
+    }
+   ],
+   "lines": [
+    "The upper benches dry first now."
+   ]
+  },
+  {
+   "id": "rahim",
+   "name": "Rahim",
+   "role": "Caravan elder",
+   "variant": "m_ranger_hood",
+   "tint": "#b8a080",
+   "h": 1.72,
+   "district": "Caravan Green",
+   "speed": 0.8,
+   "steps": [
+    {
+     "at": [
+      -38.4,
+      24.6
+     ],
+     "face": [
+      -44,
+      24
+     ],
+     "clip": "Idle_Talking_Loop",
+     "dur": [
+      10,
+      16
+     ]
+    },
+    {
+     "at": [
+      -38.0,
+      27.6
+     ],
+     "face": [
+      -40,
+      27
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      6,
+      9
+     ]
+    }
+   ],
+   "lines": [
+    "Sit by the fire one evening. I'll tell you about the Stone.",
+    "The guild counts coins. We count roads."
+   ]
+  },
+  {
+   "id": "caravaner",
+   "name": "Caravan traveller",
+   "role": "Traveller",
+   "variant": "f_ranger_hood",
+   "tint": "#c0a890",
+   "h": 1.66,
+   "district": "Caravan Green",
+   "steps": [
+    {
+     "at": [
+      -54.6,
+      10.4
+     ],
+     "face": [
+      -57,
+      7.5
+     ],
+     "clip": "Interact",
+     "dur": [
+      5,
+      8
+     ]
+    },
+    {
+     "at": [
+      -53.0,
+      11.8
+     ],
+     "face": [
+      -50,
+      18
+     ],
+     "clip": "Consume",
+     "dur": [
+      3,
+      4
+     ]
+    }
+   ],
+   "lines": [
+    "Our wagons ride the barges. Our feet do the rest."
+   ]
+  },
+  {
+   "id": "walker",
+   "name": "Walker",
+   "role": "Resident",
+   "variant": "m_peasant_b",
+   "tint": "#9c9480",
+   "h": 1.73,
+   "district": "Green Road",
+   "speed": 1.2,
+   "steps": [
+    [
+     -9.4,
+     -10.8
+    ],
+    [
+     -15.2,
+     -6.5
+    ],
+    [
+     -20.4,
+     -1.5
+    ],
+    [
+     -25.1,
+     3.9
+    ],
+    [
+     -30.7,
+     8.4
+    ],
+    {
+     "at": [
+      -35.1,
+      14.5
+     ],
+     "face": [
+      -50,
+      18
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      3,
+      6
+     ]
+    },
+    [
+     -30.7,
+     8.4
+    ],
+    [
+     -25.1,
+     3.9
+    ],
+    [
+     -20.4,
+     -1.5
+    ],
+    [
+     -15.2,
+     -6.5
+    ],
+    {
+     "at": [
+      -5.3,
+      -9.1
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      3,
+      5
+     ]
+    }
+   ],
+   "lines": [
+    "Fine day for the Green Road."
+   ]
+  },
+  {
+   "id": "naturalist",
+   "name": "Naturalist",
+   "role": "Visitor",
+   "variant": "f_ranger_open",
+   "tint": "#a0b0a0",
+   "h": 1.68,
+   "district": "Cloudfall",
+   "steps": [
+    {
+     "at": [
+      77.6,
+      56.8
+     ],
+     "face": [
+      90,
+      62
+     ],
+     "clip": "Idle_Loop",
+     "dur": [
+      12,
+      18
+     ]
+    },
+    {
+     "at": [
+      77.0,
+      55.6
+     ],
+     "face": [
+      88,
+      48
+     ],
+     "clip": "Idle_FoldArms_Loop",
+     "dur": [
+      6,
+      9
+     ]
+    }
+   ],
+   "lines": [
+    "The swallowtails used to crowd this bank."
+   ]
+  }
+ ]
+}

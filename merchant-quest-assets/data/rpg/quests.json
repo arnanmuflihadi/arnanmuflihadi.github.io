@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "island": "merchant-citadel",
+  "storyline": "The Short Weight (Q0 main storyline 'Timbangan'), Part 1: the flour",
+  "quests": [
+    {
+      "id": "mc.q01.price-of-bread",
+      "island": "merchant-citadel",
+      "title": "The Price of Bread",
+      "chapter": "The Short Weight · 1",
+      "giver": "siti",
+      "summary": "Siti the baker pays 11 keping a sack for flour, up from 8. Gondo the provisioner blames the quay for losing a third of the flour. Find out where it went.",
+      "prerequisites": null,
+      "objectives": [
+        { "id": "o1", "type": "talk", "npc": "gondo", "node": "claim", "text": "Ask Gondo why flour costs more.", "where": "Central Bazaar, provisioner's stall", "target": { "npc": "gondo" } },
+        { "id": "o2", "type": "talk", "npc": "usman", "node": "q01-store", "text": "Ask Pak Usman what the bonded store received.", "where": "Service Court, store counter", "target": { "npc": "usman" } },
+        { "id": "o3", "type": "collect", "item": "mc.item.store-page", "after": ["o2"], "text": "Copy the flour entry from Pak Usman's store book.", "where": "Service Court, store counter", "target": { "object": "mc.obj.store-book" } },
+        { "id": "o4", "type": "discover", "clue": "mc.ded.not-lost", "after": ["o1", "o3"], "text": "Work out whether the flour was really lost.", "where": "Ledger (L)" },
+        { "id": "o5", "type": "choice", "key": "mc.q01.tell", "after": ["o4"], "text": "Tell Siti what you found.", "where": "Merchant Street, bakery", "target": { "npc": "siti" } }
+      ],
+      "outcomes": [
+        { "id": "told", "when": { "decision": "mc.q01.tell", "is": "gondo" }, "journal": "You told Siti that Gondo invented the lost third. The bazaar will hear it by sundown.",
+          "effects": [ { "id": "mc.q01:rep:commons+1", "do": "rep", "track": "commons", "delta": 1 } ] },
+        { "id": "patient", "when": { "decision": "mc.q01.tell", "is": "wait" }, "journal": "Every sack reached Gondo, yet they weigh less than they should. You kept your verdict until you see the manifest.",
+          "effects": [ { "id": "mc.q01:flag:patient", "do": "setFlag", "flag": "mc.flag.patient-surveyor" } ] },
+        { "id": "common", "always": true, "effects": [
+          { "id": "mc.q01:coins", "do": "coins", "amount": 10 },
+          { "id": "mc.q01:toast:next", "do": "toast", "text": "Laksmi, the harbourmaster at the Sky Quay, keeps the manifests." } ] }
+      ],
+      "failure": { "retry": "none", "note": "No fail state. The quest stays active until Siti hears your answer." }
+    },
+    {
+      "id": "mc.q02.missing-manifest",
+      "island": "merchant-citadel",
+      "title": "The Missing Manifest",
+      "chapter": "The Short Weight · 2",
+      "giver": "laksmi",
+      "summary": "The Kenanga's manifest vanished from the cargo shed while Darto's porters unloaded, and the porters are blamed. Find it, and find out what the flour really weighed.",
+      "prerequisites": { "quest": "mc.q01.price-of-bread", "state": "completed" },
+      "objectives": [
+        { "id": "o1", "type": "visit", "area": "mc.area.cargo-shed", "text": "Go to the Porters' Cargo Shed on the Sky Quay.", "where": "Sky Quay, past the crane", "target": { "area": "mc.area.cargo-shed" } },
+        { "id": "o2", "type": "choice", "key": "mc.q02.darto", "text": "Hear Darto, the porters' foreman.", "where": "Sky Quay, cargo shed", "target": { "npc": "darto" } },
+        { "id": "o3", "type": "inspect", "target": "mc.obj.shed-sacks", "sub": true, "text": "Examine the Kenanga's flour sacks.", "where": "Cargo shed", "target_hint": "mc.obj.shed-sacks" },
+        { "id": "o4", "type": "collect", "item": "mc.item.manifest", "sub": true, "text": "Find the missing manifest.", "where": "Cargo shed" },
+        { "id": "o5", "type": "all", "of": ["o3", "o4"], "text": "Search the cargo shed: the sacks and the manifest.", "where": "Sky Quay, cargo shed", "target": { "area": "mc.area.cargo-shed" } },
+        { "id": "o6", "type": "inspect", "target": "mc.obj.crane-tally", "optional": true, "text": "Read the crane's tally board.", "where": "Sky Quay, treadwheel crane" },
+        { "id": "o7", "type": "talk", "npc": "mira", "node": "q02-tally", "after": ["o4"], "text": "Show the manifest to Mira, chief clerk of the Counting House.", "where": "Service Court, tally loggia", "target": { "npc": "mira" } },
+        { "id": "o8", "type": "discover", "clue": "mc.ded.damp-loss", "after": ["o5", "o7"], "text": "Compare what the flour weighed at the mill and at the gate.", "where": "Ledger (L)" },
+        { "id": "o9", "type": "deliver", "npc": "laksmi", "item": "mc.item.manifest", "after": ["o8"], "text": "Return the manifest to Laksmi.", "where": "Sky Quay, Weighhouse", "target": { "npc": "laksmi" } }
+      ],
+      "outcomes": [
+        { "id": "cleared", "when": { "decision": "mc.q02.darto", "is": "fair" }, "journal": "The manifest was on the shed table all along. You treated Darto fairly and cleared his porters." },
+        { "id": "cleared-after-accusing", "when": { "decision": "mc.q02.darto", "is": "accuse" }, "journal": "You accused Darto, then proved his porters innocent. He has not forgotten the first part.",
+          "effects": [ { "id": "mc.q02:flag:darto-hurt", "do": "setFlag", "flag": "mc.flag.darto-hurt" } ] },
+        { "id": "common", "always": true, "effects": [
+          { "id": "mc.q02:item:quay-pass", "do": "giveItem", "item": "mc.item.quay-pass" },
+          { "id": "mc.q02:coins", "do": "coins", "amount": 15 },
+          { "id": "mc.q02:start:q03", "do": "startQuest", "quest": "mc.q03.guilds-verdict" } ] }
+      ],
+      "failure": { "retry": "none", "note": "No fail state. Leaving the quay keeps the quest active; the shed stays searchable." }
+    },
+    {
+      "id": "mc.q03.guilds-verdict",
+      "island": "merchant-citadel",
+      "title": "The Guild's Verdict",
+      "chapter": "The Short Weight · 3",
+      "giver": "laksmi",
+      "summary": "Take your findings to Hartono, the Guild Master. He walks between the Counting House and the Civic Terrace. Someone will pay for the missing weight; your evidence decides who.",
+      "prerequisites": { "quest": "mc.q02.missing-manifest", "state": "completed" },
+      "objectives": [
+        { "id": "o1", "type": "talk", "npc": "hartono", "node": "hear", "text": "Find Guild Master Hartono.", "where": "Counting House, or on his walk to the Civic Terrace", "target": { "npc": "hartono" } },
+        { "id": "o2", "type": "manual", "after": ["o1"], "text": "Answer Hartono's question about the numbers.", "where": "Hartono", "target": { "npc": "hartono" } },
+        { "id": "o3", "type": "choice", "key": "mc.q03.verdict", "after": ["o2"], "text": "Give the guild your verdict.", "where": "Hartono", "target": { "npc": "hartono" } },
+        { "id": "o4", "type": "choice", "key": "mc.q03.remedy", "after": ["o3"], "text": "Decide what to do about the waiting.", "where": "Hartono", "target": { "npc": "hartono" } }
+      ],
+      "outcomes": [
+        { "id": "expose", "when": { "decision": "mc.q03.verdict", "is": "expose" }, "journal": "Gondo was fined at the Market Cross and ordered to sell flour at 8 keping again. The porters are cleared. Gondo will not forgive you.",
+          "effects": [ { "id": "mc.q03:rep:commons+2", "do": "rep", "track": "commons", "delta": 2 }, { "id": "mc.q03:rep:guild-1", "do": "rep", "track": "guild", "delta": -1 }, { "id": "mc.q03:flag:gondo-exposed", "do": "setFlag", "flag": "mc.flag.gondo-exposed" } ] },
+        { "id": "settle", "when": { "decision": "mc.q03.verdict", "is": "settle" }, "journal": "Gondo repaid Siti quietly and set flour at 9 keping. The guild keeps the record. The porters are cleared.",
+          "effects": [ { "id": "mc.q03:rep:guild+1", "do": "rep", "track": "guild", "delta": 1 }, { "id": "mc.q03:rep:commons+1", "do": "rep", "track": "commons", "delta": 1 } ] },
+        { "id": "porters", "when": { "decision": "mc.q03.verdict", "is": "porters" }, "journal": "The guild docked the porters' pay for the missing weight. Flour stays at 11 keping. Darto's crew remembers who signed it.",
+          "effects": [ { "id": "mc.q03:rep:guild+1b", "do": "rep", "track": "guild", "delta": 1 }, { "id": "mc.q03:rep:commons-2", "do": "rep", "track": "commons", "delta": -2 } ] },
+        { "id": "common", "always": true, "effects": [
+          { "id": "mc.q03:coins", "do": "coins", "amount": 25 },
+          { "id": "mc.q03:item:token", "do": "giveItem", "item": "mc.item.guild-token" },
+          { "id": "mc.q03:toast:end", "do": "toast", "text": "The Short Weight continues. Mira wonders about the guild's own weights…" } ] }
+      ],
+      "failure": { "retry": "objective", "note": "A wrong answer to Hartono's question counts as a failure; the objective stays open and Hartono asks again when you return." }
+    }
+  ],
+  "areas": [
+    { "id": "mc.area.cargo-shed", "name": "Porters' Cargo Shed", "at": [21.8, -57.5], "r": 8.0 }
+  ]
+}

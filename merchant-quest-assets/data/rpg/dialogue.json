@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "island": "merchant-citadel",
+  "note": "Authored dialogue for the seven NPCs of the Q2 slice. Everyone else keeps their ambient speech bubble (data/npc-population.json). Format: rpg/dialogue.js.",
+  "dialogues": [
+    {
+      "npc": "siti", "speaker": "Siti", "role": "Baker",
+      "entry": [
+        { "when": { "quest": "mc.q03.guilds-verdict", "state": "completed" }, "node": "after-verdict" },
+        { "when": { "objective": "mc.q01.price-of-bread#o5", "state": "active" }, "node": "report" },
+        { "when": { "quest": "mc.q01.price-of-bread", "state": "active" }, "node": "progress" },
+        { "when": { "quest": "mc.q01.price-of-bread", "state": "completed" }, "node": "after-q01" },
+        { "when": { "quest": "mc.q01.price-of-bread", "state": "declined" }, "node": "reoffer" },
+        { "node": "intro" }
+      ],
+      "nodes": {
+        "intro": { "say": "Eleven keping a sack! Last month it was eight. Gondo says the quay lost a third of the flour. A third! How does a third of anything just vanish?", "emote": "Idle_Talking_Loop",
+          "effects": [ { "id": "mc.dlg.siti:clue:price", "do": "addClue", "clue": "mc.clue.price" } ],
+          "choices": [
+            { "id": "accept", "text": "I'll find out where the flour went.", "tag": "Accept quest", "effects": [ { "id": "mc.dlg.siti:start-q01", "do": "startQuest", "quest": "mc.q01.price-of-bread" }, { "id": "mc.dlg.siti:give-bill", "do": "giveItem", "item": "mc.item.siti-receipt" } ], "goto": "thanks" },
+            { "id": "who", "text": "Who told Gondo it was lost?", "goto": "who" },
+            { "id": "decline", "text": "That's between you and Gondo.", "tag": "Decline", "effects": [ { "do": "declineQuest", "quest": "mc.q01.price-of-bread" } ], "goto": "declined" }
+          ] },
+        "who": { "say": "He says the porters. Or the damp. Or the guild. It changes with the customer. Pak Usman keeps the bonded store; he'd know what came in.", "choicesFrom": "intro" },
+        "thanks": { "say": "Here, take my bill, it has Gondo's mark on it. Ask him first. He loves to explain.", "emote": "Yes", "end": true },
+        "declined": { "say": "Then I'll keep paying eleven. Come back if you change your mind.", "emote": "Idle_No_Loop", "end": true },
+        "reoffer": { "say": "Changed your mind about the flour? I'm still paying eleven.", "choicesFrom": "intro" },
+        "progress": { "say": [
+          { "when": { "clue": "mc.ded.not-lost" }, "text": "You look like you know something." },
+          { "when": { "clue": "mc.clue.store-twelve" }, "text": "Twelve sacks in and twelve out? Then where did Gondo's third go?" },
+          { "when": { "clue": "mc.clue.gondo-third" }, "text": "Did Gondo do his speech about the quay? Pak Usman at the Service Court counts every sack in the bonded store." },
+          { "text": "Gondo's stall is in the Central Bazaar, under the striped awning. He'll tell you all about the quay." } ], "end": true },
+        "report": { "say": "Well? Was it the quay?", "emote": "Idle_Talking_Loop",
+          "choices": [
+            { "id": "tell", "text": "Every sack reached Gondo. He made up the lost third.", "tag": "Commons +1", "effects": [ { "id": "mc.dlg.siti:decide-tell", "do": "decide", "key": "mc.q01.tell", "value": "gondo" } ], "goto": "told" },
+            { "id": "wait", "text": "Every sack arrived, but they weigh less than they should. I want the manifest before I blame anyone.", "effects": [ { "id": "mc.dlg.siti:decide-wait", "do": "decide", "key": "mc.q01.tell", "value": "wait" } ], "goto": "waited" },
+            { "id": "later", "text": "Not yet.", "end": true }
+          ] },
+        "told": { "say": "That snake! Wait until the bazaar hears. Thank you. Usman says the harbourmaster keeps the manifests: Laksmi, at the Weighhouse on the Sky Quay.", "emote": "Yes", "end": true },
+        "waited": { "say": "Careful, aren't you? All right. Laksmi at the Weighhouse on the Sky Quay keeps the manifests. Take this for your trouble.", "end": true },
+        "after-q01": { "say": [
+          { "when": { "quest": "mc.q02.missing-manifest", "state": "active" }, "text": "Found that manifest yet? Laksmi must be tearing the quay apart." },
+          { "when": { "quest": "mc.q03.guilds-verdict", "state": "active" }, "text": "Hartono's deciding? Tell him eleven keping is robbery." },
+          { "text": "Laksmi at the Weighhouse keeps the manifests. The Sky Quay, down the Quay Road." } ], "end": true },
+        "after-verdict": { "say": [
+          { "when": { "quest": "mc.q03.guilds-verdict", "outcome": "expose" }, "text": "Eight keping again! And Gondo can't look me in the eye. The porters had a bun on me this morning." },
+          { "when": { "quest": "mc.q03.guilds-verdict", "outcome": "settle" }, "text": "Gondo came round with my money and a very small smile. Nine keping. I'll take it." },
+          { "text": "Still eleven. They say the porters pay for it now. I bake their bread; I know what they earn." } ], "emote": "Idle_Talking_Loop", "end": true }
+      }
+    },
+    {
+      "npc": "gondo", "speaker": "Gondo", "role": "Provisioner",
+      "entry": [
+        { "when": { "quest": "mc.q03.guilds-verdict", "state": "completed" }, "node": "after" },
+        { "when": { "objective": "mc.q01.price-of-bread#o1", "state": "active" }, "node": "claim" },
+        { "when": { "quest": "mc.q01.price-of-bread", "state": "active" }, "node": "again" },
+        { "node": "idle" }
+      ],
+      "nodes": {
+        "idle": { "say": "Best rice on the island, by any scale! Flour too, when the quay lets me have it.", "emote": "Idle_Talking_Loop",
+          "choices": [ { "id": "why", "text": "Why is flour so dear?", "goto": "why" }, { "id": "bye", "text": "Just looking.", "end": true } ] },
+        "why": { "say": "Ask the quay, friend. I only sell what reaches me.", "end": true },
+        "claim": { "say": "Ah, the baker sent you. Listen: the Kenanga came in with twelve sacks on paper, and a third of it never reached my shelf. Lost at the quay. Porters, damp, who knows. I pay more, so I charge more.", "emote": "Idle_Talking_Loop",
+          "effects": [ { "id": "mc.dlg.gondo:clue:third", "do": "addClue", "clue": "mc.clue.gondo-third" } ],
+          "choices": [
+            { "id": "store", "text": "Did anyone count the sacks at the bonded store?", "goto": "store" },
+            { "id": "scale", "text": "Who weighed what reached you?", "goto": "scale" },
+            { "id": "bye", "text": "Thanks.", "end": true }
+          ] },
+        "store": { "say": "Usman? He counts sacks, not losses. Go and ask him at the Service Court, if you like walking.", "emote": "Idle_No_Loop", "end": true },
+        "scale": { "say": "My own scale, friend. Honest as the day is long.", "end": true },
+        "again": { "say": [
+          { "when": { "clue": "mc.clue.store-twelve" }, "text": "Usman's book? Paper says what paper says. My shelf says otherwise." },
+          { "text": "Back again? I told you: the quay." } ], "end": true },
+        "after": { "say": [
+          { "when": { "quest": "mc.q03.guilds-verdict", "outcome": "expose" }, "text": "A fine at the Market Cross, my name on the board. You've cost me my good name, surveyor." },
+          { "when": { "quest": "mc.q03.guilds-verdict", "outcome": "settle" }, "text": "We settled. Quietly. I'll remember that you kept it quiet." },
+          { "text": "Told you it was the porters. The guild agrees with me." } ], "emote": "Idle_No_Loop", "end": true }
+      }
+    },
+    {
+      "npc": "usman", "speaker": "Pak Usman", "role": "Warehouse keeper",
+      "entry": [
+        { "when": { "quest": "mc.q03.guilds-verdict", "state": "completed" }, "node": "after" },
+        { "when": { "objective": "mc.q01.price-of-bread#o2", "state": "active" }, "node": "q01-store" },
+        { "when": { "objective": "mc.q01.price-of-bread#o3", "state": "active" }, "node": "book" },
+        { "when": { "quest": "mc.q02.missing-manifest", "state": "active" }, "node": "q02" },
+        { "node": "idle" }
+      ],
+      "nodes": {
+        "idle": { "say": "Nine sacks in, eight and a half out. Every week. Don't ask me where the half goes, I only count.", "end": true },
+        "q01-store": { "say": "Flour from the Kenanga? Twelve sacks, seals whole. I counted them in and I counted them out to Gondo's boy. All twelve.", "emote": "Idle_Talking_Loop",
+          "effects": [ { "id": "mc.dlg.usman:flag:book", "do": "setFlag", "flag": "mc.flag.usman-book" } ],
+          "choices": [
+            { "id": "copy", "text": "May I copy the entry?", "goto": "copy" },
+            { "id": "weigh", "text": "Did they weigh what they should?", "goto": "weigh" }
+          ] },
+        "copy": { "say": "The book's on the counter. Mind the ink.", "emote": "Yes", "end": true },
+        "weigh": { "say": "I count, surveyor. Weighing is for the gate and the manifest. The harbourmaster has the manifest, or had it. The book's on the counter if you want my numbers.", "end": true },
+        "book": { "say": "The book's on the counter, by the sacks. Copy what you need.", "end": true },
+        "q02": { "say": "A manifest gone missing? That's the harbourmaster's paper, not mine. My book is right where it belongs.", "end": true },
+        "after": { "say": "Twelve in, twelve out. Same as always. Nice to have it believed for once.", "emote": "Yes", "end": true }
+      }
+    },
+    {
+      "npc": "laksmi", "speaker": "Laksmi", "role": "Harbourmaster",
+      "entry": [
+        { "when": { "quest": "mc.q03.guilds-verdict", "state": "completed" }, "node": "after" },
+        { "when": { "objective": "mc.q02.missing-manifest#o9", "state": "active" }, "node": "return" },
+        { "when": { "quest": "mc.q02.missing-manifest", "state": "active" }, "node": "progress" },
+        { "when": { "quest": "mc.q03.guilds-verdict", "state": "active" }, "node": "go-hartono" },
+        { "when": { "quest": "mc.q02.missing-manifest", "state": "declined" }, "node": "reoffer" },
+        { "when": { "quest": "mc.q02.missing-manifest", "state": "available" }, "node": "intro" },
+        { "node": "idle" }
+      ],
+      "nodes": {
+        "idle": { "say": "Barge leaves at sore. Mind the crane.", "emote": "Idle_FoldArms_Loop",
+          "choices": [ { "id": "what", "text": "You look busy.", "goto": "busy" }, { "id": "bye", "text": "I'll leave you to it.", "end": true } ] },
+        "busy": { "say": "A manifest walked off my shed table and the guild wants someone to blame. Not your problem, surveyor. Not yet.", "end": true },
+        "intro": { "say": "You're the one asking about the baker's flour. Then you want the Kenanga's manifest. So do I. It vanished from the cargo shed while Darto's crew unloaded. The guild says porters steal. The porters say the sky does.", "emote": "Idle_Talking_Loop",
+          "choices": [
+            { "id": "accept", "text": "I'll find it.", "tag": "Accept quest", "effects": [ { "id": "mc.dlg.laksmi:start-q02", "do": "startQuest", "quest": "mc.q02.missing-manifest" } ], "goto": "go" },
+            { "id": "why", "text": "Why blame the porters?", "goto": "why" },
+            { "id": "decline", "text": "Not now.", "tag": "Decline", "effects": [ { "do": "declineQuest", "quest": "mc.q02.missing-manifest" } ], "goto": "later" }
+          ] },
+        "why": { "say": "Because theirs are the last hands on everything. Convenient, isn't it?", "choicesFrom": "intro" },
+        "go": { "say": "The cargo shed is past the crane, on the east side. Darto runs it. Don't let him charm you, and don't let him scare you.", "end": true },
+        "later": { "say": "The manifest won't find itself.", "end": true },
+        "reoffer": { "say": "Back about the manifest?", "choicesFrom": "intro" },
+        "progress": { "say": [
+          { "when": { "objective": "mc.q02.missing-manifest#o7", "state": "active" }, "text": "You found it! Then show it to the Counting House before I lock it away. Mira will want the numbers side by side." },
+          { "when": { "item": "mc.item.manifest" }, "text": "You have it. Good. Bring it back when the Counting House has seen it." },
+          { "text": "The shed's past the crane. Darto knows where everything is, when he wants to." } ], "end": true },
+        "return": { "say": "Mira's tally and my manifest. Six hundred kilograms at the mill, five hundred sixty-four at the gate. Six per cent gone in a week of damp.", "emote": "Idle_Talking_Loop",
+          "choices": [ { "id": "give", "text": "Here's your manifest.", "tag": "Return item", "effects": [ { "id": "mc.dlg.laksmi:deliver", "do": "deliver", "objective": "mc.q02.missing-manifest#o9" } ], "goto": "returned" } ] },
+        "returned": { "say": [
+          { "when": { "decision": "mc.q02.darto", "is": "accuse" }, "text": "You called Darto a thief in his own shed and then proved he isn't one. Tell him the second part yourself. Here's a quay pass. Now take your numbers to Hartono; he's at the Counting House or on his way to the terrace." },
+          { "text": "Darto's crew is clear. Good. Here's a quay pass. Now take your numbers to Hartono; he's at the Counting House or on his way to the terrace." } ], "emote": "Yes", "end": true },
+        "go-hartono": { "say": "Hartono. The Counting House in the Service Court, or walking up to the Civic Terrace. Go before he decides without you.", "end": true },
+        "after": { "say": [
+          { "when": { "decision": "mc.q03.remedy", "is": "drystore" }, "text": "A roof over the bonded store and no more washing barges over the cargo. Should have happened years ago." },
+          { "text": "One scale at the gate. Hartono's dream. Mine is a quieter quay." } ], "end": true }
+      }
+    },
+    {
+      "npc": "darto", "speaker": "Darto", "role": "Porters' foreman",
+      "entry": [
+        { "when": { "quest": "mc.q03.guilds-verdict", "state": "completed" }, "node": "after" },
+        { "when": { "all": [ { "quest": "mc.q02.missing-manifest", "state": "active" }, { "not": { "decision": "mc.q02.darto" } } ] }, "node": "q02" },
+        { "when": { "all": [ { "quest": "mc.q02.missing-manifest", "state": "active" }, { "decision": "mc.q02.darto", "is": "fair" } ] }, "node": "helpful" },
+        { "when": { "quest": "mc.q02.missing-manifest", "state": "active" }, "node": "cold" },
+        { "when": { "flag": "mc.flag.darto-hurt" }, "node": "hurt" },
+        { "node": "idle" }
+      ],
+      "nodes": {
+        "idle": { "say": "My lads never touched that crate. Or that paper. Or anything else they say we touched.", "emote": "Idle_FoldArms_Loop", "end": true },
+        "q02": { "say": "Laksmi sent you. Let me guess: my lads took her paper.", "emote": "Idle_FoldArms_Loop",
+          "choices": [
+            { "id": "fair", "text": "I'm asking, not accusing. Did anyone see the manifest?", "tag": "Commons +1", "effects": [ { "id": "mc.dlg.darto:fair", "do": "decide", "key": "mc.q02.darto", "value": "fair" }, { "id": "mc.dlg.darto:rep+1", "do": "rep", "track": "commons", "delta": 1 } ], "goto": "hint" },
+            { "id": "accuse", "text": "Your crew were the last to touch it. Where is it?", "tag": "Accuse · Commons −1", "effects": [ { "id": "mc.dlg.darto:accuse", "do": "decide", "key": "mc.q02.darto", "value": "accuse" }, { "id": "mc.dlg.darto:rep-1", "do": "rep", "track": "commons", "delta": -1 } ], "goto": "accused" }
+          ] },
+        "hint": { "say": "The clerk from the Counting House came down for the tally and left in a hurry. Papers end up on the shed table, under the tally weight. Nobody here reads, surveyor. Nobody here steals either.", "emote": "Idle_Talking_Loop", "end": true },
+        "accused": { "say": "Search my shed, then. Turn it over. And when you find nothing, remember who you called a thief.", "emote": "Idle_No_Loop", "end": true },
+        "helpful": { "say": [ { "when": { "item": "mc.item.manifest" }, "text": "Found it on the table, eh? Told you." }, { "text": "Shed table, under the tally weight. And look at the sacks while you're there. Wet to the knees, every one." } ], "end": true },
+        "cold": { "say": "You've got eyes. Use them.", "emote": "Idle_FoldArms_Loop", "end": true },
+        "hurt": { "say": "Cleared, yes. Called a thief first. My lads remember both.", "end": true },
+        "after": { "say": [
+          { "when": { "quest": "mc.q03.guilds-verdict", "outcome": "porters" }, "text": "We pay for the weather now. Thank you, surveyor. Truly." },
+          { "when": { "flag": "mc.flag.darto-hurt" }, "text": "You called us thieves, then proved we weren't. I'll drink to the second part." },
+          { "text": "My lads drink to your ledger tonight. First time anyone counted for us." } ], "emote": "Idle_Talking_Loop", "end": true }
+      }
+    },
+    {
+      "npc": "mira", "speaker": "Mira", "role": "Chief clerk",
+      "entry": [
+        { "when": { "quest": "mc.q03.guilds-verdict", "state": "completed" }, "node": "after" },
+        { "when": { "all": [ { "objective": "mc.q02.missing-manifest#o7", "state": "active" }, { "item": "mc.item.manifest" } ] }, "node": "q02-tally" },
+        { "when": { "quest": "mc.q02.missing-manifest", "state": "active" }, "node": "q02-wait" },
+        { "when": { "quest": "mc.q03.guilds-verdict", "state": "active" }, "node": "q03" },
+        { "node": "idle" }
+      ],
+      "nodes": {
+        "idle": { "say": "The ledgers are in order. The question is whether the world is.", "end": true },
+        "q02-wait": { "say": [ { "when": { "clue": "mc.clue.tally-564" }, "text": "You have my copy. The rest is arithmetic." }, { "text": "A missing manifest? Bring it to me and I'll show you what our gate scale said about the same sacks." } ], "end": true },
+        "q02-tally": { "say": "The Kenanga's manifest. Six hundred kilograms at the mill. Our gate scale said five hundred sixty-four, a week later. Here, take a copy of the tally.", "emote": "Interact",
+          "effects": [ { "id": "mc.dlg.mira:tally", "do": "giveItem", "item": "mc.item.tally-copy" }, { "id": "mc.dlg.mira:clue:564", "do": "addClue", "clue": "mc.clue.tally-564" } ],
+          "choices": [
+            { "id": "where", "text": "Six per cent. Where did it go?", "goto": "damp" },
+            { "id": "scale", "text": "Could your gate scale be wrong?", "goto": "scale" },
+            { "id": "patient", "text": "I didn't want to blame anyone before I saw both numbers.", "when": { "flag": "mc.flag.patient-surveyor" }, "goto": "respect" }
+          ] },
+        "damp": { "say": "Water. Flour weighed fresh, left damp for days beside the washing trough, then dried in the store. It isn't theft. It's waiting.", "end": true },
+        "scale": { "say": "The guild's weights are the guild's weights. I check the sums, not the iron.", "emote": "Idle_No_Loop", "end": true },
+        "respect": { "say": "That's rare in this town. I'll remember it.", "effects": [ { "id": "mc.dlg.mira:respect", "do": "setFlag", "flag": "mc.flag.mira-respects" } ], "end": true },
+        "q03": { "say": "Hartono will want numbers, not stories. Know what the mill weighed.", "end": true },
+        "after": { "say": [ { "when": { "flag": "mc.flag.mira-respects" }, "text": "Six per cent, and nobody had to be a thief. Come and see me again; there are older numbers I'd like a second pair of eyes on." }, { "text": "Six per cent. I'd have said the same, if anyone had asked me." } ], "end": true }
+      }
+    },
+    {
+      "npc": "hartono", "speaker": "Hartono", "role": "Guild Master",
+      "entry": [
+        { "when": { "quest": "mc.q03.guilds-verdict", "state": "completed" }, "node": "after" },
+        { "when": { "objective": "mc.q03.guilds-verdict#o1", "state": "active" }, "node": "hear" },
+        { "when": { "objective": "mc.q03.guilds-verdict#o2", "state": "active", "failures": 1 }, "node": "retry" },
+        { "when": { "objective": "mc.q03.guilds-verdict#o2", "state": "active" }, "node": "challenge" },
+        { "when": { "objective": "mc.q03.guilds-verdict#o3", "state": "active" }, "node": "verdict" },
+        { "when": { "objective": "mc.q03.guilds-verdict#o4", "state": "active" }, "node": "remedy" },
+        { "node": "idle" }
+      ],
+      "nodes": {
+        "idle": { "say": "One scale, one truth, at the gate.", "emote": "Idle_Talking_Loop",
+          "choices": [ { "id": "what", "text": "What do you mean?", "goto": "plan" }, { "id": "bye", "text": "Good day, Guild Master.", "end": true } ] },
+        "plan": { "say": "Every sack weighed once, at the gate, by the guild. No quarrels at the quay, no tricks at the stalls. Efficiency is a kindness, surveyor.", "end": true },
+        "hear": { "say": "Laksmi's surveyor. Mira tells me you've been reading other people's ledgers. Good. Tell me what you found.", "emote": "Idle_Talking_Loop", "goto": "challenge" },
+        "challenge": { "say": "Numbers first. What did the Kenanga's flour weigh at the mill?",
+          "choices": [
+            { "id": "w600", "text": "600 kilograms.", "effects": [ { "id": "mc.dlg.hartono:numbers-ok", "do": "completeObjective", "objective": "mc.q03.guilds-verdict#o2" } ], "goto": "verdict" },
+            { "id": "w564", "text": "564 kilograms.", "effects": [ { "do": "failObjective", "objective": "mc.q03.guilds-verdict#o2" } ], "goto": "wrong" },
+            { "id": "w400", "text": "About 400. A third was lost.", "effects": [ { "do": "failObjective", "objective": "mc.q03.guilds-verdict#o2" } ], "goto": "wrong" },
+            { "id": "check", "text": "Let me check my ledger first.", "goto": "check" }
+          ] },
+        "wrong": { "say": "That isn't what the manifest says. Come back when you know your own case, surveyor.", "emote": "Idle_No_Loop", "end": true },
+        "check": { "say": "Then check it. I'll be here, or walking.", "end": true },
+        "retry": { "say": "Ready this time? The weight at the mill.", "choicesFrom": "challenge" },
+        "verdict": { "say": [
+          { "when": { "clue": "mc.ded.damp-loss" }, "text": "Six hundred at the mill, five hundred sixty-four at my gate. So the flour wasn't stolen. Then who pays for the difference, and for the price?" },
+          { "text": "Six hundred at the mill. So who pays for what's missing?" } ],
+          "choices": [
+            { "id": "expose", "text": "Gondo. He invented a lost third and raised his price. Fine him at the Market Cross and make him sell at 8 again.", "tag": "Commons +2 · Guild −1", "when": { "all": [ { "clue": "mc.ded.not-lost" }, { "clue": "mc.ded.damp-loss" } ] }, "showDisabled": true, "reason": "You need proof of what reached Gondo and of what the flour really lost.",
+              "effects": [ { "id": "mc.dlg.hartono:verdict-expose", "do": "decide", "key": "mc.q03.verdict", "value": "expose" } ], "goto": "remedy" },
+            { "id": "settle", "text": "Gondo, quietly. He repays Siti, lowers his price, and the guild keeps it on record.", "tag": "Guild +1 · Commons +1", "when": { "all": [ { "clue": "mc.ded.not-lost" }, { "clue": "mc.ded.damp-loss" }, { "decision": "mc.q01.tell", "is": "wait" } ] }, "showDisabled": true, "reason": "Siti already knows what Gondo did; it can't be kept quiet now.",
+              "effects": [ { "id": "mc.dlg.hartono:verdict-settle", "do": "decide", "key": "mc.q03.verdict", "value": "settle" } ], "goto": "remedy" },
+            { "id": "porters", "text": "The porters had the sacks last. Let them pay.", "tag": "Guild +1 · Commons −2",
+              "effects": [ { "id": "mc.dlg.hartono:verdict-porters", "do": "decide", "key": "mc.q03.verdict", "value": "porters" }, { "id": "mc.dlg.hartono:remedy-auto", "do": "decide", "key": "mc.q03.remedy", "value": "weighhouse" } ], "goto": "porters" }
+          ] },
+        "remedy": { "say": "And the six per cent the damp takes every time? Do I build my one scale at the gate?",
+          "choices": [
+            { "id": "drystore", "text": "Roof the bonded store and stop washing barges beside the cargo.", "tag": "Growers +1", "effects": [ { "id": "mc.dlg.hartono:remedy-dry", "do": "decide", "key": "mc.q03.remedy", "value": "drystore" }, { "id": "mc.dlg.hartono:rep-growers", "do": "rep", "track": "growers", "delta": 1 } ], "goto": "done" },
+            { "id": "weighhouse", "text": "Yes. One scale at the gate, so everyone sees the same number.", "tag": "Guild +1", "effects": [ { "id": "mc.dlg.hartono:remedy-gate", "do": "decide", "key": "mc.q03.remedy", "value": "weighhouse" }, { "id": "mc.dlg.hartono:rep-guild", "do": "rep", "track": "guild", "delta": 1 } ], "goto": "done" }
+          ] },
+        "porters": { "say": "Simple, and cheap for the guild. Darto won't thank you. And I'll have my scale at the gate.", "emote": "Yes", "end": true },
+        "done": { "say": [
+          { "when": { "decision": "mc.q03.verdict", "is": "expose" }, "text": "A public fine, then. The bazaar will like it more than Gondo will. Take this token; the Counting House will open its books to you." },
+          { "text": "Quietly, then. Mira will write it up. Take this token; the Counting House will open its books to you." } ], "emote": "Yes", "end": true },
+        "after": { "say": [
+          { "when": { "decision": "mc.q03.remedy", "is": "drystore" }, "text": "A roof and a rota for the washing trough. Not my scale, but cheaper. You argue well, surveyor." },
+          { "text": "The gate scale is ordered. One scale, one truth. You'll see." } ], "emote": "Idle_Talking_Loop", "end": true }
+      }
+    }
+  ]
+}
