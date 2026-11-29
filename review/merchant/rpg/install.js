@@ -5,7 +5,7 @@ import { createEngine } from './engine.js';
 import { createDialogue } from './dialogue.js';
 import { createSaveStore } from './save.js';
 import { validateAll } from './validate.js';
-import { createUi } from './ui.js';
+import { createUi } from './ui.js?v=touch';
 import { createInteraction } from './interact.js';
 import { installWorld } from './world.js';
 import { withQ3, createBoard, validateBoard } from './board.js';

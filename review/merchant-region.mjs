@@ -7,7 +7,7 @@ import {installGait} from './merchant/wildlife-gait.js';
 import {installFootLock} from './merchant/wildlife-footlock.js';
 import {installAmbientAudio} from './merchant/ambient-audio.js';
 import {createRegionIO} from './region-io.mjs';
-import {attachMerchantRpg} from './merchant-rpg.mjs';
+import {attachMerchantRpg} from './merchant-rpg.mjs?v=touch';
 import {surface,normalizeSolids} from './terrain.mjs';
 
 function worldFauna(T,wild,region) {

@@ -160,8 +160,10 @@ export function createDragonCombat({model, clips, root, world, space, input, can
     restorePose();
     set('ready');
   }
+  let canvasPointer;
+  canvas.addEventListener('pointerdown', event => {canvasPointer = event.pointerType;}, opts);
   canvas.addEventListener('mousedown', event => {
-    if (!usable() || !input.enabled) return;
+    if (canvasPointer === 'touch' || !usable() || !input.enabled) return;
     if (event.button === 0) {
       button = true;
       audio.unlock();
@@ -171,7 +173,7 @@ export function createDragonCombat({model, clips, root, world, space, input, can
     if (event.button === 0) button = false;
     if (event.button === 2) aiming = false;
   }, opts);
-  canvas.addEventListener('pointercancel', clear, opts);
+  canvas.addEventListener('pointercancel', event => {if (event.pointerType !== 'touch') clear();}, opts);
   canvas.addEventListener('contextmenu', event => {if (usable()) event.preventDefault();}, opts);
   function setKeyboard(value) {keyboard = value; if (value) audio.unlock();}
   function fireRequest() {return button || keyboard;}
@@ -468,8 +470,10 @@ export function createDragonCombat({model, clips, root, world, space, input, can
       if (noticeUntil > 0) return notice;
       if (candidate && reachablePrey(candidate)) {
         const inRange = center(candidate).distanceTo(origin) <= (phase === 'flying' ? 4.6 + Math.min(HUNT_SPEED,flightSpeed) * .39 : 2.4);
-        return 'Hold LMB / J Fire · ' + (inRange ? wildlife.capability(candidate) === 'carcass' ? 'G Feed on ' : 'G Hunt ' : 'Approach ') + candidate.sp.toLowerCase();
+        const action = inRange ? wildlife.capability(candidate) === 'carcass' ? 'Feed on ' : 'Hunt ' : 'Approach ';
+        return (input.touchMode ? '' : 'Hold LMB / J Fire · ' + (inRange ? 'G ' : '')) + action + candidate.sp.toLowerCase();
       }
+      if (input.touchMode) return '';
       return phase === 'flying' ? 'Hold J Fire · G Hunting glide / bite' : 'Hold LMB / J Fire';
     },
     fireRequest,

@@ -1,5 +1,5 @@
 import {installNpcPopulation} from './merchant/npc-population.js';
-import {installRpg} from './merchant/rpg/install.js';
+import {installRpg} from './merchant/rpg/install.js?v=touch';
 import {clearDistance} from '../assets/js/floating-atlas/collision.js?v=73';
 
 export async function attachMerchantRpg(T, api, {io, signal, options, session, modal}) {

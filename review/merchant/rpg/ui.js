@@ -78,7 +78,8 @@ export function createUi({ engine, content, onChoose, onClose, onJournal, params
   const toasts = el('div', 'rpg-hud rpg-toasts'); toasts.setAttribute('role', 'status');
   const keys = el('div', 'rpg-hud rpg-keys', '<span class="rpg-kbd">E</span> talk / inspect &nbsp; <span class="rpg-kbd">L</span> ledger &nbsp; <span class="rpg-kbd">I</span> bag &nbsp; WASD move · Shift run · Space jump · click for mouse look');
   const dlg = el('dialog', 'rpg-dlg'); dlg.setAttribute('aria-labelledby', 'rpg-dlg-name');
-  dlg.innerHTML = '<div class="rpg-card"><div class="head"><span class="name rpg-serif" id="rpg-dlg-name"></span><span class="role"></span></div><p class="text" aria-live="polite"></p><ol></ol><div class="foot"><span>1–4 or click to answer · E continue</span><span>Esc leave</span></div></div>';
+  dlg.innerHTML = '<div class="rpg-card"><div class="head"><span class="name rpg-serif" id="rpg-dlg-name"></span><span class="role"></span></div><p class="text" aria-live="polite"></p><ol></ol><div class="foot"><span>1–4 or click to answer · E continue</span><button type="button" class="review-close">Leave</button></div></div>';
+  dlg.querySelector('.review-close').addEventListener('click', () => onClose('button'));
   const jr = el('dialog', 'rpg-jr'); jr.setAttribute('aria-label', "Surveyor's ledger");
   const dev = el('button', 'rpg-devtoggle', 'Dev panel'); dev.type = 'button'; dev.addEventListener('click', () => { document.body.classList.toggle('rpg-dev'); dev.blur(); });
   root.append(prompt, tracker, toasts, keys, dlg, jr);
@@ -137,14 +138,15 @@ export function createUi({ engine, content, onChoose, onClose, onJournal, params
         <h4>Progress</h4><p>Progress survives travel and reloads in this tab.</p>`;
     }
     const tabs = [['quests', 'Quests'], ['evidence', 'Evidence'], ['bag', 'Bag'], ['standing', 'Standing']];
-    return `<div class="rpg-card"><header><h2>Surveyor's ledger</h2><span>Merchant Citadel</span></header><nav role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${n}</button>`).join('')}</nav><div class="body">${body}</div><footer><span>L ledger · I bag · Tab switch page · Esc close</span><span>${engine.state.coins} keping</span></footer></div>`;
+    return `<div class="rpg-card"><header><h2>Surveyor's ledger</h2><span>Merchant Citadel</span></header><nav role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${n}</button>`).join('')}</nav><div class="body">${body}</div><footer><span class="review-key-hint">L ledger · I bag · Tab switch page · Esc close</span><span>${engine.state.coins} keping</span><button type="button" class="review-close" data-close>Close</button></footer></div>`;
   }
   const ext = { evidence: null };
   function renderJournal() { jr.innerHTML = journalHtml(); if (tab === 'evidence' && ext.evidence) ext.evidence.bind(jr); }
   jr.addEventListener('cancel', (e) => { if (tab === 'evidence' && ext.evidence?.escape()) e.preventDefault(); });
   jr.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.tab) { tab = b.dataset.tab; renderJournal(); jr.querySelector(`[data-tab="${tab}"]`)?.focus(); }
+    if (b.hasAttribute('data-close')) closeJournal();
+    else if (b.dataset.tab) { tab = b.dataset.tab; renderJournal(); jr.querySelector(`[data-tab="${tab}"]`)?.focus(); }
     else if (b.dataset.q) { sel = b.dataset.q; renderJournal(); }
     else if (b.dataset.track) { engine.apply([{ do: 'track', quest: b.dataset.track }]); renderJournal(); }
     else if (b.dataset.reset === '1') jr.querySelector('[data-confirm]').hidden = false;

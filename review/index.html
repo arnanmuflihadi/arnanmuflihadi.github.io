@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Urban Atlas · Adventure</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=touch">
 <main id="stage" aria-label="Urban Atlas adventure">
   <canvas tabindex="0" aria-label="Adventure view"></canvas>
   <div id="field" aria-live="polite">
@@ -17,8 +17,34 @@
   </nav>
   <p id="controls">WASD move · Shift run · Space jump · Drag to look</p>
   <p id="action" role="status" hidden></p>
+  <section class="touch-controls" aria-label="Touch game controls">
+    <div class="touch-movement">
+      <p class="touch-look">Drag the scene to look</p>
+      <div class="touch-journals" role="group" aria-label="Journal controls">
+        <button type="button" data-touch-key="l">Ledger</button>
+        <button type="button" data-touch-key="i">Bag</button>
+      </div>
+      <div class="touch-stick" data-touch-stick role="group" aria-label="Drag to move or steer">
+        <span aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="touch-actions" role="group" aria-label="Game actions">
+      <button type="button" data-touch-key="x" class="touch-weapon">Equip</button>
+      <button type="button" data-touch-key="j" class="touch-weapon touch-attack">Attack</button>
+      <button type="button" data-touch-key="f" class="touch-weapon touch-melee">Heavy</button>
+      <button type="button" data-touch-key="k" class="touch-weapon touch-melee">Guard</button>
+      <button type="button" data-touch-key="c" class="touch-weapon">Roll</button>
+      <button type="button" data-touch-key="g" class="touch-dragon">Hunt</button>
+      <button type="button" data-touch-key="j" class="touch-dragon">Fire</button>
+      <button type="button" data-touch-key="f" class="touch-landing">Land</button>
+      <button type="button" data-touch-key="c" class="touch-flying">Descend</button>
+      <button type="button" data-touch-key="shift" class="touch-speed">Run</button>
+      <button type="button" data-touch-key=" " class="touch-lift">Jump</button>
+      <button type="button" data-touch-key="e" class="touch-interact" hidden>Interact</button>
+    </div>
+  </section>
   <dialog id="panel"><h2></h2><p></p><a id="research" href="../project-transit.html" hidden>Open the transit study</a>
     <form method="dialog"><button>Return to exploration</button></form></dialog>
 </main>
-<script type="module" src="./host.mjs"></script>
+<script type="module" src="./host.mjs?v=touch"></script>
 </html>

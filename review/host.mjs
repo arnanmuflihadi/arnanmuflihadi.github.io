@@ -4,9 +4,9 @@ import {createCharacter} from '../assets/js/urban-atlas/character.js?v=50';
 import {createFollowCamera} from '../assets/js/urban-atlas/camera.js?v=e1c';
 import {clearDistance} from '../assets/js/floating-atlas/collision.js?v=73';
 import {createFlightSpace} from './assets/js/floating-atlas/dragon-flight-space.js';
-import {createDragonFlight} from './assets/js/floating-atlas/dragon-free-flight.js';
-import {createDragonCombat} from './assets/js/floating-atlas/dragon-combat.js';
-import {createInput} from './input.js';
+import {createDragonFlight} from './assets/js/floating-atlas/dragon-free-flight.js?v=touch';
+import {createDragonCombat} from './assets/js/floating-atlas/dragon-combat.js?v=touch';
+import {createInput} from './input.js?v=touch';
 import {createRegionRegistry,distanceToBounds,queryBox} from './registry.mjs';
 import {createTravelState} from './travel-state.mjs';
 import {createRegionalWildlife} from './wildlife-service.mjs';
@@ -20,6 +20,9 @@ const params=new URLSearchParams(location.search);
 const stage=document.querySelector('#stage'), canvas=stage.querySelector('canvas');
 const title=document.querySelector('#field h1'), progress=document.querySelector('#progress');
 const controls=document.querySelector('#controls'), prompt=document.querySelector('#action');
+const touchInteract=stage.querySelector('.touch-interact');
+const touchLift=stage.querySelector('.touch-lift'), touchSpeed=stage.querySelector('.touch-speed');
+const touchLanding=stage.querySelector('.touch-landing');
 const panel=document.querySelector('#panel'), research=document.querySelector('#research');
 const soundButton=document.querySelector('#sound');
 const transitProject=projectById('transit');
@@ -40,6 +43,8 @@ const merchant=registry.register({id:MERCHANT,...layout[MERCHANT],sound:{preset:
 const reviewOutfit=params.get('outfit')??'VAN';
 const startAt=params.get('start');
 const combatVariant=params.get('combat')??'native';
+stage.dataset.outfit=reviewOutfit;
+if(reviewOutfit==='ARC')stage.querySelector('.touch-attack').textContent='Cast';
 function reviewStart() {
  const regions={
   merchant:{regionId:MERCHANT,surfaceId:'merchant-citadel/paving',position:[386.971763,27.01,119.97486],yaw:4.07},
@@ -163,12 +168,14 @@ function interact(event){
     save();
   }
 }
+function label(element,value){if(element.textContent!==value)element.textContent=value;}
 function nearDiscovery(){
   return explorer&&!dragon?.active&&activeRegion===TRANSIT
     ?transit.exploration.nearestDiscovery(explorer.root.position,explorer.movement.grounded,
       transit.town.heightAt,[],groundBlocked):null;
 }
 const input=createInput(canvas,stage,pause,{
+  clear:clearInput,
   keyDown(event){
     if(!canControl())return;
     const key=event.key.toLowerCase();
@@ -192,13 +199,14 @@ const input=createInput(canvas,stage,pause,{
 document.querySelector('#pause').addEventListener('click',pause,listen);
 let pressed=null;
 canvas.addEventListener('pointerdown',event=>{
- if(event.button===0&&canControl()&&!dragon?.active&&explorer.combat)
-  pressed=[event.clientX,event.clientY];
+ if(event.pointerType!=='touch'&&event.button===0&&canControl()&&!dragon?.active&&explorer.combat)
+  pressed={id:event.pointerId,x:event.clientX,y:event.clientY};
 },listen);
-canvas.addEventListener('pointercancel',()=>{pressed=null;},listen);
+canvas.addEventListener('pointercancel',event=>{if(pressed?.id===event.pointerId)pressed=null;},listen);
 canvas.addEventListener('pointerup',event=>{
- if(pressed&&canControl()&&!dragon?.active&&explorer.movement.grounded&&
-    Math.hypot(event.clientX-pressed[0],event.clientY-pressed[1])<5){
+ if(pressed?.id!==event.pointerId)return;
+ if(canControl()&&!dragon?.active&&explorer.movement.grounded&&
+    Math.hypot(event.clientX-pressed.x,event.clientY-pressed.y)<5){
    explorer.combat?.command('attack');
    explorer.combat?.command('attack',false);
  }
@@ -236,7 +244,7 @@ async function makeProxy(){
 let merchantModule;
 function requestMerchant(){
   return registry.load(MERCHANT,async config=>{
-    merchantModule??=import('./merchant-region.mjs');
+    merchantModule??=import('./merchant-region.mjs?v=touch');
     const {loadMerchant}=await merchantModule;
     config.signal.throwIfAborted();
     await loadMerchant(T,{...config,scene,renderer,params,events:loads,own,
@@ -346,11 +354,21 @@ function frame(now){
        ?'WASD · Drag to look · X ready/lower staff · Hold/release J to cast · C roll'
        :'WASD · Drag to look · X draw/stow · J or click attack · F heavy · Hold K guard · C roll';
     }
-    const possible=canControl()&&!mounted&&(dragon?.interaction(explorer.root.position)?.label||
+    const dragonInteraction=dragon?.interaction(explorer.root.position)?.label;
+    const possible=canControl()&&!mounted&&(dragonInteraction||
       (activeRegion===TRANSIT&&transit.guild.interaction(explorer.root.position)?.label)||
       (nearDiscovery()&&'Observe the landscape'));
-    prompt.hidden=!possible||Boolean(merchantQuest()?.rpg.interact.state.focus);
-    if(possible)prompt.textContent='E · '+possible;
+    const merchantTarget=merchantQuest()?.rpg.interact.state.focus;
+    prompt.hidden=!possible||Boolean(merchantTarget);
+    if(possible)label(prompt,input.touchMode?possible:'E · '+possible);
+    if(input.touchMode){
+      const phase=stage.dataset.dragonState;
+      touchInteract.hidden=!canControl()||!(merchantTarget||possible||(mounted&&dragonInteraction));
+      label(touchInteract,mounted?'Dismount':merchantTarget?.verb||(dragonInteraction?'Mount':'Interact'));
+      label(touchLift,phase==='mounted'?'Take off':mounted?'Climb':'Jump');
+      label(touchSpeed,mounted?'Boost':'Run');
+      label(touchLanding,phase==='flying'?'Land':'Cancel');
+    }
     stage.dataset.region=floor?.regionId??(mounted?'open-sky':activeRegion??TRANSIT);
     stage.dataset.merchant=merchant.state;
     stage.dataset.inputOwner=modalOwner?'merchant-panel':panel.open?'preview-panel':mounted?'dragon':'explorer';
@@ -378,6 +396,7 @@ async function main(){
     movementOptions:{heightAt:(x,z)=>explorer?groundHeight(x,z):initialHeight(x,z),collision,bounds:700,minY:-43,maxY:190,
       recoveryPoint:transit.town.spawn,isSafe:(x,z)=>!groundBlocked(x,z)}});
   await installSignature(explorer,reviewOutfit,combatVariant);
+  stage.dataset.weapon=String(Boolean(explorer.combat));
   registry.identity('explorer',explorer.root);
   if(resume)input.yaw=saved.player.yaw??0;
   else input.yaw=transit.town.initialYaw;

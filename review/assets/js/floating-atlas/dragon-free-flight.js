@@ -129,7 +129,7 @@ export async function createDragonFlight({world, town, host, camera, input, foll
   const keys = new Set(), listeners = new AbortController();
   const status = document.createElement('div');
   status.setAttribute('role', 'status');
-  status.style.cssText = 'position:absolute;top:1rem;right:1rem;max-width:min(34rem,52%);padding:.65rem .9rem;border:1px solid #d8bc79;border-radius:.45rem;background:#182e2ae8;color:#fff5da;font:600 13px system-ui;pointer-events:none;z-index:20';
+  status.className = 'dragon-status';
   host.append(status);
 
   const active = () => phase !== 'grounded';
@@ -175,8 +175,15 @@ export async function createDragonFlight({world, town, host, camera, input, foll
       landing: onGround() ? 'Ground contact · Wings settling' : 'Landing · F Cancel',
       dismounting: 'Dismounting',
     };
+    const touchLabels = {
+      grounded: canMount(player) ? 'Dragon ready to mount' : labels.grounded,
+      mounted: 'Mounted',
+      flying: lowPass ? 'Hunting glide' : 'In flight',
+      approach: 'Landing approach',
+      landing: onGround() ? labels.landing : 'Landing',
+    };
     const hint = combat?.hint();
-    const message = [notice, labels[phase], hint].filter(Boolean).join(' · ');
+    const message = [notice, input.touchMode ? touchLabels[phase] ?? labels[phase] : labels[phase], hint].filter(Boolean).join(' · ');
     if (message !== lastNotice) {status.textContent = message; lastNotice = message;}
   }
   function fitGround(dt) {
@@ -400,7 +407,7 @@ export async function createDragonFlight({world, town, host, camera, input, foll
     if (!target) {
       world.landingEvent?.({requestId, phase:'rejected', candidates:JSON.parse(host.dataset.dragonLandingSurvey || '[]')});
       validity = 'rejected';
-      notice = 'No safe landing nearby. Fly toward an open clearing and press F';
+      notice = 'No safe landing nearby. Fly toward an open clearing';
       return;
     }
     const region = world.registry.regions.get(target.regionId);
@@ -432,7 +439,7 @@ export async function createDragonFlight({world, town, host, camera, input, foll
       } else {
         lowPass = true;
         glideAge = 0;
-        notice = 'Hunting glide · C descend · G bite · Space climb out';
+        notice = input.touchMode ? 'Use Hunt to bite or Climb to exit' : 'Hunting glide · C descend · G bite · Space climb out';
       }
     } else if (key === 'g') combat?.hunt(lowPass);
     else if (key === 'j') combat?.setKeyboard(true);
@@ -500,7 +507,7 @@ export async function createDragonFlight({world, town, host, camera, input, foll
       if (space.verticalClear(next, -Infinity, lower)) root.position.copy(next);
       speed *= Math.exp(-6 * dt);
       verticalSpeed = Math.max(0, verticalSpeed);
-      notice = lowPass ? 'Low pass · G bite · Space climb out' : 'Clearance limit. Climb or turn';
+      notice = lowPass && !input.touchMode ? 'Low pass · G bite · Space climb out' : 'Clearance limit. Climb or turn';
     }
     if (notice.startsWith('Clearance') && (climb > 0 || turn)) notice = '';
     body.rotation.z = ease(body.rotation.z, reduced() || lowPass ? 0 : turnRate * -.32 * Math.min(1, speed / 8), 5, dt);
