@@ -3,7 +3,7 @@ import {modelMetrics} from '../urban-atlas/model-library.js?v=15';
 import {toWorld,right} from './reconstruction-plan.js';
 import {clearDistance} from './collision.js?v=73';
 export const populationCatalog={townProps:{url:new URL('../../game/town-population/props.glb?v=1',import.meta.url).href,license:'CC0-1.0 · Kenney Furniture Kit / Food Kit'}};
-export function populationEnabled(url=globalThis.location?.href){const u=new URL(url);return ['localhost','127.0.0.1','[::1]'].includes(u.hostname)&&u.searchParams.get('dev-town')==='s2f'&&u.searchParams.get('town-layout')==='reset-final'&&u.searchParams.get('town-props')==='cc0';}
+export function populationEnabled(url=globalThis.location?.href){const u=new URL(url);return ['localhost','127.0.0.1','[::1]','arnanmuflihadi.github.io'].includes(u.hostname)&&u.searchParams.get('dev-town')==='s2f'&&u.searchParams.get('town-layout')==='reset-final'&&u.searchParams.get('town-props')==='cc0';}
 export const placements=[];
 const add=(id,u,v,{lift=0,turn=0,solid=false,scale=1,support=null}={})=>placements.push({id,u,v,lift,turn,solid,scale,support});
 // Two small café settings occupy the frontage, along the paving edge; the central walking corridor stays clear.

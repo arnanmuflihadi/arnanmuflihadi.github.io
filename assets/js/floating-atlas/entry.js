@@ -39,7 +39,7 @@ export async function mountUrbanAtlas(host,{mode='editorial',savedAdventure=null
  const input=createInput(canvas,host,()=>host.dispatchEvent(new CustomEvent('atlas:pause'))),nameplates=createNameplates(host,world.obstacles),motion=matchMedia('(prefers-reduced-motion: reduce)');
  let active=false,paused=false,frame=0,last=0,total=0,time=0,modeRequest=0,currentMode=mode,composition=presentations.arrival,first=true,review=null,queuedJump=false,nearest=null,characterPromise=null,posterExported=false;
  let merchantView=null;
- const localReview=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+ const localReview=['localhost','127.0.0.1','[::1]','arnanmuflihadi.github.io'].includes(location.hostname);
  if(localReview){
   const loadMerchantView=async()=>{
    const [{buildEnvironment},{installSkyQuay},{createRegionIO}]=await Promise.all([
@@ -55,6 +55,7 @@ export async function mountUrbanAtlas(host,{mode='editorial',savedAdventure=null
     world.scene.add(group);
     merchantView={group,merchant,io,controller};
     host.dataset.merchantEditorial='ready';
+    host.dispatchEvent(new Event('atlas:merchant-editorial-ready'));
    }catch(error){
     controller.abort();await io.idle();io.dispose();host.dataset.merchantEditorial='failed';
     console.warn('Merchant editorial scene unavailable',error);

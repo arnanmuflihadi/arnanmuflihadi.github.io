@@ -7,7 +7,7 @@ import {fracturedRock} from './geology.js?v=73';
 import {trailPlantGeometry} from './trail-plants.js?v=73';
 
 export const habitatCatalog=Object.fromEntries([['bush','Bush_Small.gltf'],['bloom','Bush_Small_Flowers.gltf'],['flower','Flower_3_Clump.gltf']].map(([id,file])=>['habitat-'+id,{url:new URL('../../game/nature-r0f2/'+file,import.meta.url).href,license:'CC0-1.0 · Quaternius Ultimate Stylized Nature'}]));
-export function habitatEnabled(url=globalThis.location?.href){const u=new URL(url);return ['localhost','127.0.0.1','[::1]'].includes(u.hostname)&&u.searchParams.get('dev-town')==='s2f'&&u.searchParams.get('town-layout')==='reset-final'&&u.searchParams.get('wildlife')==='r0f2'&&u.searchParams.get('nature')==='r0f2';}
+export function habitatEnabled(url=globalThis.location?.href){const u=new URL(url);return ['localhost','127.0.0.1','[::1]','arnanmuflihadi.github.io'].includes(u.hostname)&&u.searchParams.get('dev-town')==='s2f'&&u.searchParams.get('town-layout')==='reset-final'&&u.searchParams.get('wildlife')==='r0f2'&&u.searchParams.get('nature')==='r0f2';}
 // Small composed masses on the existing trail margins; none modify support or colliders.
 const clusters=[
  {zone:'forest',x:-14,z:23,r:4}, {zone:'forest',x:-28,z:22,r:4}, {zone:'forest',x:-39,z:12,r:4}, {zone:'forest',x:-52,z:13,r:4}, {zone:'forest',x:-60,z:5,r:3}, {zone:'forest',x:16,z:26,r:3},{zone:'forest',x:5,z:20,r:3},

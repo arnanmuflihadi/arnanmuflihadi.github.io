@@ -3,7 +3,7 @@ import {modelMetrics} from '../urban-atlas/model-library.js?v=15';
 import {createSupportIndex} from '../architecture-r0b1/preview.js?v=74';
 import {toWorld,toLocal,right,mainRoute} from './reconstruction-plan.js';
 export const guildCatalog={atlasGuild:{url:new URL('../../game/atlas-guild/atlas-guild.glb?v=c2-2',import.meta.url).href,license:'Project-original C2A derivative; inherited CC0 component provenance'}};
-export function guildDevelopmentEnabled(url=globalThis.location?.href){const u=new URL(url);return ['localhost','127.0.0.1','[::1]'].includes(u.hostname)&&u.searchParams.get('dev-town')==='s2f'&&u.searchParams.get('town-layout')==='reset-final'&&u.searchParams.get('town-props')==='cc0'&&u.searchParams.get('town-guild')==='r0c2';}
+export function guildDevelopmentEnabled(url=globalThis.location?.href){const u=new URL(url);return ['localhost','127.0.0.1','[::1]','arnanmuflihadi.github.io'].includes(u.hostname)&&u.searchParams.get('dev-town')==='s2f'&&u.searchParams.get('town-layout')==='reset-final'&&u.searchParams.get('town-props')==='cc0'&&u.searchParams.get('town-guild')==='r0c2';}
 export const guildSite=Object.freeze({u:0,v:32,datum:15.48,floor:16.05,entranceV:30.311157024793392,doorWidth:2.392,doorHeight:2.7,reservation:[10,8]});
 export async function integrateGuild(world,town){
  const source=(await world.library.get('atlasGuild')).scene,root=new T.Group(),[x,z]=toWorld(0,32),angle=-Math.atan2(right[1],right[0]);root.name='Atlas Guild / R0-C2 landmark';root.position.set(x,guildSite.datum,z);root.rotation.y=angle;root.add(source.clone(true));root.updateMatrixWorld(true);

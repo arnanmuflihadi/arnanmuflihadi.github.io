@@ -4,7 +4,7 @@ import {safePosition} from './support.js?v=73';
 import {blocked} from './collision.js?v=73';
 
 export const wildlifeCatalog=Object.fromEntries(['deer','fox','cow'].map(id=>['wildlife-'+id,{url:new URL('../../game/wildlife-r0f2/'+id+'.gltf',import.meta.url).href,license:'CC0-1.0 · Quaternius Ultimate Animated Animals'}]));
-export function wildlifeEnabled(url=globalThis.location?.href){const u=new URL(url);return ['localhost','127.0.0.1','[::1]'].includes(u.hostname)&&u.searchParams.get('dev-town')==='s2f'&&u.searchParams.get('town-layout')==='reset-final'&&u.searchParams.get('wildlife')==='r0f2';}
+export function wildlifeEnabled(url=globalThis.location?.href){const u=new URL(url);return ['localhost','127.0.0.1','[::1]','arnanmuflihadi.github.io'].includes(u.hostname)&&u.searchParams.get('dev-town')==='s2f'&&u.searchParams.get('town-layout')==='reset-final'&&u.searchParams.get('wildlife')==='r0f2';}
 // Habitat candidates are kept off the walking network and filtered against actual terrain and obstacles.
 const animals=[['deer',-48,8,1.45],['deer',-52,7,1.3],['deer',-59,2,1.4],['fox',-40,11,.72],['fox',-56,-9,.72],['fox',-23,-9,.7],['cow',15,5,1.3],['cow',20,5,1.35],['cow',25,3,1.25],['deer',-30,-38,1.3],['deer',-23,-37,1.25],['fox',-48,-30,.7],['deer',38,8,1.35],['cow',39,15,1.3],['deer',-66,0,1.3]];
 const patches=[[-47,8],[-54,3],[-61,1],[-36,10],[-20,1],[8,4],[19,5],[30,4],[-29,-38],[-48,-28],[34,6],[-57,-13]];

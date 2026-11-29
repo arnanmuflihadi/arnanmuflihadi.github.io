@@ -3,7 +3,7 @@ import {modelMetrics} from '../urban-atlas/model-library.js?v=15';
 import {toWorld,toLocal,right} from './reconstruction-plan.js';
 
 export const skyportCatalog={pelabuhanAwan:{url:new URL('../../game/skyport/pelabuhan-awan.glb?v=c3-final',import.meta.url).href,license:'Project-original canopy and reused civic components; Kenney Furniture Kit 2.0 CC0-1.0'}};
-export function skyportDevelopmentEnabled(url=globalThis.location?.href){const u=new URL(url);return ['localhost','127.0.0.1','[::1]'].includes(u.hostname)&&['dev-town=s2f','town-layout=reset-final','town-props=cc0','town-guild=r0c2','town-skyport=r0c3'].every(pair=>{const[k,v]=pair.split('=');return u.searchParams.get(k)===v;});}
+export function skyportDevelopmentEnabled(url=globalThis.location?.href){const u=new URL(url);return ['localhost','127.0.0.1','[::1]','arnanmuflihadi.github.io'].includes(u.hostname)&&['dev-town=s2f','town-layout=reset-final','town-props=cc0','town-guild=r0c2','town-skyport=r0c3'].every(pair=>{const[k,v]=pair.split('=');return u.searchParams.get(k)===v;});}
 export const skyportSite=Object.freeze({u:0,v:-7,datum:15.095,diameter:13,rotation:35,extension:0,vegetationMoves:0});
 
 export async function integrateSkyport(world,town){

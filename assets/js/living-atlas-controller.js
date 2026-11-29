@@ -83,7 +83,7 @@ export function bootLivingAtlas(){
   function fail(message){failed=true;state.worldReady=false;host.dataset.worldFailed='true';host.dataset.worldReady='false';if(state.mode==='adventure'||pendingControl)exitEditorial(false);setStatus(message);modeButton.textContent='World unavailable';modeButton.disabled=true;document.querySelectorAll('[data-take-control],[data-walk]').forEach(b=>b.disabled=true);}
   async function ensureWorld(){
     if(world)return world;
-    if(!worldPromise)worldPromise=import('./floating-atlas/entry.js?v=island-transition-2').then(({mountUrbanAtlas})=>mountUrbanAtlas(host,{mode:'editorial',savedAdventure:saved.adventure,savedExploration:saved.exploration,onFrame,onError:fail})).then(value=>{
+    if(!worldPromise)worldPromise=import('./floating-atlas/entry.js?v=island-scroll-3').then(({mountUrbanAtlas})=>mountUrbanAtlas(host,{mode:'editorial',savedAdventure:saved.adventure,savedExploration:saved.exploration,onFrame,onError:fail})).then(value=>{
       world=value;state.worldReady=true;host.dataset.worldReady='true';const transitStatus=chapters.find(c=>c.dataset.worldProject==='transit')?.querySelector('.living-chapter-tools span');if(transitStatus&&storyEnabled()&&world.getCapabilities?.().transitTown)transitStatus.textContent='Research available · town open for local review';world.start();refreshPause();updateScroll(false);setStatus('');return world;
     }).catch(error=>{console.error(error);fail('The live view is unavailable on this device. Every study remains readable below.');throw error;});
     return worldPromise;
@@ -132,6 +132,10 @@ export function bootLivingAtlas(){
     tools.querySelector('[data-inspect]').onclick=()=>select(p.id);
     tools.querySelector('[data-walk]')?.addEventListener('click',()=>enterAdventure(p.id));
   }
+  host.addEventListener('atlas:merchant-editorial-ready',()=>{
+    const status=chapters.find(chapter=>chapter.dataset.worldProject==='cbd')?.querySelector('.living-chapter-tools span');
+    if(status)status.textContent='Research available · Merchant Citadel open';
+  });
   modeButton.onclick=()=>pendingControl||state.mode==='adventure'?exitEditorial():enterAdventure();
   document.querySelectorAll('[data-take-control]').forEach(button=>button.onclick=()=>enterAdventure());
   host.querySelector('[data-landmark-interact]').onclick=()=>world?.interact();host.addEventListener('atlas:interact',event=>select(event.detail.projectId,{origin:event.detail.origin}));
