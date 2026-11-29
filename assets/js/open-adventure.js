@@ -1,6 +1,6 @@
 // The adventure runs in the same origin as the portfolio and keeps case studies accessible.
 document.addEventListener('click', event => {
- const control = event.target.closest?.('button[data-take-control], button[data-atlas-mode]');
+ const control = event.target.closest?.('[data-take-control], [data-atlas-mode]');
  if (!control) return;
  event.preventDefault();
  event.stopImmediatePropagation();

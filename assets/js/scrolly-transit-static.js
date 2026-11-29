@@ -6,9 +6,9 @@
 
   var DATA_VERSION = "?v=7";
   var NS = "http://www.w3.org/2000/svg";
-  var MAP_W = 1000;
-  var MAP_H = 720;
-  var MAP_PAD = 76;
+  var MAP_W = 700;
+  var MAP_H = 574;
+  var MAP_PAD = 20;
 
   var scrolly = document.querySelector("[data-transit-scrolly]");
   if (!scrolly) return;
@@ -29,11 +29,18 @@
   var caption = scrolly.querySelector("[data-scrolly-legend]");
   var progress = scrolly.querySelector("[data-scrolly-progress]");
   var stepNav = scrolly.querySelector("[data-transit-stepnav]");
+  var reading = scrolly.querySelector("[data-transit-reading]");
   var mapRoot = scrolly.querySelector("[data-transit-data-map]");
+  var svg = scrolly.querySelector("[data-map-svg]");
+  var fallback = scrolly.querySelector("[data-transit-fallback]");
   var status = scrolly.querySelector("[data-map-status]");
+  var announcement = scrolly.querySelector("[data-transit-announcement]");
   var summaryBox = scrolly.querySelector("[data-map-summary]");
   var legendBox = scrolly.querySelector("[data-map-legend]");
   var clipRect = scrolly.querySelector("[data-compare-clip]");
+  var compareControl = scrolly.querySelector("[data-transit-compare]");
+  var compareInput = scrolly.querySelector("[data-transit-split]");
+  var compareLine = scrolly.querySelector("[data-transit-divider]");
   var labelLayer = scrolly.querySelector("[data-map-labels]");
   var layerNodes = {};
 
@@ -48,9 +55,10 @@
   var mapReady = false;
   var staticOnly = scrolly.hasAttribute("data-static-story");
   var mapFeatures = [];
-  var recordsByName = {};
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var navDots = [];
+  var frame = 0;
+  var lastScroll = window.scrollY;
 
   steps.forEach(function (step) {
     // Story chapters are articles, not faux buttons. Clear attributes left by
@@ -60,16 +68,15 @@
     step.removeAttribute("aria-label");
   });
 
-  if (stepNav && steps.length) {
-    stepNav.setAttribute("role", "navigation");
-    stepNav.innerHTML = "";
+  if (stepNav) {
     steps.forEach(function (step, i) {
-      var heading = step.querySelector("h4");
       var dot = document.createElement("button");
       dot.type = "button";
-      dot.setAttribute("aria-label", "Jump to transit step " + (i + 1) + (heading ? ": " + heading.textContent : ""));
+      dot.textContent = step.getAttribute("data-control-label") || step.getAttribute("data-kicker");
+      dot.setAttribute("aria-controls", mapRoot.id);
       dot.addEventListener("click", function () {
         activateStep(i, true);
+        setText(announcement, "Map chapter: " + dot.textContent);
       });
       stepNav.appendChild(dot);
       navDots.push(dot);
@@ -195,12 +202,12 @@
   function scoreColor(value) {
     if (value == null || Number.isNaN(Number(value))) return "#2f3331";
     var v = Number(value);
-    if (v < 10) return "#efe7cf";
-    if (v < 20) return "#d8dba2";
-    if (v < 40) return "#9fc78f";
-    if (v < 60) return "#4f9a8b";
-    if (v < 75) return "#1f6678";
-    return "#12364f";
+    if (v < 10) return "#4395b7";
+    if (v < 20) return "#89bbc5";
+    if (v < 40) return "#f2d76b";
+    if (v < 60) return "#ee9c29";
+    if (v < 75) return "#db4a33";
+    return "#a1173c";
   }
 
   function deltaColor(value) {
@@ -248,13 +255,12 @@
     return path;
   }
 
-  function appendLayer(name, fillFn, opacityFn) {
+  function appendLayer(name, fillFn) {
     var layer = layerNodes[name];
     if (!layer) return;
     layer.textContent = "";
     mapFeatures.forEach(function (feature) {
       var path = createPath(feature, fillFn(feature), "transit-map-path");
-      if (opacityFn) path.setAttribute("opacity", opacityFn(feature));
       layer.appendChild(path);
     });
   }
@@ -269,14 +275,12 @@
   }
 
   function renderMapLayers() {
-    appendLayer("overview", function (feature) { return scoreColor(feature.record.skor_B); }, function () { return 0.92; });
+    appendLayer("overview", function (feature) { return scoreColor(feature.record.skor_B); });
     appendLayer("scenario-a", function (feature) { return scoreColor(feature.record.skor_A); });
     appendLayer("scenario-b", function (feature) { return scoreColor(feature.record.skor_B); });
     appendLayer("delta", function (feature) { return deltaColor(feature.record.delta); });
     appendLayer("categories", function (feature) { return categoryColor(feature.record.kat_B); });
-    appendLayer("hotspot", function (feature) { return hotspotColor(feature.record.hs_skor_B); }, function (feature) {
-      return feature.record.hs_skor_B === "Tidak Signifikan" ? 0.38 : 1;
-    });
+    appendLayer("hotspot", function (feature) { return hotspotColor(feature.record.hs_skor_B); });
     appendLayer("compare-a", function (feature) { return scoreColor(feature.record.skor_A); });
     appendLayer("compare-b", function (feature) { return scoreColor(feature.record.skor_B); });
     renderOutline();
@@ -382,13 +386,13 @@
 
   function updateLegend(target) {
     if (!legendBox) return;
-    if (target === "delta" || target === "compare") {
+    if (target === "delta") {
       legendBox.dataset.legendType = "delta";
       legendBox.innerHTML = legendRows("Delta B - A", [
-        ["#f1ecd0", "0-2 points"],
-        ["#cfe7b5", "2-5"],
-        ["#85c98d", "5-10"],
-        ["#3b9e78", "10-15"],
+        ["#f1ecd0", "0–<2 pts"],
+        ["#cfe7b5", "2–<5"],
+        ["#85c98d", "5–<10"],
+        ["#3b9e78", "10–<15"],
         ["#0f6655", "15+"]
       ]);
       return;
@@ -416,12 +420,14 @@
       return;
     }
     legendBox.dataset.legendType = "score";
-    legendBox.innerHTML = legendRows(target === "scenario-a" ? "Scenario A score" : "Scenario B score", [
-      ["#efe7cf", "0-10"],
-      ["#d8dba2", "10-20"],
-      ["#9fc78f", "20-40"],
-      ["#4f9a8b", "40-60"],
-      ["#1f6678", "60-75"]
+    var title = target === "compare" ? "Shared scenario score" : target === "scenario-a" ? "Scenario A score" : "Scenario B score";
+    legendBox.innerHTML = legendRows(title + ", 0–100", [
+      ["#4395b7", "0–<10"],
+      ["#89bbc5", "10–<20"],
+      ["#f2d76b", "20–<40"],
+      ["#ee9c29", "40–<60"],
+      ["#db4a33", "60–<75"],
+      ["#a1173c", "75–100"]
     ]);
   }
 
@@ -455,7 +461,10 @@
 
   function setMapState(target) {
     activeTarget = target || "overview";
+    if (!mapReady) return;
     if (mapRoot) mapRoot.setAttribute("data-map-state", activeTarget);
+    if (compareControl) compareControl.hidden = activeTarget !== "compare";
+    updateComparison();
 
     Object.keys(layerNodes).forEach(function (name) {
       var on = name === activeTarget;
@@ -470,11 +479,21 @@
     renderLabels(activeTarget);
   }
 
-  function setNeutralComparison() {
-    stage.style.setProperty("--split", "50%");
+  function updateComparison() {
+    var percent = compareInput ? Number(compareInput.value) : 50;
+    var position = (MAP_W * percent) / 100;
+    stage.style.setProperty("--split", percent + "%");
     if (clipRect) {
-      clipRect.setAttribute("x", (MAP_W * 0.5).toFixed(2));
-      clipRect.setAttribute("width", (MAP_W * 0.5).toFixed(2));
+      clipRect.setAttribute("x", position);
+      clipRect.setAttribute("width", MAP_W - position);
+    }
+    if (compareLine) {
+      compareLine.setAttribute("x1", position);
+      compareLine.setAttribute("x2", position);
+      compareLine.setAttribute("visibility", activeTarget === "compare" && percent > 0 && percent < 100 ? "visible" : "hidden");
+    }
+    if (compareInput) {
+      compareInput.setAttribute("aria-valuetext", percent + "% Scenario A, " + (100 - percent) + "% Scenario B");
     }
   }
 
@@ -498,9 +517,11 @@
         else dot.removeAttribute("aria-current");
       });
       scrolly.setAttribute("data-state", state);
-      setText(note, step.getAttribute("data-note"));
-      setText(kicker, step.getAttribute("data-kicker"));
-      setText(caption, step.getAttribute("data-legend"));
+      if (mapReady) {
+        setText(note, step.getAttribute("data-note"));
+        setText(kicker, step.getAttribute("data-kicker"));
+        setText(caption, step.getAttribute("data-legend"));
+      }
       if (progress) progress.style.width = (((index + 1) / steps.length) * 100).toFixed(2) + "%";
       setMapState(target);
     }
@@ -508,13 +529,17 @@
     stage.style.setProperty("--scrolly-scale", reduceMotion ? "1" : (step.getAttribute("data-scale") || "1"));
     stage.style.setProperty("--scrolly-pan-x", reduceMotion ? "0%" : (step.getAttribute("data-pan-x") || "0%"));
     stage.style.setProperty("--scrolly-pan-y", reduceMotion ? "0%" : (step.getAttribute("data-pan-y") || "0%"));
-    setNeutralComparison();
   }
 
   function activateStep(index, shouldScroll) {
     index = clamp(Number(index) || 0, 0, steps.length - 1);
-    if (shouldScroll) steps[index].scrollIntoView({ behavior: "auto", block: "center" });
     setActive(index);
+    if (shouldScroll) {
+      var chapter = steps[index].getBoundingClientRect();
+      var chapterCenter = (chapter.top + chapter.bottom) / 2;
+      // Align the requested chapter with the same reading line used on scroll.
+      window.scrollTo({ top: window.scrollY + chapterCenter - readingAnchor(), behavior: "instant" });
+    }
     return index;
   }
 
@@ -543,18 +568,29 @@
   controller.getCount = function () { return steps.length; };
   controller.destroy = function () {
     if (dataObserver) dataObserver.disconnect();
+    window.removeEventListener("scroll", scheduleReadingSync);
+    if (frame) window.cancelAnimationFrame(frame);
   };
   scrolly.storyController = Object.freeze(controller);
 
   async function loadMapData() {
+    if (status) status.textContent = "Loading interactive map…";
     try {
       var base = "maps/data/transit/";
+      async function getJson(url) {
+        var response = await fetch(base + url + DATA_VERSION);
+        if (!response.ok) throw new Error("Map data returned HTTP " + response.status);
+        return response.json();
+      }
       var responses = await Promise.all([
-        fetch(base + "kelurahan.geojson" + DATA_VERSION).then(function (r) { return r.json(); }),
-        fetch(base + "kelurahan_accessibility_60m.json" + DATA_VERSION).then(function (r) { return r.json(); })
+        getJson("kelurahan.geojson"),
+        getJson("kelurahan_accessibility_60m.json")
       ]);
       var kelurahan = responses[0];
       var accessibility = responses[1];
+      if (!kelurahan.features.length || !accessibility.records.length || !accessibility.summary) {
+        throw new Error("Incomplete transit map data");
+      }
       var recordMap = new Map();
       accessibility.records.forEach(function (record) {
         recordMap.set(key([record.kelurahan, record.kecamatan, record.kotamadya]), record);
@@ -588,14 +624,19 @@
         };
       });
       mapFeatures.summary = accessibility.summary;
-      mapFeatures.forEach(function (feature) {
-        recordsByName[feature.record.kelurahan] = feature;
-      });
-
       renderMapLayers();
       mapReady = true;
       mapRoot.classList.add("is-ready");
-      setMapState(activeTarget);
+      if (status) status.hidden = true;
+      if (svg) svg.removeAttribute("hidden");
+      if (fallback) fallback.hidden = true;
+      if (stepNav) stepNav.hidden = false;
+      if (summaryBox) summaryBox.hidden = false;
+      if (note) note.hidden = false;
+      var selectedStep = activeIndex;
+      activeIndex = -1;
+      setActive(selectedStep < 0 ? 0 : selectedStep);
+      syncReading(true);
       dispatchStoryEvent("story:layout", {
         featureCount: mapFeatures.length,
         mapReady: mapReady
@@ -605,8 +646,7 @@
         mapReady: mapReady
       });
     } catch (error) {
-      if (status) status.textContent = "The accessibility map data could not be loaded. Check the local data files and reload.";
-      console.error("Transit scrolly data load failed", error);
+      if (status) status.textContent = "Interactive map unavailable. The static Scenario B map and the full analysis remain available.";
       dispatchStoryEvent("story:error", { error: error });
     }
   }
@@ -621,7 +661,43 @@
     else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
   }
 
+  function readingAnchor() {
+    return window.innerHeight * (window.innerWidth <= 720 ? 0.78 : 0.59);
+  }
+
+  function syncReading(force) {
+    frame = 0;
+    var scroll = window.scrollY;
+    if (!reading || !mapReady || (!force && scroll === lastScroll)) return;
+    lastScroll = scroll;
+    var anchor = readingAnchor();
+    var bounds = reading.getBoundingClientRect();
+    if (bounds.top > anchor || bounds.bottom < anchor) return;
+    var index = steps.findIndex(function (step) { return step.getBoundingClientRect().bottom >= anchor; });
+    if (index >= 0) setActive(index);
+  }
+
+  function scheduleReadingSync() {
+    if (!frame) frame = window.requestAnimationFrame(function () { syncReading(false); });
+  }
+
+  if (reading) window.addEventListener("scroll", scheduleReadingSync, { passive: true });
+  if (compareInput) compareInput.addEventListener("input", updateComparison);
+  updateComparison();
   setActive(0);
+
+  document.querySelectorAll("[data-transit-embed]").forEach(function (embed) {
+    var disclosure = embed.closest("details");
+    if (!disclosure) return;
+    var loadEmbed = function () {
+      if (!disclosure.open) return;
+      embed.src = embed.getAttribute("data-transit-embed");
+      disclosure.removeEventListener("toggle", loadEmbed);
+    };
+    disclosure.hidden = false;
+    disclosure.addEventListener("toggle", loadEmbed);
+    if (disclosure.open) loadEmbed();
+  });
 
   if (staticOnly) {
     scrolly.classList.add("is-static-manual");

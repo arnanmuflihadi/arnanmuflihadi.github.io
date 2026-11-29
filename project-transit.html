@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" class="case-study-document" data-theme="light">
+<html lang="en" class="case-study-document">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Transit Accessibility in DKI Jakarta · Arnan Muflihadi</title>
 <meta name="description" content="Transit accessibility analysis for DKI Jakarta using an AHP-weighted Cumulative Opportunities Indicator, r5py routing, and Getis-Ord Gi*.">
+<script src="assets/js/theme-init.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet"></noscript>
-<script>!function(){"use strict";try{var e=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",e==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}}();</script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/css/tokens.css?v=2">
 <link rel="stylesheet" href="assets/css/base.css?v=16">
 <link rel="stylesheet" href="assets/css/style.css?v=165">
@@ -21,82 +21,259 @@
 <meta property="og:title" content="Transit Accessibility in DKI Jakarta · Arnan Muflihadi">
 <meta property="og:description" content="Transit accessibility analysis for DKI Jakarta using an AHP-weighted Cumulative Opportunities Indicator, r5py routing, and Getis-Ord Gi*.">
 <meta property="og:url" content="https://arnanmuflihadi.github.io/project-transit.html">
-<meta property="og:image" content="https://arnanmuflihadi.github.io/assets/img/transit/skor_b.jpg">
+<meta property="og:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/transit.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Transit Accessibility in DKI Jakarta · Arnan Muflihadi">
 <meta name="twitter:description" content="Transit accessibility analysis for DKI Jakarta using an AHP-weighted Cumulative Opportunities Indicator, r5py routing, and Getis-Ord Gi*.">
-<meta name="twitter:image" content="https://arnanmuflihadi.github.io/assets/img/transit/skor_b.jpg">
-<link rel="stylesheet" href="assets/css/experience.css?v=1">
-<link rel="stylesheet" href="assets/css/living-atlas.css?v=16">
+<meta name="twitter:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/transit.webp">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=3">
+  <link rel="stylesheet" href="assets/css/cartographic-cut.css?v=7">
 </head>
-<body id="top" class="secondary-page case-study-page" data-project="transit">
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="page-curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><b><span data-route-label></span><span class="page-curtain__dot">.</span></b></div>
-<script defer src="assets/js/transition-init.js?v=5"></script>
+<body id="top" class="secondary-page case-study-page editorial editorial-case cut-site" data-project="transit">
+  <a class="editorial-skip" href="#main">Skip to content</a>
+  <header class="editorial-header editorial-shell">
+    <a class="editorial-wordmark" href="index.html">Arnan Muflihadi</a>
+    <nav class="editorial-nav" aria-label="Primary navigation">
+      <a href="portfolio.html" aria-current="page">Work</a>
+      <a href="atlas.html">Atlas</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="editorial-theme" type="button" data-theme-toggle hidden><span data-theme-label>Dark</span></button>
+  </header>
 
-<header class="site-header" data-site-header>
-  <a class="site-brand" href="index.html">ARNAN MUFLIHADI</a>
-  <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-site-nav>
-    <a href="portfolio.html" aria-current="page">WORK</a><a href="about.html">ABOUT</a><a href="news.html">NEWS</a><a href="contact.html">CONTACT</a><button class="theme-toggle" data-theme-toggle aria-label="Toggle colour theme"><span aria-hidden="true">◐</span></button><button class="nav-close" type="button" data-nav-close>Close <span aria-hidden="true">×</span></button>
-  </nav><button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span></span><span></span><span></span></button>
-</header>
-<aside class="journey-rail journey-rail--chapters" aria-hidden="true" data-journey-rail>
-  <div class="journey-rail__line"><span class="journey-rail__progress" data-journey-progress></span></div>
-  <ol class="journey-rail__stops">
-    <li data-journey-stop data-target="#ch-01" style="--stop-top:0%"><span class="journey-rail__num">01</span><span class="journey-rail__label">Objective</span></li>
-    <li data-journey-stop data-target="#ch-02" style="--stop-top:16.66%"><span class="journey-rail__num">02</span><span class="journey-rail__label">Method</span></li>
-    <li data-journey-stop data-target="#ch-03" style="--stop-top:33.33%"><span class="journey-rail__num">03</span><span class="journey-rail__label">Data</span></li>
-    <li data-journey-stop data-target="#ch-04" style="--stop-top:50%"><span class="journey-rail__num">04</span><span class="journey-rail__label">Analysis</span></li>
-    <li data-journey-stop data-target="#ch-05" style="--stop-top:66.66%"><span class="journey-rail__num">05</span><span class="journey-rail__label">Findings</span></li>
-    <li data-journey-stop data-target="#ch-06" style="--stop-top:83.33%"><span class="journey-rail__num">06</span><span class="journey-rail__label">Evidence &amp; Literature</span></li>
-    <li data-journey-stop data-target="#ch-07" style="--stop-top:100%"><span class="journey-rail__num">07</span><span class="journey-rail__label">References</span></li>
-  </ol>
-</aside>
-
-<!-- ============ HERO ============ -->
 <main class="wrap" id="main" tabindex="-1">
-<header class="cs-hero">
-  <div class="topo cshero__topo" aria-hidden="true"></div>
-  <a href="portfolio.html" class="back">← Back to projects</a>
-  <h1 class="reveal">Transit Accessibility in DKI Jakarta</h1>
-  <p class="lede reveal">How evenly can DKI Jakarta residents reach 27 categories of essential urban facilities using only public transit within 60 minutes, and how large is the contribution of the Mikrotrans feeder network?</p>
-  <dl class="cs-meta reveal">
-    <div><dt class="sr-only">Study area</dt><dd>DKI Jakarta · 261 urban villages · 2,733 RW</dd></div>
-    <div><dt class="sr-only">Methods</dt><dd>COI · AHP Saaty · Getis-Ord Gi*</dd></div>
-    <div><dt class="sr-only">Tools</dt><dd>Python · r5py · GeoPandas · esda</dd></div>
-  </dl>
-  <nav class="case-outline" data-case-outline aria-label="On this page"><p>On this page</p><ol><li><a href="#ch-01"><span aria-hidden="true">01</span>Objective</a></li><li><a href="#ch-02"><span aria-hidden="true">02</span>Method</a></li><li><a href="#ch-03"><span aria-hidden="true">03</span>Data</a></li><li><a href="#ch-04"><span aria-hidden="true">04</span>Analysis</a></li><li><a href="#ch-05"><span aria-hidden="true">05</span>Findings</a></li><li><a href="#ch-06"><span aria-hidden="true">06</span>Evidence &amp; Literature</a></li><li><a href="#ch-07"><span aria-hidden="true">07</span>References</a></li></ol></nav>
-</header>
-
-<div>
-  <section class="case-evidence" data-case-journey aria-labelledby="transit-evidence-title">
-    <div class="case-evidence__intro">
-      <div>
-        <p class="case-evidence__eyebrow">01 / evidence sequence</p>
-        <h2 id="transit-evidence-title">A 60-minute threshold becomes an equity signal.</h2>
+  <header class="editorial-case-hero editorial-shell">
+    <div class="editorial-case-intro" data-editorial-motion="title">
+      <p class="editorial-byline cut-case-category"><a href="portfolio.html#atlas-transit">Work</a> / Urban mobility</p>
+      <h1>Jakarta transit accessibility</h1>
+      <div class="cut-case-details">
+        <p>How evenly can Jakarta’s residents reach essential facilities within 60 minutes by public transit, and how much does Mikrotrans change their access?</p>
+        <p class="editorial-byline">261 urban villages · 27 facility categories</p>
+        <a class="editorial-link" href="#ch-04">Explore the maps</a>
       </div>
-      <p>The moving line is a reading aid for the documented scenario chain below; it does not depict observed individual trips.</p>
     </div>
-    <div class="case-evidence__sequence">
-      <svg class="case-evidence__route" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
-        <path class="case-evidence__route-line" d="M42 42 C150 10 260 60 358 36 S562 12 658 38 S874 62 958 31 S1102 18 1158 39"></path>
-        <path class="case-evidence__route-progress" data-case-journey-route pathLength="1" d="M42 42 C150 10 260 60 358 36 S562 12 658 38 S874 62 958 31 S1102 18 1158 39"></path>
-        <circle class="case-evidence__route-node" data-case-journey-node cx="42" cy="42" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="358" cy="36" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="658" cy="38" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="958" cy="31" r="6"></circle>
-      </svg>
-      <ol class="case-evidence__steps">
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">origin frame</span><strong class="case-evidence__value">2,733 RW</strong><h3>Origins enter the same accessibility model.</h3><p>Small-area centroids are aggregated to 261 urban villages only after scoring.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">time budget</span><strong class="case-evidence__value">60 min</strong><h3>Door-to-door transit opportunity window.</h3><p>One documented weekday AM setting holds the comparison assumptions constant.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">scenario test</span><strong class="case-evidence__value">A → B</strong><h3>Mikrotrans is isolated as the network change.</h3><p>Backbone services are compared with the integrated feeder scenario.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">result</span><strong class="case-evidence__value">+26.6%</strong><h3>Average accessibility uplift.</h3><p>The gain is positive yet spatially uneven—hence the hotspot and category tests below.</p></li>
-      </ol>
+    <div class="cut-case-city" aria-hidden="true">
+      <img src="assets/img/editorial/jakarta-thamrin.jpg" width="1280" height="720" alt="" decoding="async">
     </div>
-    <p class="case-evidence__note">Source: Project AHP 60-minute case-study outputs. Accessibility is a modeled cumulative-opportunity index, not observed passenger movement.</p>
+  </header>
+
+  <nav class="editorial-case-nav editorial-shell" data-case-outline aria-label="In this study">
+    <a href="#summary">Summary</a>
+    <a href="#ch-05">Findings</a>
+    <a href="#ch-02">Methodology</a>
+    <a href="#limitations">Limitations</a>
+  </nav>
+
+  <div class="editorial-case-body">
+    <section class="editorial-summary cut-case-summary cs-section" id="summary" tabindex="-1">
+      <div class="cut-case-prose">
+        <div class="cs-section__head"><h2>Summary</h2></div>
+        <div class="cs-prose">
+          <p>Adding 99 Mikrotrans routes raised the mean modeled accessibility score from 29.67 to 37.55 across Jakarta’s 261 urban villages. Gains varied across the city. Central Jakarta retained a concentration of high scores, while several northern and eastern villages remained at the low end of the index.</p>
+          <p>The analysis compares a rail and TransJakarta backbone with the same network plus Mikrotrans. Both scenarios measure 27 categories of opportunities within the same 60-minute travel budget, using published service schedules, modeled walking and transit travel times, and consistent facility weights.</p>
+        </div>
+        <dl class="editorial-summary-stats">
+          <div><dt>Relative increase in mean score</dt><dd>26.6%</dd></div>
+          <div><dt>Kelurahan leaving the Very Low band</dt><dd>32</dd></div>
+          <div><dt>Highest-to-lowest score ratio</dt><dd>34.1×</dd></div>
+        </dl>
+        <p class="editorial-source">Source: <a href="maps/data/transit/kelurahan_accessibility_60m.json">Project AHP 60-minute results</a>. Scores describe modeled access to facilities under the study assumptions.</p>
+      </div>
+      <figure class="editorial-case-map cut-case-map">
+        <img src="assets/img/editorial/transit-scenario-b.svg" width="700" height="574" fetchpriority="high" alt="Modeled Scenario B accessibility by kelurahan. The highest-scoring areas cluster in central Jakarta, with lower scores near the northern and eastern edges.">
+        <figcaption>
+          <strong>Scenario B · Transit with Mikrotrans</strong>
+          <span>Modeled accessibility score, 0–100</span>
+          <ol class="transit-score-key" aria-label="Accessibility score ranges">
+            <li style="--map-swatch:#4395b7">0–&lt;10</li>
+            <li style="--map-swatch:#89bbc5">10–&lt;20</li>
+            <li style="--map-swatch:#f2d76b">20–&lt;40</li>
+            <li style="--map-swatch:#ee9c29">40–&lt;60</li>
+            <li style="--map-swatch:#db4a33">60–&lt;75</li>
+            <li style="--map-swatch:#a1173c">75–100</li>
+          </ol>
+        </figcaption>
+      </figure>
+    </section>
+
+  <!-- ===== ANALYSIS ===== -->
+  <section class="cs-section" id="ch-04" tabindex="-1">
+    <div class="cs-section__head reveal">
+      <h2>How access changes</h2>
+    </div>
+    <div class="cs-prose reveal">
+      <p>AHP-weighted cumulative-opportunity scoring is normalized to 0–100, then aggregated from RW to urban village. The Scenario A vs B comparison estimates the modeled effect of Mikrotrans, Getis-Ord Gi* tests Scenario B clusters, and the reported sensitivity runs retain a positive Mikrotrans gain across the tested time cutoffs and AHP weight vectors.</p>
+    </div>
+
+    <section class="transit-scrolly reveal" data-transit-scrolly aria-labelledby="transit-story-title">
+      <div class="scrolly-static-head">
+        <h3 id="transit-story-title">From the backbone network to local access</h3>
+        <p>Follow the chapters in order or select a map. Both scenarios use the same 0–100 accessibility scale.</p>
+      </div>
+
+      <div class="scrolly-static-container">
+        <div class="scrolly-static-visual">
+          <div class="scrolly-static-stage">
+            <div class="scrolly-static-kicker" data-scrolly-kicker>Scenario B · Transit with Mikrotrans</div>
+            <div class="scrolly-data-map" id="transit-story-map" data-transit-data-map data-map-state="overview">
+              <div class="transit-plot">
+                <img class="transit-map-fallback" data-transit-fallback src="assets/img/editorial/transit-scenario-b.svg" width="700" height="574" loading="lazy" alt="Scenario B accessibility rises toward central Jakarta and falls toward many northern and eastern boundary areas.">
+                <svg class="scrolly-map-svg" data-map-svg viewBox="0 0 700 574" role="img" aria-label="Modeled kelurahan accessibility in DKI Jakarta" hidden>
+                  <defs>
+                    <clipPath id="transitCompareClip">
+                      <rect data-compare-clip x="350" y="0" width="350" height="574"></rect>
+                    </clipPath>
+                  </defs>
+                  <g class="transit-map-viewport" data-map-viewport>
+                    <g class="transit-map-layer" data-map-layer="overview"></g>
+                    <g class="transit-map-layer" data-map-layer="scenario-a"></g>
+                    <g class="transit-map-layer" data-map-layer="scenario-b"></g>
+                    <g class="transit-map-layer" data-map-layer="delta"></g>
+                    <g class="transit-map-layer" data-map-layer="categories"></g>
+                    <g class="transit-map-layer" data-map-layer="hotspot"></g>
+                    <g class="transit-map-layer" data-map-layer="compare-a"></g>
+                    <g class="transit-map-layer" data-map-layer="compare-b" clip-path="url(#transitCompareClip)"></g>
+                    <g class="transit-map-outline" data-map-outline></g>
+                    <line class="transit-map-divider" data-transit-divider x1="350" x2="350" y1="6" y2="568" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" visibility="hidden"></line>
+                    <g class="transit-map-labels" data-map-labels></g>
+                  </g>
+                </svg>
+              </div>
+              <div class="transit-map-readout scrolly-map-panel">
+                <p class="transit-map-status" data-map-status role="status"></p>
+                <div class="scrolly-map-legend" data-map-legend>
+                  <b>Scenario B score, 0–100</b>
+                  <ol class="transit-score-key" aria-label="Accessibility score ranges">
+                    <li style="--map-swatch:#4395b7">0–&lt;10</li>
+                    <li style="--map-swatch:#89bbc5">10–&lt;20</li>
+                    <li style="--map-swatch:#f2d76b">20–&lt;40</li>
+                    <li style="--map-swatch:#ee9c29">40–&lt;60</li>
+                    <li style="--map-swatch:#db4a33">60–&lt;75</li>
+                    <li style="--map-swatch:#a1173c">75–100</li>
+                  </ol>
+                </div>
+                <div class="scrolly-map-summary" data-map-summary hidden></div>
+              </div>
+            </div>
+            <label class="transit-compare-control" data-transit-compare hidden>
+              Split position · Scenario A on the left, Scenario B on the right
+              <input type="range" min="0" max="100" value="50" data-transit-split>
+            </label>
+            <p class="scrolly-static-annotation" data-scrolly-note hidden></p>
+          </div>
+          <nav class="transit-chapter-controls" data-transit-stepnav aria-label="Map chapters" hidden></nav>
+          <p class="sr-only" data-transit-announcement role="status"></p>
+          <p class="scrolly-static-caption" data-scrolly-legend>Source: Project AHP scores and kelurahan boundaries.</p>
+          <noscript><p><a href="assets/img/transit/skor_b.jpg">Open the original Scenario B research figure</a>.</p></noscript>
+        </div>
+
+        <div class="scrolly-static-steps" data-transit-reading>
+          <article class="scrolly-static-step active" id="question" data-scrolly-step data-layer-target="overview" data-state="question" data-kicker="Research question" data-control-label="Overview" data-note="Scenario B provides an initial view of modeled transit access when Mikrotrans is included." data-legend="Source: Project AHP scores and kelurahan boundaries." data-scale="1" data-pan-x="0%" data-pan-y="0%">
+            <h4>How even is 60-minute transit access?</h4>
+            <p>How evenly can DKI Jakarta residents reach essential facilities by transit within 60 minutes? What is the marginal contribution of Mikrotrans/Jaklingko feeders?</p>
+          </article>
+
+          <article class="scrolly-static-step" id="backbone" data-scrolly-step data-layer-target="scenario-a" data-state="scenario-a" data-kicker="Scenario A" data-note="Baseline accessibility uses the backbone network only: BRT, MRT, LRT, and KRL, without Mikrotrans feeders." data-legend="Data layer: Scenario A score, normalized 0-100." data-scale="1.045" data-pan-x="1%" data-pan-y="-1%">
+            <h4>Baseline: backbone transit only</h4>
+            <p>Scenario A establishes the reference condition using high-capacity and backbone transit services without the Mikrotrans feeder network.</p>
+          </article>
+
+          <article class="scrolly-static-step" id="mikrotrans" data-scrolly-step data-layer-target="scenario-b" data-state="scenario-b" data-kicker="Scenario B" data-note="Scenario B adds the full Jaklingko network, including 99 Mikrotrans JAK routes, to show the integrated accessibility surface." data-legend="Data layer: Scenario B score with Mikrotrans included." data-scale="1.045" data-pan-x="-1%" data-pan-y="0%">
+            <h4>Integrated network with Mikrotrans</h4>
+            <p>The full network raises the mean modeled score by 26.6%. Central Jakarta retains the highest scores.</p>
+          </article>
+
+          <article class="scrolly-static-step" id="gain" data-scrolly-step data-layer-target="delta" data-state="delta" data-kicker="Accessibility gain" data-control-label="Gain" data-note="Delta score isolates the gain from Mikrotrans by subtracting Scenario A from Scenario B for each urban village." data-legend="Data layer: marginal accessibility impact, Delta = Scenario B minus Scenario A." data-scale="1.06" data-pan-x="-2%" data-pan-y="1%">
+            <h4>Where the feeder network changes the score</h4>
+            <p>The Mikrotrans effect is measurable and spatially uneven, improving many villages without eliminating the broader accessibility gap.</p>
+          </article>
+
+          <article class="scrolly-static-step" id="score-bands" data-scrolly-step data-layer-target="categories" data-state="categories" data-kicker="Accessibility categories" data-control-label="Score bands" data-note="The category view converts continuous Scenario B scores into interpretable groups for planning discussion." data-legend="Data layer: Scenario B accessibility categories." data-scale="1.02" data-pan-x="0%" data-pan-y="0%">
+            <h4>Interpreting the score bands</h4>
+            <p>Grouping the score makes the equity pattern easier to read: 32 kelurahan leave the Very Low category, while large low-access areas remain visible.</p>
+          </article>
+
+          <article class="scrolly-static-step" id="clusters" data-scrolly-step data-layer-target="hotspot" data-state="hotspot" data-kicker="Getis-Ord Gi*" data-control-label="Clusters" data-note="Getis-Ord Gi* identifies 75 hot-spot kelurahan and 77 cold-spot kelurahan at 95%+ confidence." data-legend="Data layer: Getis-Ord Gi* on Scenario B 60-minute score, KNN k=6, 999 permutations." data-scale="1.02" data-pan-x="0%" data-pan-y="0%">
+            <h4>Testing the cluster pattern</h4>
+            <p>Getis-Ord Gi* identifies 75 hot-spot kelurahan and 77 cold-spot kelurahan at 95%+ confidence, confirming a broad central-access cluster and a peripheral low-access ring.</p>
+          </article>
+
+          <article class="scrolly-static-step" id="comparison" data-scrolly-step data-layer-target="compare" data-state="compare" data-kicker="Side-by-side comparison" data-control-label="Compare" data-note="Drag the comparison slider, or use its arrow keys, to reveal either model on the same map." data-legend="Data layers: Scenario A and Scenario B aligned for a direct before-after comparison." data-scale="1" data-pan-x="0%" data-pan-y="0%">
+            <h4>Compare the two accessibility surfaces</h4>
+            <p>Both maps use the same scale. High-access villages remain concentrated in central Jakarta in both scenarios.</p>
+          </article>
+
+          <article class="scrolly-static-step" id="interpretation" data-scrolly-step data-layer-target="synthesis" data-state="synthesis" data-kicker="Planning implications" data-control-label="Synthesis" data-note="The feeder network helps, while persistent accessibility disparities remain relevant to RDTR/RTRW and TOD policy." data-legend="Data layer: Scenario B scores with the highest score, lowest score, and strongest gain annotated." data-scale="1.015" data-pan-x="0%" data-pan-y="0%">
+            <h4>The policy reading</h4>
+            <p>The gain from feeders and the remaining low-access areas can inform spatial equity planning, RDTR/RTRW, and transit-oriented development.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="cs-prose reveal" style="margin-top: clamp(40px, 6vw, 72px)">
+      <p>Beyond the narrative map, the dashboard now exposes the <strong>raw input layers</strong> and the <strong>60-minute kelurahan accessibility output</strong> used for the figures — the full Jaklingko transit network (TransJakarta, Mikrotrans, MRT, LRT, KRL), administrative boundaries, RW origin points, all <strong>27 facility categories</strong> (11,663 points), Scenario B accessibility scores, Mikrotrans Δ-score, and Getis-Ord Gi* cluster layer.</p>
+    </div>
+
+    <figure class="figure reveal">
+      <details class="transit-embed" hidden>
+        <summary>Show explorer inline</summary>
+        <div class="dash-embed"><iframe title="Interactive raw-data and score-output explorer for the DKI Jakarta transit accessibility study" data-transit-embed="maps/transit_dashboard.html?v=6" loading="lazy"></iframe></div>
+      </details>
+      <figcaption class="figcap--row">
+        <span>Interactive explorer — toggle the transit, boundary, facility, accessibility-score, and Mikrotrans-delta layers.</span>
+        <a href="maps/transit_dashboard.html?v=6">Open explorer</a>
+      </figcaption>
+    </figure>
+
+    <div class="cs-prose reveal" style="margin-top: clamp(40px, 6vw, 72px)">
+      <p>The same network also powers <strong>Mini Jabodetabek 3D</strong>, a standalone agent-based digital twin: schedule-driven TransJakarta, MRT, LRT, KRL and airport-rail vehicles animate along their real GTFS shapes, and an agent-based simulation shows residents riding Mikrotrans feeders from their RW centroid to essential facilities — the accessibility model above, in motion.</p>
+    </div>
+
+    <figure class="figure reveal">
+      <details class="transit-embed" hidden>
+        <summary>Show simulation inline</summary>
+        <div class="dash-embed"><iframe title="Mini Jabodetabek 3D — agent-based transit simulation" data-transit-embed="dki-3d/" loading="lazy"></iframe></div>
+      </details>
+      <figcaption class="figcap--row">
+        <span>Mini Jabodetabek 3D — live schedule-based vehicles and an agent-based accessibility simulation.</span>
+        <a href="dki-3d/">Open the 3D simulation</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== RESULTS ===== -->
+  <section class="cs-section" id="ch-05" tabindex="-1">
+    <div class="cs-section__head reveal">
+      <h2>Findings</h2>
+    </div>
+
+    <ul class="transit-findings">
+      <li><strong>A wide accessibility gap.</strong> The ratio of the highest Scenario B score (Petamburan 84.23) to the lowest (Pondok Ranggon 2.47) reaches <strong>34×</strong>. Central Jakarta remains far above the outer periphery.</li>
+      <li><strong>Mikrotrans gains vary by location.</strong> Average score rises <strong>+7.89 points (+26.6%)</strong>, with the strongest gain in Sukabumi Utara (+32.83). Many of the largest modeled gains occur in western and central kelurahan.</li>
+      <li><strong>First- and last-mile access remains a planning question</strong> in the outer periphery. Even after Mikrotrans, the lowest Scenario B score is Pondok Ranggon at 2.47/100, showing that large edge areas remain effectively isolated within the 60-minute transit budget.</li>
+      <li><strong>A clustered core–periphery pattern.</strong> Getis-Ord Gi* identifies 75 hot-spot kelurahan and 77 cold-spot kelurahan at 95%+ confidence. In this model output, high and low access cluster rather than appearing as isolated locations.</li>
+      <li><strong>Sensitivity check.</strong> Threshold sensitivity yields Spearman ρ = 0.92–0.98 across the 30/45/60-minute cutoffs, and the AHP weight-vector check keeps the Mikrotrans gain positive under every tested weighting.</li>
+    </ul>
+
+    <div class="cs-prose reveal" style="margin-top:36px">
+      <table class="dtable">
+        <thead><tr><th>Statistic (n=261)</th><th class="num">Score A</th><th class="num">Score B</th><th class="num">Δ</th></tr></thead>
+        <tbody>
+          <tr><td>Mean</td><td class="num">29.67</td><td class="num">37.55</td><td class="num"><strong>+7.89</strong></td></tr>
+          <tr><td>Median</td><td class="num">27.77</td><td class="num">37.45</td><td class="num">+7.28</td></tr>
+          <tr><td>Maximum</td><td class="num">73.62</td><td class="num">84.23</td><td class="num">+32.83</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Conclusion:</strong> In the modeled Scenario B network, the highest village score is 84.23/100 and access remains uneven. Getis-Ord Gi* identifies a central hot-spot cluster and a peripheral cold-spot ring; Pondok Ranggon records 2.47/100 within the 60-minute setting. Mikrotrans adds a positive but geographically uneven modeled gain, with the largest reported increase in Sukabumi Utara (+32.83). That gain remains positive in the reported cutoff and weight-vector sensitivity runs.</p>
+    </div>
   </section>
 
   <!-- ===== OBJECTIVE ===== -->
   <section class="cs-section" id="ch-01" tabindex="-1">
     <div class="cs-section__head reveal">
-      <span class="idx">01</span>
       <h2>Objective</h2>
     </div>
     <div class="cs-prose reveal">
@@ -115,8 +292,7 @@
   <!-- ===== METHODOLOGY ===== -->
   <section class="cs-section" id="ch-02" tabindex="-1">
     <div class="cs-section__head reveal">
-      <span class="idx">02</span>
-      <h2>Method</h2>
+      <h2>Methodology</h2>
     </div>
     <div class="dflow reveal" aria-label="Methodology pipeline, four phases">
       <div class="dflow__phase">
@@ -173,7 +349,6 @@ Score(rw)   = (RawScore / S_max) × 100
   <!-- ===== DATA ===== -->
   <section class="cs-section" id="ch-03" tabindex="-1">
     <div class="cs-section__head reveal">
-      <span class="idx">03</span>
       <h2>Data</h2>
     </div>
     <div class="cs-prose full reveal">
@@ -190,237 +365,28 @@ Score(rw)   = (RawScore / S_max) × 100
     </div>
   </section>
 
-  <!-- ===== ANALYSIS ===== -->
-  <section class="cs-section" id="ch-04" tabindex="-1">
-    <div class="cs-section__head reveal">
-      <span class="idx">04</span>
-      <h2>Analysis</h2>
-    </div>
-    <div class="cs-prose reveal">
-      <p>AHP-weighted cumulative-opportunity scoring is normalized to 0–100, then aggregated from RW to urban village. The Scenario A vs B comparison estimates the modeled effect of Mikrotrans, Getis-Ord Gi* tests Scenario B clusters, and the reported sensitivity runs retain a positive Mikrotrans gain across the tested time cutoffs and AHP weight vectors.</p>
-    </div>
-
-    <section class="transit-scrolly reveal" data-transit-scrolly aria-labelledby="transit-story-title">
-      <div class="scrolly-static-head">
-        <h3 id="transit-story-title">From baseline access to feeder-network impact</h3>
-        <p>The sequence reads the 60-minute case-study figures in order: baseline accessibility, integrated network access, Mikrotrans uplift, accessibility categories, Getis-Ord Gi* clustering, then a final synthesis.</p>
-      </div>
-
-      <div class="scrolly-static-container">
-        <div class="scrolly-static-visual" aria-hidden="false">
-          <div class="scrolly-static-stage" aria-live="polite">
-            <div class="scrolly-static-progress" aria-hidden="true"><span data-scrolly-progress></span></div>
-            <div class="scrolly-static-kicker" data-scrolly-kicker>Research question</div>
-
-            <div class="scrolly-data-map" data-transit-data-map data-map-state="overview">
-              <div class="scrolly-data-map__status" data-map-status>Loading kelurahan accessibility data…</div>
-              <svg class="scrolly-map-svg" data-map-svg viewBox="0 0 1000 720" role="img" aria-label="Data-driven DKI Jakarta kelurahan accessibility map rendered from raw score output">
-                <defs>
-                  <clipPath id="transitCompareClip">
-                    <rect data-compare-clip x="500" y="0" width="500" height="720"></rect>
-                  </clipPath>
-                </defs>
-                <g class="transit-map-frame" aria-hidden="true">
-                  <path d="M86 620h828" class="transit-map-scale-line"></path>
-                  <text x="86" y="644">DKI Jakarta kelurahan output · 60-minute transit budget</text>
-                </g>
-                <g class="transit-map-viewport" data-map-viewport>
-                  <g class="transit-map-layer" data-map-layer="overview"></g>
-                  <g class="transit-map-layer" data-map-layer="scenario-a"></g>
-                  <g class="transit-map-layer" data-map-layer="scenario-b"></g>
-                  <g class="transit-map-layer" data-map-layer="delta"></g>
-                  <g class="transit-map-layer" data-map-layer="categories"></g>
-                  <g class="transit-map-layer" data-map-layer="hotspot"></g>
-                  <g class="transit-map-layer" data-map-layer="compare-a"></g>
-                  <g class="transit-map-layer" data-map-layer="compare-b" clip-path="url(#transitCompareClip)"></g>
-                  <g class="transit-map-outline" data-map-outline></g>
-                  <g class="transit-map-labels" data-map-labels></g>
-                </g>
-              </svg>
-              <div class="scrolly-map-panel" aria-live="polite">
-                <div class="scrolly-map-summary" data-map-summary>Joining score records to kelurahan geometry…</div>
-                <div class="scrolly-map-legend" data-map-legend></div>
-              </div>
-              <div class="compare-divider" aria-hidden="true"><span></span></div>
-              <div class="compare-label compare-label--a">Scenario A</div>
-              <div class="compare-label compare-label--b">Scenario B</div>
-            </div>
-
-            <div class="scrolly-static-spotlight scrolly-static-spotlight--west" aria-hidden="true"></div>
-            <div class="scrolly-static-spotlight scrolly-static-spotlight--core" aria-hidden="true"></div>
-            <div class="scrolly-static-spotlight scrolly-static-spotlight--periphery" aria-hidden="true"></div>
-
-            <div class="scrolly-static-callout scrolly-static-callout--west" aria-hidden="true">
-              <strong>Largest gains</strong>
-              <span>Mikrotrans adds the strongest uplift where feeder access connects into mature trunk corridors.</span>
-            </div>
-            <div class="scrolly-static-callout scrolly-static-callout--core" aria-hidden="true">
-              <strong>Hot/cold spot divide</strong>
-              <span>Getis-Ord Gi* separates the central hot-spot cluster from the peripheral cold-spot ring.</span>
-            </div>
-            <div class="scrolly-static-callout scrolly-static-callout--periphery" aria-hidden="true">
-              <strong>Persistent gap</strong>
-              <span>Northern and eastern peripheries remain well below the city core.</span>
-            </div>
-
-            <div class="scrolly-static-annotation" data-scrolly-note>The analysis moves from joined kelurahan score data into the layers that explain the accessibility pattern.</div>
-          </div>
-          <div class="scrolly-static-stepnav" data-transit-stepnav aria-label="Transit story chapters"></div>
-          <p class="scrolly-static-caption" data-scrolly-legend>The sequence is rendered from kelurahan.geojson joined to kelurahan_accessibility_60m.json.</p>
-        </div>
-
-        <div class="scrolly-static-steps">
-          <article class="scrolly-static-step active" data-scrolly-step data-layer-target="overview" data-state="question" data-kicker="Research question" data-note="The study asks whether essential facilities are reachable within a 60-minute transit budget, and what Mikrotrans adds to that baseline." data-legend="Data layer: joined kelurahan polygons and latest Project AHP 60-minute score records." data-scale="1.015" data-pan-x="0%" data-pan-y="0%">
-            <span class="scrolly-static-step__num">01 / 08</span>
-            <h4>How even is 60-minute transit access?</h4>
-            <p>How evenly can DKI Jakarta residents reach essential facilities by transit within 60 minutes? What is the marginal contribution of Mikrotrans/Jaklingko feeders?</p>
-          </article>
-
-          <article class="scrolly-static-step" data-scrolly-step data-layer-target="scenario-a" data-state="scenario-a" data-kicker="Scenario A" data-note="Baseline accessibility uses the backbone network only: BRT, MRT, LRT, and KRL, without Mikrotrans feeders." data-legend="Data layer: Scenario A score, normalized 0-100." data-scale="1.045" data-pan-x="1%" data-pan-y="-1%">
-            <span class="scrolly-static-step__num">02 / 08</span>
-            <h4>Baseline: backbone transit only</h4>
-            <p>Scenario A establishes the reference condition using high-capacity and backbone transit services without the Mikrotrans feeder network.</p>
-          </article>
-
-          <article class="scrolly-static-step" data-scrolly-step data-layer-target="scenario-b" data-state="scenario-b" data-kicker="Scenario B" data-note="Scenario B adds the full Jaklingko network, including 99 Mikrotrans JAK routes, to show the integrated accessibility surface." data-legend="Data layer: Scenario B score with Mikrotrans included." data-scale="1.045" data-pan-x="-1%" data-pan-y="0%">
-            <span class="scrolly-static-step__num">03 / 08</span>
-            <h4>Integrated network with Mikrotrans</h4>
-            <p>The full network raises average accessibility by 26.6%, but the map still shows a strong center-periphery structure rather than uniform coverage.</p>
-          </article>
-
-          <article class="scrolly-static-step" data-scrolly-step data-layer-target="delta" data-state="delta" data-kicker="Delta accessibility" data-note="Delta score isolates the gain from Mikrotrans by subtracting Scenario A from Scenario B for each urban village." data-legend="Data layer: marginal accessibility impact, Delta = Scenario B minus Scenario A." data-scale="1.06" data-pan-x="-2%" data-pan-y="1%">
-            <span class="scrolly-static-step__num">04 / 08</span>
-            <h4>Where the feeder network changes the score</h4>
-            <p>The Mikrotrans effect is measurable and spatially uneven, improving many villages without eliminating the broader accessibility gap.</p>
-          </article>
-
-          <article class="scrolly-static-step" data-scrolly-step data-layer-target="categories" data-state="categories" data-kicker="Accessibility categories" data-note="The category view converts continuous Scenario B scores into interpretable groups for planning discussion." data-legend="Data layer: Scenario B accessibility categories." data-scale="1.02" data-pan-x="0%" data-pan-y="0%">
-            <span class="scrolly-static-step__num">05 / 08</span>
-            <h4>Interpreting the score bands</h4>
-            <p>Grouping the score makes the equity pattern easier to read: 32 kelurahan leave the Very Low category, while large low-access areas remain visible.</p>
-          </article>
-
-          <article class="scrolly-static-step" data-scrolly-step data-layer-target="hotspot" data-state="hotspot" data-kicker="Getis-Ord Gi*" data-note="Getis-Ord Gi* identifies 75 hot-spot kelurahan and 77 cold-spot kelurahan at 95%+ confidence." data-legend="Data layer: Getis-Ord Gi* on Scenario B 60-minute score, KNN k=6, 999 permutations." data-scale="1.02" data-pan-x="0%" data-pan-y="0%">
-            <span class="scrolly-static-step__num">06 / 08</span>
-            <h4>Testing the cluster pattern</h4>
-            <p>Getis-Ord Gi* identifies 75 hot-spot kelurahan and 77 cold-spot kelurahan at 95%+ confidence, confirming a broad central-access cluster and a peripheral low-access ring.</p>
-          </article>
-
-          <article class="scrolly-static-step" data-scrolly-step data-layer-target="compare" data-state="compare" data-kicker="Side-by-side comparison" data-note="The before-after wipe compares Scenario A and Scenario B while keeping the map frame aligned." data-legend="Data layers: Scenario A and Scenario B aligned for a direct before-after comparison." data-scale="1.025" data-pan-x="0%" data-pan-y="0%">
-            <span class="scrolly-static-step__num">07 / 08</span>
-            <h4>Compare the two accessibility surfaces</h4>
-            <p>Mikrotrans improves accessibility, but benefits are spatially uneven rather than a citywide equalizer.</p>
-          </article>
-
-          <article class="scrolly-static-step" data-scrolly-step data-layer-target="synthesis" data-state="synthesis" data-kicker="Final insight" data-note="The feeder network helps, but accessibility inequality remains and should inform spatial equity planning, RDTR/RTRW, and TOD policy." data-legend="Data layer: Scenario B with the highest score, lowest score, strongest delta, and Gi* clusters highlighted." data-scale="1.015" data-pan-x="0%" data-pan-y="0%">
-            <span class="scrolly-static-step__num">08 / 08</span>
-            <h4>The policy reading</h4>
-            <p>The feeder network helps, but accessibility inequality remains. The result can support spatial equity planning, RDTR/RTRW, and TOD policy.</p>
-          </article>
-        </div>
+    <section class="cs-section" id="limitations" tabindex="-1">
+      <div class="cs-section__head"><h2>Limitations</h2></div>
+      <div class="cs-prose">
+        <p>The comparison describes accessibility for a representative adult traveler under one weekday morning schedule and one set of walking assumptions. Travelers’ actual trips, crowding, service disruptions, fares, and individual mobility needs can differ from the model.</p>
+        <p>RW centroids stand in for trip origins and results are averaged to the kelurahan. That aggregation can conceal differences within a village. Facility counts measure opportunities within reach; facility capacity, service quality, and observed use are outside the score.</p>
+        <p>The 60-minute cutoff and AHP weights affect score levels. The documented sensitivity runs preserved positive average Mikrotrans gains across the tested cutoffs and weights. The Gi* results also depend on the specified six-neighbor spatial configuration.</p>
       </div>
     </section>
-
-    <div class="cs-prose reveal" style="margin-top: clamp(40px, 6vw, 72px)">
-      <p>Beyond the narrative map, the dashboard now exposes the <strong>raw input layers</strong> and the <strong>60-minute kelurahan accessibility output</strong> used for the figures — the full Jaklingko transit network (TransJakarta, Mikrotrans, MRT, LRT, KRL), administrative boundaries, RW origin points, all <strong>27 facility categories</strong> (11,663 points), Scenario B accessibility scores, Mikrotrans Δ-score, and Getis-Ord Gi* cluster layer.</p>
-    </div>
-
-    <figure class="figure reveal">
-      <div class="dash-embed">
-        <iframe src="maps/transit_dashboard.html?v=6" title="Interactive raw-data and score-output explorer for the DKI Jakarta transit accessibility study" loading="lazy" data-map-fallback></iframe>
-      </div>
-      <figcaption class="figcap--row">
-        <span>Interactive explorer — toggle the transit, boundary, facility, accessibility-score, and Mikrotrans-delta layers.</span>
-      </figcaption>
-    </figure>
-
-    <div class="cs-prose reveal" style="margin-top: clamp(40px, 6vw, 72px)">
-      <p>The same network also powers <strong>Mini Jabodetabek 3D</strong>, a standalone agent-based digital twin: schedule-driven TransJakarta, MRT, LRT, KRL and airport-rail vehicles animate along their real GTFS shapes, and an agent-based simulation shows residents riding Mikrotrans feeders from their RW centroid to essential facilities — the accessibility model above, in motion.</p>
-    </div>
-
-    <figure class="figure reveal">
-      <div class="dash-embed">
-        <iframe src="dki-3d/" title="Mini Jabodetabek 3D — agent-based transit simulation" loading="lazy" data-map-fallback></iframe>
-      </div>
-      <figcaption class="figcap--row">
-        <span>Mini Jabodetabek 3D — live schedule-based vehicles and an agent-based accessibility simulation.</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <!-- ===== RESULTS ===== -->
-  <section class="cs-section" id="ch-05" tabindex="-1">
-    <div class="cs-section__head reveal">
-      <span class="idx">05</span>
-      <h2>Findings</h2>
-    </div>
-
-    <div class="stats reveal">
-      <div class="stat"><div class="v">34×</div><div class="k">Center–periphery inequality ratio</div></div>
-      <div class="stat"><div class="v">+26.6%</div><div class="k">Average uplift from Mikrotrans</div></div>
-      <div class="stat"><div class="v">32</div><div class="k">Kelurahan leaving "Very Low"</div></div>
-      <div class="stat"><div class="v">75 : 77</div><div class="k">Hot Spot : Cold Spot kelurahan</div></div>
-    </div>
-
-    <div class="scrolly" data-scrolly>
-      <div class="scrolly__sticky">
-        <div class="scrolly__visual" data-scrolly-visual="0">
-          <div class="scrolly__num">34×</div>
-          <div class="scrolly__label">Center–periphery inequality ratio</div>
-        </div>
-      </div>
-      <div class="scrolly__steps">
-        <div class="scrolly__step is-active" data-num="34×" data-label="Center–periphery inequality ratio">
-          <span class="scrolly__step-idx">01</span>
-          <p><strong>Extreme vertical inequality.</strong> The ratio of the highest Scenario B score (Petamburan 84.23) to the lowest (Pondok Ranggon 2.47) reaches <strong>34×</strong>. Central Jakarta remains far above the outer periphery.</p>
-        </div>
-        <div class="scrolly__step" data-num="+26.6%" data-label="Average uplift from Mikrotrans">
-          <span class="scrolly__step-idx">02</span>
-          <p><strong>Mikrotrans = a significant but concentrated lever.</strong> Average score rises <strong>+7.89 points (+26.6%)</strong>, with the strongest gain in Sukabumi Utara (+32.83). Mikrotrans works best where feeder access connects into mature trunk corridors.</p>
-        </div>
-        <div class="scrolly__step" data-num="&lt;10/100" data-label="Score in the isolated periphery">
-          <span class="scrolly__step-idx">03</span>
-          <p><strong>Bottleneck = first/last-mile gap</strong> in the outer periphery. Even after Mikrotrans, the lowest Scenario B score is Pondok Ranggon at 2.47/100, showing that large edge areas remain effectively isolated within the 60-minute transit budget.</p>
-        </div>
-        <div class="scrolly__step" data-num="75 : 77" data-label="Hot Spot : Cold Spot kelurahan">
-          <span class="scrolly__step-idx">04</span>
-          <p><strong>A clustered core-periphery pattern.</strong> Getis-Ord Gi* identifies 75 hot-spot kelurahan and 77 cold-spot kelurahan at 95%+ confidence. In this model output, high and low access cluster rather than appearing as isolated locations.</p>
-        </div>
-        <div class="scrolly__step" data-num="ρ=0.92–0.98" data-label="Rank stability, threshold & AHP sensitivity">
-          <span class="scrolly__step-idx">05</span>
-          <p><strong>Sensitivity check.</strong> Threshold sensitivity yields Spearman ρ = 0.92–0.98 across the 30/45/60-minute cutoffs, and the AHP weight-vector check keeps the Mikrotrans gain positive under every tested weighting.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="cs-prose reveal" style="margin-top:36px">
-      <table class="dtable">
-        <thead><tr><th>Statistic (n=261)</th><th class="num">Score A</th><th class="num">Score B</th><th class="num">Δ</th></tr></thead>
-        <tbody>
-          <tr><td>Mean</td><td class="num">29.67</td><td class="num">37.55</td><td class="num"><strong>+7.89</strong></td></tr>
-          <tr><td>Median</td><td class="num">27.77</td><td class="num">37.45</td><td class="num">+7.28</td></tr>
-          <tr><td>Maximum</td><td class="num">73.62</td><td class="num">84.23</td><td class="num">+32.83</td></tr>
-        </tbody>
-      </table>
-      <p><strong>Conclusion:</strong> In the modeled Scenario B network, the highest village score is 84.23/100 and access remains uneven. Getis-Ord Gi* identifies a central hot-spot cluster and a peripheral cold-spot ring; Pondok Ranggon records 2.47/100 within the 60-minute setting. Mikrotrans adds a positive but geographically uneven modeled gain, with the largest reported increase in Sukabumi Utara (+32.83). That gain remains positive in the reported cutoff and weight-vector sensitivity runs.</p>
-    </div>
-  </section>
 
   <!-- ===== LITERATURE MAP ===== -->
   <section class="cs-section" id="ch-06" tabindex="-1">
     <div class="cs-section__head reveal">
-      <span class="idx">06</span>
       <h2>Evidence &amp; Literature</h2>
     </div>
     <div id="literature-map-transit" class="literature-map reveal" data-literature-map="transit" role="region" aria-label="Literature map for the transit accessibility case study">
-      <p class="literature-map__loading">Loading literature map...</p>
+      <p class="literature-map__loading">See the <a href="#ch-07">full references</a>.</p>
     </div>
   </section>
 
   <!-- ===== REFERENCES ===== -->
   <section class="cs-section" id="ch-07" tabindex="-1">
     <div class="cs-section__head reveal">
-      <span class="idx">07</span>
       <h2>References</h2>
     </div>
     <div class="cs-refs full reveal">
@@ -454,20 +420,23 @@ Score(rw)   = (RawScore / S_max) × 100
   <a href="project-pangan.html"><span class="label">Next project</span><span class="t">Rice supply chain in West Java →</span></a>
 </nav>
 
-<footer class="site-footer">
-  <span>© <span data-year>2026</span> Arnan Muflihadi</span><span>Urban planner / GIS analyst</span><nav class="site-footer__links" aria-label="Footer links"><a href="mailto:arnanmuflihadi@gmail.com">Email</a><a href="#top">Back to top <span aria-hidden="true" class="ui-arrow ui-arrow--up"></span></a></nav>
+<footer class="editorial-footer editorial-shell">
+  <div><strong>Arnan Muflihadi</strong><p>Urban planner &amp; geospatial analyst</p></div>
+  <nav aria-label="Footer links">
+    <a href="mailto:arnanmuflihadi@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/arnan-m-999ab5165">LinkedIn</a>
+    <a href="https://public.tableau.com/app/profile/arnan.muflihadi">Tableau</a>
+    <a href="assets/cv.pdf">CV</a>
+    <a href="contact.html">Contact</a>
+    <a href="#top">Back to top</a>
+  </nav>
+  <small class="cut-credit"><a href="https://commons.wikimedia.org/wiki/File:View_of_Jakarta_skyline_seen_from_Jalan_Kendal,_Thamrin_(1).jpg">Jakarta photo by Sam Hidayat</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped, monochrome</small>
 </footer>
 
-<script defer src="assets/js/main.js?v=26"></script>
+<script defer src="assets/js/main.js?v=28"></script>
 <script defer src="assets/js/collapsible.js?v=1"></script>
 <script defer src="assets/js/microinteraction.js?v=1"></script>
-<script defer src="assets/js/scrolly-transit-static.js?v=16"></script>
+<script defer src="assets/js/scrolly-transit-static.js?v=19"></script>
 <script defer src="assets/js/literature-map.js?v=7"></script>
-
-<script defer src="assets/js/vendor/gsap.min.js"></script>
-<script defer src="assets/js/vendor/ScrollTrigger.min.js"></script>
-<script defer src="assets/js/site-shell.js?v=16"></script>
-<script defer src="assets/js/motion.js?v=45"></script>
-<script type="module" src="assets/js/experience-controller.js?v=16"></script>
 </body>
 </html>

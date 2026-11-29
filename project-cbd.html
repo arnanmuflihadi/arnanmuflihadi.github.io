@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mapping Indonesia's Business Centers with DBSCAN · Arnan Muflihadi</title>
 <meta name="description" content="Identifying the Central Business District (CBD) of every Indonesian province by density-based clustering (DBSCAN) of 91,940 commercial POIs from OpenStreetMap, with interactive maps.">
+<script src="assets/js/theme-init.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet"></noscript>
-<script>!function(){"use strict";try{var e=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",e==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}}();</script>
 <link rel="stylesheet" href="assets/css/tokens.css?v=2">
 <link rel="stylesheet" href="assets/css/base.css?v=16">
 <link rel="stylesheet" href="assets/css/style.css?v=165">
@@ -21,25 +21,29 @@
 <meta property="og:title" content="Mapping Indonesia's Business Centers with DBSCAN · Arnan Muflihadi">
 <meta property="og:description" content="Identifying the Central Business District (CBD) of every Indonesian province by density-based clustering (DBSCAN) of 91,940 commercial POIs from OpenStreetMap, with interactive maps.">
 <meta property="og:url" content="https://arnanmuflihadi.github.io/project-cbd.html">
-<meta property="og:image" content="https://arnanmuflihadi.github.io/assets/img/cbd/jakarta_barchart.jpg">
+<meta property="og:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/cbd.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mapping Indonesia's Business Centers with DBSCAN · Arnan Muflihadi">
 <meta name="twitter:description" content="Identifying the Central Business District (CBD) of every Indonesian province by density-based clustering (DBSCAN) of 91,940 commercial POIs from OpenStreetMap, with interactive maps.">
-<meta name="twitter:image" content="https://arnanmuflihadi.github.io/assets/img/cbd/jakarta_barchart.jpg">
+<meta name="twitter:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/cbd.webp">
 <link rel="stylesheet" href="assets/css/experience.css?v=1">
 <link rel="stylesheet" href="assets/css/living-atlas.css?v=16">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&amp;display=swap">
+<link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=3">
+<link rel="stylesheet" href="assets/css/cartographic-cut.css?v=7">
 </head>
-<body id="top" class="secondary-page case-study-page" data-project="cbd">
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="page-curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><b><span data-route-label></span><span class="page-curtain__dot">.</span></b></div>
-<script defer src="assets/js/transition-init.js?v=5"></script>
-
-<header class="site-header" data-site-header>
-  <a class="site-brand" href="index.html">ARNAN MUFLIHADI</a>
-  <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-site-nav>
-    <a href="portfolio.html" aria-current="page">WORK</a><a href="about.html">ABOUT</a><a href="news.html">NEWS</a><a href="contact.html">CONTACT</a><button class="theme-toggle" data-theme-toggle aria-label="Toggle colour theme"><span aria-hidden="true">◐</span></button><button class="nav-close" type="button" data-nav-close>Close <span aria-hidden="true">×</span></button>
-  </nav><button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span></span><span></span><span></span></button>
-</header>
+<body id="top" class="secondary-page case-study-page editorial cut-site cut-study-case" data-project="cbd">
+  <a class="editorial-skip" href="#main">Skip to content</a>
+  <header class="editorial-header editorial-shell">
+    <a class="editorial-wordmark" href="index.html">Arnan Muflihadi</a>
+    <nav class="editorial-nav" aria-label="Primary navigation">
+      <a href="portfolio.html" aria-current="page">Work</a>
+      <a href="atlas.html">Atlas</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="editorial-theme" type="button" data-theme-toggle hidden><span data-theme-label>Dark</span></button>
+  </header>
 <aside class="journey-rail journey-rail--chapters" aria-hidden="true" data-journey-rail>
   <div class="journey-rail__line"><span class="journey-rail__progress" data-journey-progress></span></div>
   <ol class="journey-rail__stops">
@@ -54,10 +58,10 @@
 </aside>
 
 <!-- ============ HERO ============ -->
-<main class="wrap" id="main" tabindex="-1">
+<main class="wrap editorial-shell" id="main" tabindex="-1">
 <header class="cs-hero">
   <div class="topo cshero__topo" aria-hidden="true"></div>
-  <a href="portfolio.html" class="back">← Back to projects</a>
+  <a href="portfolio.html#atlas-cbd" class="back">← Back to projects</a>
   <h1 class="reveal">Mapping Indonesia&#x2019;s Business Centers with DBSCAN</h1>
   <p class="lede reveal">Identifying the Central Business District (CBD) of every Indonesian province by density-based clustering of 91,940 commercial POIs from OpenStreetMap, with a Jakarta deep-dive and two interactive maps.</p>
   <dl class="cs-meta reveal">
@@ -65,6 +69,10 @@
     <div><dt class="sr-only">Methods</dt><dd>DBSCAN (haversine) · POI mining</dd></div>
     <div><dt class="sr-only">Tools</dt><dd>Python · pyosmium · scikit-learn · Folium</dd></div>
   </dl>
+  <figure class="cut-study-cover">
+    <div class="cut-study-visual"><img src="assets/img/editorial/studies/cbd.webp" srcset="assets/img/editorial/studies/cbd-640.webp 640w, assets/img/editorial/studies/cbd.webp 1280w" sizes="(max-width: 760px) 91vw, (max-width: 1600px) 43vw, 690px" width="1280" height="720" alt="" data-cut-cover fetchpriority="high" decoding="async"></div>
+    <figcaption>Commercial clusters, sized by mapped points of interest</figcaption>
+  </figure>
   <nav class="case-outline" data-case-outline aria-label="On this page"><p>On this page</p><ol><li><a href="#ch-01"><span aria-hidden="true">01</span>Objective</a></li><li><a href="#ch-02"><span aria-hidden="true">02</span>Method</a></li><li><a href="#ch-03"><span aria-hidden="true">03</span>Data</a></li><li><a href="#ch-04"><span aria-hidden="true">04</span>Analysis</a></li><li><a href="#ch-05"><span aria-hidden="true">05</span>Findings</a></li><li><a href="#ch-06"><span aria-hidden="true">06</span>Evidence &amp; Literature</a></li><li><a href="#ch-07"><span aria-hidden="true">07</span>References &amp; Data</a></li></ol></nav>
 </header>
 
@@ -355,11 +363,20 @@
   <a href="portfolio.html"><span class="label">Project index</span><span class="t">All projects →</span></a>
 </nav>
 
-<footer class="site-footer">
-  <span>© <span data-year>2026</span> Arnan Muflihadi</span><span>Urban planner / GIS analyst</span><nav class="site-footer__links" aria-label="Footer links"><a href="mailto:arnanmuflihadi@gmail.com">Email</a><a href="#top">Back to top <span aria-hidden="true" class="ui-arrow ui-arrow--up"></span></a></nav>
-</footer>
+<footer class="editorial-footer editorial-shell">
+    <div><strong>Arnan Muflihadi</strong><p>Urban planner &amp; geospatial analyst</p></div>
+    <nav aria-label="Footer links">
+      <a href="mailto:arnanmuflihadi@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/arnan-m-999ab5165">LinkedIn</a>
+      <a href="https://public.tableau.com/app/profile/arnan.muflihadi">Tableau</a>
+      <a href="assets/cv.pdf">CV</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </footer>
 
-<script defer src="assets/js/main.js?v=26"></script>
+<script defer src="assets/js/main.js?v=27"></script>
 <script defer src="assets/js/collapsible.js?v=1"></script>
 <script defer src="assets/js/microinteraction.js?v=1"></script>
 <script defer src="assets/js/scrolly-stories.js?v=18"></script>
@@ -367,8 +384,6 @@
 
 <script defer src="assets/js/vendor/gsap.min.js"></script>
 <script defer src="assets/js/vendor/ScrollTrigger.min.js"></script>
-<script defer src="assets/js/site-shell.js?v=16"></script>
 <script defer src="assets/js/motion.js?v=45"></script>
-<script type="module" src="assets/js/experience-controller.js?v=16"></script>
 </body>
 </html>

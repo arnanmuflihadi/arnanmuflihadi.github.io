@@ -11,30 +11,65 @@
     });
   });
 
+  var editorialInView = document.querySelectorAll("[data-editorial-motion]");
+  if (editorialInView.length && "IntersectionObserver" in window) {
+    var entranceObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("editorial-arrived");
+        entranceObserver.unobserve(entry.target);
+      });
+    }, {threshold: 0.16});
+    editorialInView.forEach(function (element) {
+      entranceObserver.observe(element);
+    });
+  }
+
   /* ---------- Theme (light/dark, persisted) ---------- */
   /* data-theme itself is already set pre-paint by theme-init.js; this just
      wires up the toggle button and its aria state. */
   var root = document.documentElement;
-  function toggleTheme() {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    // A private/restricted browser may deny persistence. The current page
-    // must still change theme and keep its accessible button state in sync.
-    try { localStorage.setItem("theme", next); } catch (_) {}
-    syncThemeControls();
-  }
-  function syncThemeControls() {
-    var dark = root.getAttribute("data-theme") === "dark";
-    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
-      button.setAttribute("aria-pressed", dark ? "true" : "false");
-      button.setAttribute("aria-label", dark ? "Use light mode" : "Use dark mode");
-      button.setAttribute("title", dark ? "Use light mode" : "Use dark mode");
+  var themeControls = document.querySelectorAll("[data-theme-toggle]");
+  var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  var manualTheme;
+  try { manualTheme = localStorage.getItem("theme"); } catch (_) {}
+
+  function updateTheme(theme) {
+    root.dataset.theme = theme;
+    var dark = theme === "dark";
+    var action = dark ? "Use light mode" : "Use dark mode";
+    themeControls.forEach(function (button) {
+      var label = button.querySelector("[data-theme-label]");
+      if (label) {
+        label.textContent = dark ? "Light" : "Dark";
+        button.hidden = false;
+      } else {
+        button.setAttribute("aria-pressed", String(dark));
+      }
+      button.setAttribute("aria-label", action);
+      button.setAttribute("title", action);
     });
   }
-  document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
-    b.addEventListener("click", toggleTheme);
+
+  function syncSystemTheme() {
+    updateTheme(manualTheme || (systemTheme.matches ? "dark" : "light"));
+  }
+
+  themeControls.forEach(function (button) {
+    button.addEventListener("click", function () {
+      manualTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", manualTheme); } catch (_) {}
+      updateTheme(manualTheme);
+    });
   });
-  syncThemeControls();
+  if (manualTheme !== "light" && manualTheme !== "dark") manualTheme = null;
+  if (systemTheme.addEventListener) systemTheme.addEventListener("change", syncSystemTheme);
+  window.addEventListener("storage", function (event) {
+    if (event.key !== "theme" && event.key !== null) return;
+    manualTheme = ["light", "dark"].includes(event.newValue) ? event.newValue : null;
+    syncSystemTheme();
+  });
+  syncSystemTheme();
 
   /* ---------- Current year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (e) {
