@@ -10,7 +10,7 @@ if (['localhost','127.0.0.1','[::1]','arnanmuflihadi.github.io'].includes(locati
   })) if (!url.searchParams.has(key)) url.searchParams.set(key,value);
   history.replaceState(history.state,'',url);
 }
-const integrated=['','index.html','atlas-landscape.html','portfolio.html'].includes(location.pathname.split('/').pop());
+const integrated=['','index.html','portfolio.html'].includes(location.pathname.split('/').pop());
 if(integrated){import('./living-atlas-controller.js?v=island-scroll-3').then(({bootLivingAtlas})=>bootLivingAtlas());}
 else{
   const current=projects.find(p=>location.pathname.endsWith('/'+p.caseStudyUrl));

@@ -1,10 +1,10 @@
-/* Read the stored preference synchronously before the first style sheet. */
+/* Apply the saved/system theme before CSS paint to avoid a light-mode flash. */
 (function () {
   "use strict";
-  var theme;
-  try { theme = window.localStorage.getItem("theme"); } catch (_) {}
-  if (theme !== "light" && theme !== "dark") {
-    theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  try {
+    var saved = window.localStorage.getItem("theme");
+    document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+  } catch (error) {
+    document.documentElement.setAttribute("data-theme", "light");
   }
-  document.documentElement.dataset.theme = theme;
 })();

@@ -17,7 +17,6 @@ const pages = [
   "project-mbr.html",
   "project-cbd.html"
 ];
-const editorialPages = new Set(["index.html", "project-transit.html"]);
 const projectPages = new Set(pages.filter((page) => page.startsWith("project-")));
 const canonicalFooterHrefs = [
   "mailto:arnanmuflihadi@gmail.com",
@@ -55,20 +54,19 @@ for (const page of pages) {
   check(page, count(source, /<h1\b/gi) === 1, "must contain exactly one <h1>");
   check(page, mainStart >= 0 && h1Start > mainStart && h1Start < mainEnd, "must place its visible H1 inside <main>");
   check(page, /<body\b[^>]*\bid=["']top["']/.test(source), "must expose the #top return target");
-  const editorial = editorialPages.has(page);
-  check(page, editorial ? /<header\b[^>]*class="editorial-header/.test(source) : /<header\b[^>]*data-site-header/.test(source), "is missing the shared site header");
-  check(page, editorial ? /<footer\b[^>]*class="editorial-footer/.test(source) : /class="site-footer"/.test(source), "is missing the shared footer");
+  check(page, /<header\b[^>]*data-site-header/.test(source), "is missing the shared site header");
+  check(page, /class="site-footer"/.test(source), "is missing the shared footer");
   check(page, /<link\b[^>]*\brel=["'][^"']*\bicon\b/.test(source), "is missing a favicon declaration");
-  const footerNav = editorial ? /<footer\b[\s\S]*?<nav aria-label="Footer links"/ : /class="site-footer__links"/;
-  check(page, footerNav.test(source), "is missing the canonical footer link group");
+  check(page, /class="site-footer__links"/.test(source), "is missing the canonical footer link group");
   for (const href of canonicalFooterHrefs) {
     check(page, source.includes(`href="${href}"`), `is missing canonical footer destination: ${href}`);
   }
-  if (editorial) {
-    check(page, !source.includes("transition-init.js"), "should show research immediately without the transition curtain");
-  } else {
-    check(page, /<script src="assets\/js\/transition-init\.js\?v=\d+"><\/script>\s*<header\b/.test(source), "must load transition-init immediately before the shared header");
-  }
+  const transitionBeforeHeader = page === 'index.html'
+    ? /<script defer src="assets\/js\/transition-init\.js\?v=\d+"><\/script>\s*<header\b/.test(source)
+    : /<script src="assets\/js\/transition-init\.js\?v=\d+"><\/script>\s*<header\b/.test(source);
+  check(page, transitionBeforeHeader, page === 'index.html'
+    ? "must load its deferred transition-init immediately before the shared header"
+    : "must load transition-init immediately before the shared header");
   check(page, !/YOUR_FORM_ID|formspree\.io|data-contact-form|data-contact-status/i.test(source), "contains retired contact-form markup");
   check(page, !/user-scalable\s*=\s*["']?no|maximum-scale\s*=\s*1/i.test(source), "contains an accessibility-hostile viewport restriction");
 
@@ -96,13 +94,22 @@ const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 check("README.md", !/capabilities\.html/i.test(readme), "mentions retired capabilities.html route");
 
 const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
-for (const asset of ["indonesia-light.svg", "indonesia-dark.svg", "atlas-light.webp", "atlas-dark.webp"]) {
-  check("index.html", home.includes(`assets/img/editorial/${asset}`) && localHrefExists("index.html", `assets/img/editorial/${asset}`), `is missing the editorial artwork ${asset}`);
+check("assets/img/redesign", fs.existsSync(path.join(root, "assets", "img", "redesign", "hero-environment.png")), "is missing the approved hero environment master");
+for (const width of [640, 828, 960]) {
+  check("assets/img/redesign", fs.existsSync(path.join(root, "assets", "img", "redesign", `hero-environment-${width}.webp`)), `is missing the ${width}px approved-environment delivery derivative`);
 }
-check("index.html", !/experience-controller\.js|living-atlas-controller\.js/.test(home), "must defer the 3D world until a dedicated Atlas route is opened");
+check("index.html", /hero-environment-640\.webp/.test(home) && /hero-environment-828\.webp/.test(home) && /hero-environment-960\.webp/.test(home), "is missing responsive approved-environment delivery sources");
+check("index.html", /assets\/img\/redesign\/analyst-walk-01-idle\.webp/.test(home), "is missing the optimized static analyst-frame delivery entry point");
+check("assets/img/redesign", fs.existsSync(path.join(root, "assets", "img", "redesign", "analyst-walk-01-idle.webp")), "is missing the static analyst-frame delivery derivative");
+for (const frame of ["01", "02", "03", "04", "05", "06"]) {
+  check("assets/img/redesign", fs.existsSync(path.join(root, "assets", "img", "redesign", `analyst-walk-${frame}.png`)), `is missing approved analyst PNG master ${frame}`);
+  check("assets/img/redesign", fs.existsSync(path.join(root, "assets", "img", "redesign", `analyst-walk-${frame}.webp`)), `is missing lossless analyst WebP delivery derivative ${frame}`);
+}
+check("index.html", /class="route-overlay"/.test(home), "is missing the live route overlay");
+check("index.html", !/geo-walker|hero-geospatial-(?:field|editorial)|hero-transit\.svg/.test(home), "still contains retired hero artwork");
+check("index.html", !/URBAN FIELD|MOBILITY SIGNAL/.test(home), "still contains retired hero labels");
 check("index.html", /id="selected-work"/.test(home), "is missing the hero CTA anchor target");
-const transit = fs.readFileSync(path.join(root, "project-transit.html"), "utf8");
-check("project-transit.html", /<img[^>]*data-transit-fallback[^>]*src="assets\/img\/editorial\/transit-scenario-b\.svg"/.test(transit), "must provide the Scenario B map before JavaScript or on data failure");
+check("project-transit.html", /data-transit-scrolly[^>]*data-static-story/.test(fs.readFileSync(path.join(root, "project-transit.html"), "utf8")), "must retain the explicit static/manual transit fallback");
 check("project-pangan.html", /data-pangan-scrolly[^>]*data-static-story/.test(fs.readFileSync(path.join(root, "project-pangan.html"), "utf8")), "must retain the explicit static/manual Pangan fallback");
 
 if (failures.length) {
