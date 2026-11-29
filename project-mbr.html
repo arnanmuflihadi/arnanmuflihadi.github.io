@@ -61,7 +61,7 @@
 <main class="wrap editorial-shell" id="main" tabindex="-1">
 <header class="cs-hero">
   <div class="topo cshero__topo" aria-hidden="true"></div>
-  <a href="portfolio.html#atlas-mbr" class="back">← Back to projects</a>
+  <a href="portfolio.html#atlas-mbr" class="back">←︎ Back to projects</a>
   <h1 class="reveal">A Satellite Proxy for Low-Income Communities in DKI Jakarta</h1>
   <p class="lede reveal">Mapping the morphological-economic character of all 261 urban villages in DKI Jakarta as a proxy for low-income communities (MBR), built from public satellite imagery alone, without household-survey data, across 2017–2024.</p>
   <dl class="cs-meta reveal">
@@ -138,7 +138,7 @@
         <div class="dflow__head"><span class="dflow__num">2</span><span class="ms">model_training</span><span class="dflow__title">Model</span></div>
         <div class="dflow__nodes">
           <div class="dflow__node"><span class="st">Stage 1</span><span class="tx">XGBoost regresses embeddings on building morphology · R² = 0.806</span></div>
-          <div class="dflow__node"><span class="st">Wealth score</span><span class="tx">Percentile → quintiles Q1–Q5 → PDRB-equivalent estimate</span></div>
+          <div class="dflow__node"><span class="st">Wealth score</span><span class="tx">Percentile →︎ quintiles Q1–Q5 →︎ PDRB-equivalent estimate</span></div>
         </div>
       </div>
       <div class="dflow__link"><span class="ms">arrow_forward</span></div>
@@ -173,7 +173,7 @@
       <p><strong>Hunting the 2023 artifact.</strong> Initial trajectories showed nearly every village spiking in 2023 and falling back in 2024, a pattern too synchronized to be real. Four hypotheses were tested in order: H1, the 2023 embeddings are themselves outliers (rejected: their z-score sits below the 8-year mean); H2, only specific embedding dimensions shifted (rejected); H3, XGBoost amplifies a small, statistically normal input shift into a large output jump (confirmed); H4, the spatial pattern is systematic rather than local (confirmed by the reciprocal red/blue delta maps below). Diagnosis: a model–feature interaction artifact, not urban change.</p>
       <p><strong>Harmonization.</strong> Each village&#x2019;s series is smoothed with a <span data-term="3-year centered rolling mean" data-term-definition="A temporal smoothing step that averages the previous, current, and next year to reduce model-output artifacts while retaining local trajectory direction.">3-year centered rolling mean</span> (edge years use the two available points):</p>
       <div class="formula">pred_smooth[t] = mean( pred[t-1], pred[t], pred[t+1] )</div>
-      <p>Trajectories are then re-fit and re-classified with unchanged rules: above/below the median for deprived status, slope significance at p &lt; 0.1 for worsening or improving. The smoothing cuts slope bias by 88% (mean slope +0.094 → +0.011) and, by removing the artifact, surfaces signal it had buried: worsening villages rise from 2 to 22, improving from 0 to 5. The same approach echoes the Kalman-style smoothing Zhang et al. use to harmonize building-stock data.</p>
+      <p>Trajectories are then re-fit and re-classified with unchanged rules: above/below the median for deprived status, slope significance at p &lt; 0.1 for worsening or improving. The smoothing cuts slope bias by 88% (mean slope +0.094 →︎ +0.011) and, by removing the artifact, surfaces signal it had buried: worsening villages rise from 2 to 22, improving from 0 to 5. The same approach echoes the Kalman-style smoothing Zhang et al. use to harmonize building-stock data.</p>
     </div>
 
   </section>
@@ -362,8 +362,8 @@
 
 <!-- ===== PAGER ===== -->
 <nav class="cs-pager" aria-label="Project navigation">
-  <a href="project-alphaearth-food.html"><span class="label">Previous project</span><span class="t">← Historical paddy screening in West Java</span></a>
-  <a href="project-cbd.html"><span class="label">Next project</span><span class="t">Indonesia Business Centers (DBSCAN) →</span></a>
+  <a href="project-alphaearth-food.html"><span class="label">Previous project</span><span class="t">←︎ Historical paddy screening in West Java</span></a>
+  <a href="project-cbd.html"><span class="label">Next project</span><span class="t">Indonesia Business Centers (DBSCAN) →︎</span></a>
 </nav>
 
 <footer class="editorial-footer editorial-shell">
