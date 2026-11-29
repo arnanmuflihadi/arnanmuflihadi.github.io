@@ -44,8 +44,6 @@ async function launch(fail = false) {
   const chapterEls = [...doc.matchAll(/<article ([^>]+data-scrolly-step[^>]+)>/g)]
     .map(match => new Element(htmlAttrs(match[1])));
   const reading = new Element();
-  reading.getBoundingClientRect = () => ({top:500,bottom:4500});
-  chapterEls.forEach((chapter, idx) => chapter.getBoundingClientRect = () => ({top:idx*500 + 500,bottom:(idx+1)*500 + 500}));
   controls.set('[data-transit-reading]', reading);
   const query = selector => {
     if (selector === '.scrolly-static-stage' || selector.startsWith('[data-')) {
@@ -67,6 +65,14 @@ async function launch(fail = false) {
   window.innerHeight = 900;
   window.innerWidth = 1440;
   window.scrollY = 0;
+  window.scrollTo = ({ top }) => { window.scrollY = top; };
+  reading.getBoundingClientRect = () => ({ top: 500 - window.scrollY, bottom: 4500 - window.scrollY });
+  chapterEls.forEach((chapter, index) => {
+    chapter.getBoundingClientRect = () => ({
+      top: index * 500 + 500 - window.scrollY,
+      bottom: (index + 1) * 500 + 500 - window.scrollY,
+    });
+  });
   const document = {
     querySelector: () => scrolly,
     querySelectorAll: () => [],
@@ -105,6 +111,8 @@ for (const [index, target] of targets.entries()) {
   assert.equal(query('[data-transit-data-map]').getAttribute('data-map-state'), target);
   assert.equal(chapterEls[index].getAttribute('aria-current'), 'step');
   assert.equal(query('[data-transit-compare]').hidden, target !== 'compare');
+  const chapter = chapterEls[index].getBoundingClientRect();
+  assert.ok(chapter.top < window.innerHeight * .59 && chapter.bottom > window.innerHeight * .59);
 }
 chooser[6].dispatchEvent({type:'click'});
 assert.match(query('[data-map-legend]').innerHTML, /Shared scenario score.*75–100/s);

@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&amp;family=Source+Sans+3:wght@400..650&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&amp;family=Source+Sans+3:wght@400..650&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=1">
-  <script defer src="assets/js/main.js?v=27"></script>
+  <link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=3">
+  <script defer src="assets/js/main.js?v=28"></script>
 </head>
 <body id="top" class="editorial editorial-home">
   <a class="editorial-skip" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
 
   <main id="main" class="editorial-shell" tabindex="-1">
     <section class="editorial-hero" aria-labelledby="editorial-title">
-      <div class="editorial-hero-copy">
+      <div class="editorial-hero-copy" data-editorial-motion="title">
         <h1 id="editorial-title">Mapping decisions <em>into space.</em></h1>
         <p>I study cities, infrastructure and land use in Indonesia through spatial analysis, GIS and simulation.</p>
         <div class="editorial-actions">
@@ -42,7 +42,7 @@
         </div>
       </div>
       <figure class="editorial-hero-map">
-        <div class="editorial-map-image">
+        <div class="editorial-map-image" data-editorial-motion="map">
           <img class="editorial-image-light" src="assets/img/editorial/indonesia-light.svg" width="900" height="432" alt="Map of 100 commercial clusters in Indonesia. Larger circles indicate more points of interest, and colors distinguish island groups.">
           <img class="editorial-image-dark" src="assets/img/editorial/indonesia-dark.svg" width="900" height="432" alt="Map of 100 commercial clusters in Indonesia. Larger circles indicate more points of interest, and colors distinguish island groups.">
         </div>
@@ -71,12 +71,12 @@
     </section>
 
     <section id="selected-work" class="editorial-featured" aria-labelledby="selected-work-title">
-      <header class="editorial-section-header">
+      <header class="editorial-section-header" data-editorial-motion="section">
         <h2 id="selected-work-title">Selected research</h2>
         <a class="editorial-link" href="#research-index">Full research index</a>
       </header>
       <article class="editorial-feature editorial-feature-lead" id="atlas-transit">
-        <a class="editorial-feature-map" href="project-transit.html" tabindex="-1" aria-hidden="true">
+        <a class="editorial-feature-map" data-editorial-motion="section" href="project-transit.html" tabindex="-1" aria-hidden="true">
           <img src="assets/img/editorial/transit-scenario-b.svg" width="700" height="574" alt="" loading="lazy" decoding="async">
         </a>
         <div class="editorial-feature-copy">
@@ -88,7 +88,7 @@
       </article>
       <div class="editorial-feature-pair">
         <article class="editorial-feature" id="atlas-pangan">
-          <a class="editorial-feature-map" href="project-pangan.html" tabindex="-1" aria-hidden="true">
+          <a class="editorial-feature-map" data-editorial-motion="section" href="project-pangan.html" tabindex="-1" aria-hidden="true">
             <img src="assets/img/redesign/pangan-640.webp" srcset="assets/img/redesign/pangan-640.webp 640w, assets/img/redesign/pangan-960.webp 960w, assets/img/redesign/pangan-1440.webp 1440w" sizes="(max-width: 720px) 92vw, 45vw" width="640" height="540" alt="" loading="lazy" decoding="async">
           </a>
           <div class="editorial-feature-copy">
@@ -99,7 +99,7 @@
           </div>
         </article>
         <article class="editorial-feature" id="atlas-cbd">
-          <figure class="editorial-cbd-chart">
+          <figure class="editorial-cbd-chart" data-editorial-motion="section">
             <figcaption>Largest primary clusters by province <span>Mapped commercial points of interest</span></figcaption>
             <ol>
               <li><span>DKI Jakarta</span><strong>3,245</strong><i style="--cluster-share:100%" aria-hidden="true"></i></li>
@@ -118,7 +118,7 @@
       </div>
     </section>
 
-    <section id="research-index" class="editorial-index" aria-labelledby="research-index-title">
+    <section id="research-index" class="editorial-index" data-editorial-motion="section" aria-labelledby="research-index-title">
       <header><h2 id="research-index-title">Research index</h2><a class="editorial-link" href="portfolio.html">Open the Work archive</a></header>
       <ul>
         <li><a href="project-transit.html"><span>Jakarta Transit Accessibility</span><small>Mobility</small></a></li>
@@ -130,7 +130,7 @@
       </ul>
     </section>
 
-    <section class="editorial-about" aria-labelledby="editorial-about-title">
+    <section class="editorial-about" data-editorial-motion="section" aria-labelledby="editorial-about-title">
       <img src="assets/img/profile.jpg" alt="Portrait of Arnan Muflihadi" width="900" height="1125" loading="lazy" decoding="async">
       <div>
         <h2 id="editorial-about-title">About Arnan</h2>
@@ -148,7 +148,7 @@
           <a class="editorial-link" href="atlas-landscape.html">Walk the landscape</a>
         </div>
       </div>
-      <div class="editorial-atlas-image">
+      <div class="editorial-atlas-image" data-editorial-motion="section">
         <img class="editorial-image-light" src="assets/img/editorial/atlas-light.webp" width="807" height="679" alt="Monochrome rendering of Transit Kingdom from the Floating Urban Atlas." loading="lazy" decoding="async">
         <img class="editorial-image-dark" src="assets/img/editorial/atlas-dark.webp" width="807" height="679" alt="Monochrome rendering of Transit Kingdom from the Floating Urban Atlas." loading="lazy" decoding="async">
       </div>

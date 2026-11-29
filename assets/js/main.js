@@ -11,6 +11,20 @@
     });
   });
 
+  var editorialInView = document.querySelectorAll("[data-editorial-motion]");
+  if (editorialInView.length && "IntersectionObserver" in window) {
+    var entranceObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("editorial-arrived");
+        entranceObserver.unobserve(entry.target);
+      });
+    }, {threshold: 0.16});
+    editorialInView.forEach(function (element) {
+      entranceObserver.observe(element);
+    });
+  }
+
   /* ---------- Theme (light/dark, persisted) ---------- */
   /* data-theme itself is already set pre-paint by theme-init.js; this just
      wires up the toggle button and its aria state. */

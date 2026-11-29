@@ -75,8 +75,7 @@
       dot.textContent = step.getAttribute("data-control-label") || step.getAttribute("data-kicker");
       dot.setAttribute("aria-controls", mapRoot.id);
       dot.addEventListener("click", function () {
-        lastScroll = window.scrollY;
-        activateStep(i, false);
+        activateStep(i, true);
         setText(announcement, "Map chapter: " + dot.textContent);
       });
       stepNav.appendChild(dot);
@@ -534,8 +533,13 @@
 
   function activateStep(index, shouldScroll) {
     index = clamp(Number(index) || 0, 0, steps.length - 1);
-    if (shouldScroll) steps[index].scrollIntoView({ behavior: "auto", block: "center" });
     setActive(index);
+    if (shouldScroll) {
+      var chapter = steps[index].getBoundingClientRect();
+      var chapterCenter = (chapter.top + chapter.bottom) / 2;
+      // Align the requested chapter with the same reading line used on scroll.
+      window.scrollTo({ top: window.scrollY + chapterCenter - readingAnchor(), behavior: "instant" });
+    }
     return index;
   }
 
@@ -657,12 +661,16 @@
     else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
   }
 
+  function readingAnchor() {
+    return window.innerHeight * (window.innerWidth <= 720 ? 0.78 : 0.59);
+  }
+
   function syncReading(force) {
     frame = 0;
     var scroll = window.scrollY;
     if (!reading || !mapReady || (!force && scroll === lastScroll)) return;
     lastScroll = scroll;
-    var anchor = window.innerHeight * (window.innerWidth < 760 ? 0.78 : 0.59);
+    var anchor = readingAnchor();
     var bounds = reading.getBoundingClientRect();
     if (bounds.top > anchor || bounds.bottom < anchor) return;
     var index = steps.findIndex(function (step) { return step.getBoundingClientRect().bottom >= anchor; });
