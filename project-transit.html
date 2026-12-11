@@ -29,6 +29,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&amp;display=swap">
   <link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=3">
   <link rel="stylesheet" href="assets/css/cartographic-cut.css?v=7">
+  <link rel="stylesheet" href="assets/css/cartographic-motion.css?v=1">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("cm")</script>
+  <script defer src="assets/js/cartographic-motion.js?v=1"></script>
 </head>
 <body id="top" class="secondary-page case-study-page editorial editorial-case cut-site" data-project="transit">
   <a class="editorial-skip" href="#main">Skip to content</a>
@@ -185,12 +188,12 @@
             <p>The full network raises the mean modeled score by 26.6%. Central Jakarta retains the highest scores.</p>
           </article>
 
-          <article class="scrolly-static-step" id="gain" data-scrolly-step data-layer-target="delta" data-state="delta" data-kicker="Accessibility gain" data-control-label="Gain" data-note="Delta score isolates the gain from Mikrotrans by subtracting Scenario A from Scenario B for each urban village." data-legend="Data layer: marginal accessibility impact, Delta = Scenario B minus Scenario A." data-scale="1.06" data-pan-x="-2%" data-pan-y="1%">
+          <article class="scrolly-static-step" id="gain" data-camera="SUKABUMI UTARA|1.75" data-scrolly-step data-layer-target="delta" data-state="delta" data-kicker="Accessibility gain" data-control-label="Gain" data-note="Delta score isolates the gain from Mikrotrans by subtracting Scenario A from Scenario B for each urban village." data-legend="Data layer: marginal accessibility impact, Delta = Scenario B minus Scenario A." data-scale="1.06" data-pan-x="-2%" data-pan-y="1%">
             <h4>Where the feeder network changes the score</h4>
             <p>The Mikrotrans effect is measurable and spatially uneven, improving many villages without eliminating the broader accessibility gap.</p>
           </article>
 
-          <article class="scrolly-static-step" id="score-bands" data-scrolly-step data-layer-target="categories" data-state="categories" data-kicker="Accessibility categories" data-control-label="Score bands" data-note="The category view converts continuous Scenario B scores into interpretable groups for planning discussion." data-legend="Data layer: Scenario B accessibility categories." data-scale="1.02" data-pan-x="0%" data-pan-y="0%">
+          <article class="scrolly-static-step" id="score-bands" data-camera="PONDOK RANGGON|1.4" data-scrolly-step data-layer-target="categories" data-state="categories" data-kicker="Accessibility categories" data-control-label="Score bands" data-note="The category view converts continuous Scenario B scores into interpretable groups for planning discussion." data-legend="Data layer: Scenario B accessibility categories." data-scale="1.02" data-pan-x="0%" data-pan-y="0%">
             <h4>Interpreting the score bands</h4>
             <p>Grouping the score makes the equity pattern easier to read: 32 kelurahan leave the Very Low category, while large low-access areas remain visible.</p>
           </article>
