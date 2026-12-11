@@ -13,7 +13,7 @@ import { createBalance, weighingIndex, sampleMass, matchCard, BALANCE } from '..
 import { createBoard, withQ3, validateBoard } from '../board.js';
 import { withPart2, withSurvey } from '../part2.js';
 
-const here = new URL('../../data/', import.meta.url);
+const here = new URL('../../../../merchant-quest-assets/data/', import.meta.url);   // the published game loads quest data from here (review/region-io.mjs)
 const J = (f) => JSON.parse(readFileSync(new URL(f, here), 'utf8'));
 const content = J('rpg/content.json'), questFile = J('rpg/quests.json'), dlgFile = J('rpg/dialogue.json'), world = J('rpg/world.json'), people = J('npc-population.json');
 const weighing = J('rpg/weighing.json'), boardData = J('rpg/board.json');

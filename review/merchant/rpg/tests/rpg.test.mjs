@@ -9,7 +9,7 @@ import { createSaveStore, validateSave, SAVE_VERSION } from '../save.js';
 import { validateAll } from '../validate.js';
 import { useObject } from '../objects.js';
 
-const here = new URL('../../data/', import.meta.url);
+const here = new URL('../../../../merchant-quest-assets/data/', import.meta.url);   // the published game loads quest data from here (review/region-io.mjs)
 const J = (f) => JSON.parse(readFileSync(new URL(f, here), 'utf8'));
 const content = J('rpg/content.json'), questFile = J('rpg/quests.json'), dlgFile = J('rpg/dialogue.json'), world = J('rpg/world.json'), people = J('npc-population.json');
 const defs = { quests: questFile.quests, items: content.items, clues: content.clues, deductions: content.deductions, rep: content.rep };

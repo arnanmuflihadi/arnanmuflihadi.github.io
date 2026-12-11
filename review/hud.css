@@ -1,0 +1,127 @@
+/* Adventure HUD, "Horizon" direction (default since 2026-12-11): no panels, a compass ribbon carries the landmarks, hints fade once learned.
+   Loaded by hud.mjs. ?ui=classic skips this file and keeps the previous HUD in style.css. */
+
+/* ---------- shared structure ---------- */
+#stage[data-ui] { --hud-top: max(1rem, env(safe-area-inset-top)); --hud-left: max(1rem, env(safe-area-inset-left));
+  --hud-right: max(1rem, env(safe-area-inset-right)); --hud-bottom: max(1rem, env(safe-area-inset-bottom)); }
+#stage[data-ui][data-touch="true"] { --hud-top: max(.6rem, env(safe-area-inset-top)); --hud-left: max(.6rem, env(safe-area-inset-left));
+  --hud-right: max(.6rem, env(safe-area-inset-right)); --hud-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+#stage[data-ui] > #controls { display: none; }
+#stage[data-ui] #progress { display: none; }
+#stage[data-ui][data-error] #progress { display: block; }
+#stage[data-ui] :is(.hud-status, .dragon-status):empty { display: none; }
+#stage[data-ui] .hud-keys[hidden], #stage[data-ui] .hud-mark[hidden] { display: none; }
+#stage[data-ui] .hud-keys, #stage[data-ui] .hud-arrival, #stage[data-ui] .hud-loading,
+#stage[data-ui] .hud-compass { position: absolute; margin: 0; pointer-events: none; }
+#stage[data-ui] .hud-arrival { display: none; }
+#stage[data-ui] .hud-loading { inset: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; text-align: center; }
+#stage[data-ui][data-ready="true"] .hud-loading { display: none; }
+#stage[data-ui]:not([data-ready="true"]) > :is(#field, nav, .hud-keys, .hud-compass) { visibility: hidden; }
+#stage[data-ui] .hud-loading i { display: block; width: 9rem; height: 3px; overflow: hidden; position: relative; }
+#stage[data-ui] .hud-loading i::after { content: ""; position: absolute; inset: 0; width: 35%; background: currentColor; animation: hud-load 1.4s ease-in-out infinite; }
+@keyframes hud-load { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+#stage[data-ui] > nav { display: flex; gap: .4rem; padding: 0; background: none; border: 0; top: var(--hud-top); right: var(--hud-right); bottom: auto; }
+#stage[data-ui] > nav :is(button, a) { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; min-height: 44px;
+  padding: 0 .7rem; text-decoration: none; cursor: pointer; }
+#stage[data-ui] > nav svg { width: 22px; height: 22px; flex: none; fill: currentColor; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#stage[data-ui] > nav svg :is(.wave, .mute, path:only-child, path:nth-child(2)) { fill: none; }
+#stage[data-ui] #pause svg rect { stroke: none; }
+#stage[data-ui] #sound[aria-pressed="false"] .wave, #stage[data-ui] #sound[aria-pressed="true"] .mute { display: none; }
+#stage[data-ui] > nav a svg path { fill: none; }
+#stage[data-ui] :is(button, a):focus-visible { outline: 3px solid var(--focus, #ffd27a); outline-offset: 2px; }
+#stage[data-ui] .hud-key { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+#stage[data-ui] .hud-key kbd { font: inherit; }
+#stage[data-ui] .touch-look { display: none; }
+#stage[data-ui][data-touch="true"] .hud-keys { display: none; }
+#stage[data-ui][data-touch="true"] #field { max-width: calc(100% - var(--hud-left) - var(--hud-right) - 10rem); }
+#stage[data-ui][data-touch="true"] > nav { gap: .3rem; }
+#stage[data-ui][data-touch="true"] > nav :is(button, a) { padding: 0; width: 44px; }
+#stage[data-ui][data-touch="true"] > nav .hud-label,
+#stage[data-ui] > nav .hud-label.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#stage[data-ui] #action { bottom: 5.5rem; top: auto; }
+#stage[data-ui][data-touch="true"] #action { top: auto; bottom: calc(var(--hud-bottom) + 9.5rem); }
+#stage[data-ui] #panel { max-width: min(26rem, calc(100vw - 2rem)); padding: 1.3rem 1.4rem 1.2rem; }
+#stage[data-ui] #panel h2 { margin: 0 0 .5rem; }
+#stage[data-ui] #panel p { margin: 0; line-height: 1.5; }
+#stage[data-ui] #panel form { margin-top: 1.1rem; }
+#stage[data-ui] #panel form button, #stage[data-ui] #research { min-height: 44px; padding: 0 1rem; }
+#stage[data-ui] #research { display: inline-flex; align-items: center; margin-top: .9rem; }
+#stage[data-ui] #research[hidden] { display: none; }
+#stage[data-ui] .hud-arrival.show { animation: hud-arrive 3.4s ease both; }
+@keyframes hud-arrive { 0% { opacity: 0; } 12%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #stage[data-ui] .hud-loading i::after { animation: none; width: 100%; opacity: .5; }
+  #stage[data-ui] .hud-arrival.show { animation: none; opacity: 1; }
+}
+
+/* ---------- Horizon look ---------- */
+#stage[data-ui="horizon"] {
+  --text: #fffaf0; --jade: #7fe0c2; --gold: #ffd27a; --sky: #a8d8ff; --veil: rgba(8, 18, 18, .34);
+  --shade: 0 1px 2px rgba(0, 0, 0, .7), 0 0 14px rgba(0, 0, 0, .35);
+  font-family: "Gill Sans", "Gill Sans MT", Seravek, "Trebuchet MS", sans-serif; color: var(--text);
+}
+#stage[data-ui="horizon"] :is(#field, #action, .dragon-status, .hud-keys) { background: none; border: 0; box-shadow: none; text-shadow: var(--shade); }
+#stage[data-ui="horizon"] #field { top: var(--hud-top); left: var(--hud-left); padding: 0; }
+#stage[data-ui="horizon"] #field h1 { font: 400 1.05rem "Gill Sans", "Gill Sans MT", Seravek, sans-serif; letter-spacing: .06em; opacity: .92; }
+#stage[data-ui="horizon"] .hud-status { margin: .2rem 0 0; font-size: .82rem; color: var(--gold); }
+#stage[data-ui="horizon"] .hud-compass { display: block; top: var(--hud-top); left: 50%; width: min(32rem, 46vw); height: 3.3rem; transform: translateX(-50%); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+#stage[data-ui="horizon"] .hud-ticks { position: absolute; left: 0; top: 0; height: 1.3rem; will-change: transform; }
+#stage[data-ui="horizon"] .hud-ticks span { position: absolute; left: calc(var(--d) * var(--ppd, 2px)); top: 0; width: 1px; height: .45rem; background: #fffaf0b0;
+  box-shadow: 0 0 2px #0009; }
+#stage[data-ui="horizon"] .hud-ticks span.mid { height: .65rem; }
+#stage[data-ui="horizon"] .hud-ticks span.major { width: 0; height: 0; box-shadow: none; background: none; }
+#stage[data-ui="horizon"] .hud-ticks span.major { font: 600 .86rem "Gill Sans", "Gill Sans MT", Seravek, sans-serif; text-shadow: var(--shade); transform: translateX(-.3em); line-height: 1; }
+#stage[data-ui="horizon"] .hud-centre { position: absolute; left: 50%; top: 1.15rem; width: 0; height: 0; transform: translateX(-50%);
+  border: 5px solid transparent; border-bottom: 6px solid var(--text); filter: drop-shadow(0 0 2px #000a); }
+#stage[data-ui="horizon"] .hud-marks { position: absolute; left: 50%; top: 0; }
+#stage[data-ui="horizon"] .hud-mark { position: absolute; left: 0; top: 0; display: grid; justify-items: center; gap: .1rem; width: 0; will-change: transform; }
+#stage[data-ui="horizon"] .hud-mark i { width: .62rem; height: .62rem; margin-top: .3rem; transform: rotate(45deg); background: var(--c, var(--jade)); box-shadow: 0 0 0 1.5px #0b1a18, 0 0 6px #000a; }
+#stage[data-ui="horizon"] .hud-mark :is(b, small) { display: none; white-space: nowrap; text-shadow: var(--shade); font-weight: 500; line-height: 1.1; }
+#stage[data-ui="horizon"] .hud-mark b { margin-top: .5rem; font-size: .8rem; }
+#stage[data-ui="horizon"] .hud-mark small { font-size: .72rem; opacity: .85; }
+#stage[data-ui="horizon"] .hud-mark.near :is(b, small) { display: block; }
+#stage[data-ui="horizon"] .hud-mark.edge i { opacity: .55; }
+#stage[data-ui="horizon"] .hud-mark[data-id="dragon"] { --c: var(--gold); }
+#stage[data-ui="horizon"] .hud-mark[data-id="citadel"] { --c: #f3a76b; }
+#stage[data-ui="horizon"] .hud-mark[data-id="home"] { --c: var(--sky); }
+#stage[data-ui="horizon"] .hud-keys { left: 50%; bottom: var(--hud-bottom); transform: translateX(-50%); display: flex; gap: 1.1rem; padding: 0; font-size: .86rem;
+  transition: opacity .8s ease; }
+#stage[data-ui="horizon"][data-hints="quiet"] .hud-keys { opacity: 0; }
+#stage[data-ui="horizon"] .hud-key kbd, #stage[data-ui="horizon"] #action kbd { padding: .1rem .4rem; border: 1.5px solid #fffaf0cc; border-radius: 5px; font-size: .78rem; font-weight: 600;
+  background: var(--veil); text-shadow: none; }
+#stage[data-ui="horizon"] > nav :is(button, a) { width: 44px; padding: 0; border-radius: 50%; color: var(--text); background: var(--veil); border: 1px solid #fffaf040; }
+#stage[data-ui="horizon"] > nav .hud-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#stage[data-ui="horizon"] > nav :is(button, a):hover { background: rgba(8, 18, 18, .55); }
+#stage[data-ui="horizon"] #action { padding: 0; font-size: 1.05rem; font-weight: 500; color: var(--text); }
+#stage[data-ui="horizon"] .dragon-status { top: calc(var(--hud-top) + 3.5rem); right: var(--hud-right); padding: 0; max-width: 40%; text-align: right;
+  font: 500 .86rem "Gill Sans", "Gill Sans MT", Seravek, sans-serif; color: var(--gold); }
+#stage[data-ui="horizon"] .hud-arrival { display: block; left: 0; right: 0; top: 30%; text-align: center; opacity: 0; font: 300 clamp(2rem, 6vw, 3.6rem) "Gill Sans", "Gill Sans MT", Seravek, sans-serif;
+  letter-spacing: .06em; text-shadow: 0 2px 4px #0009, 0 0 30px #0006; }
+#stage[data-ui="horizon"] .hud-loading > b { font: 300 clamp(2.2rem, 7vw, 4rem) "Gill Sans", "Gill Sans MT", Seravek, sans-serif; letter-spacing: .06em; color: var(--text); }
+#stage[data-ui="horizon"] .hud-loading > span { color: #fffaf0cc; letter-spacing: .03em; }
+#stage[data-ui="horizon"] .hud-loading i { color: var(--text); background: #fffaf033; }
+#stage[data-ui="horizon"] #panel { background: rgba(10, 20, 20, .86); color: var(--text); border: 0; border-radius: 14px; box-shadow: 0 18px 50px #000a; }
+#stage[data-ui="horizon"] #panel::backdrop { background: rgba(5, 12, 12, .5); }
+#stage[data-ui="horizon"] #panel h2 { font: 300 2rem "Gill Sans", "Gill Sans MT", Seravek, sans-serif; letter-spacing: .04em; }
+#stage[data-ui="horizon"] #panel form button { background: var(--jade); color: #0b2a24; border: 0; border-radius: 999px; font-weight: 600; }
+#stage[data-ui="horizon"] #research { color: var(--jade); font-weight: 600; }
+#stage[data-ui="horizon"] .touch-stick { border: 1.5px solid #fffaf066; background: var(--veil); }
+#stage[data-ui="horizon"] .touch-stick span { background: #fffaf0cc; border: 0; }
+#stage[data-ui="horizon"] .touch-controls button { background: var(--veil); color: var(--text); border: 1.5px solid #fffaf055; border-radius: 999px; text-shadow: 0 1px 2px #000a;
+  font-family: "Gill Sans", "Gill Sans MT", Seravek, sans-serif; font-weight: 600; font-size: .8rem; }
+#stage[data-ui="horizon"] .touch-controls :is(.touch-lift, .touch-interact:not([hidden])) { background: var(--jade); color: #0b2a24; border-color: transparent; text-shadow: none; }
+#stage[data-ui="horizon"] .touch-controls button[data-held] { outline: 2px solid var(--text); filter: none; }
+#stage[data-ui="horizon"] ~ [data-merchant-rpg] { --glass: rgba(8, 18, 18, .6); --glassline: rgba(255, 250, 240, .18); }
+#stage[data-ui="horizon"][data-touch="true"] .hud-compass { top: calc(var(--hud-top) + 3.2rem); width: calc(100vw - 2.4rem); }
+#stage[data-ui="horizon"][data-touch="true"] .dragon-status { top: auto; bottom: calc(var(--hud-bottom) + 12.6rem); right: var(--hud-right); }
+#stage[data-ui="horizon"] .hud-mark.edge i { opacity: .7; transform: rotate(45deg) scale(.8); }
+#stage[data-ui="horizon"] .touch-actions { grid-template-columns: repeat(3, 56px); width: auto; gap: .45rem; justify-content: end; align-items: end; }
+#stage[data-ui="horizon"] .touch-controls .touch-actions button { width: 56px; height: 56px; padding: 0; border-radius: 50%; font-size: .72rem; line-height: 1.05; }
+#stage[data-ui="horizon"] .touch-controls .touch-actions :is(.touch-lift, .touch-interact) { width: 64px; height: 64px; margin: -4px; font-size: .8rem; }
+#stage[data-ui="horizon"] .touch-journals button { border-radius: 999px; padding: 0 .8rem; }
+/* Merchant quest HUD (separate root after #stage): keep the toasts and tracker clear of the compass and the header buttons. */
+#stage[data-ui] ~ [data-merchant-rpg] .rpg-toasts { top: calc(max(1rem, env(safe-area-inset-top)) + 3.6rem); }
+#stage[data-ui] ~ [data-merchant-rpg] .rpg-tracker { top: calc(max(1rem, env(safe-area-inset-top)) + 3.9rem); }
+#stage[data-ui][data-touch="true"] ~ [data-merchant-rpg] .rpg-toasts { top: max(.6rem, env(safe-area-inset-top)); }
+#stage[data-ui][data-touch="true"] ~ [data-merchant-rpg] .rpg-tracker { top: calc(max(.6rem, env(safe-area-inset-top)) + 6.9rem); }
