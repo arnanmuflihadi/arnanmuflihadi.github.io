@@ -175,15 +175,17 @@ export async function createDragonFlight({world, town, host, camera, input, foll
       landing: onGround() ? 'Ground contact · Wings settling' : 'Landing · F Cancel',
       dismounting: 'Dismounting',
     };
+    // Horizon HUD: the compass carries the dragon's distance and the keycap row carries the keys, so the status keeps the state only.
+    const horizon = host.dataset.ui === 'horizon', brief = input.touchMode || horizon;
     const touchLabels = {
-      grounded: canMount(player) ? 'Dragon ready to mount' : labels.grounded,
+      grounded: canMount(player) ? 'Dragon ready to mount' : horizon && !input.touchMode ? '' : labels.grounded,
       mounted: 'Mounted',
       flying: lowPass ? 'Hunting glide' : 'In flight',
       approach: 'Landing approach',
       landing: onGround() ? labels.landing : 'Landing',
     };
-    const hint = combat?.hint();
-    const message = [notice, input.touchMode ? touchLabels[phase] ?? labels[phase] : labels[phase], hint].filter(Boolean).join(' · ');
+    const hint = combat?.hint(brief);
+    const message = [notice, brief ? touchLabels[phase] ?? labels[phase] : labels[phase], hint].filter(Boolean).join(horizon ? '. ' : ' · ');
     if (message !== lastNotice) {status.textContent = message; lastNotice = message;}
   }
   function fitGround(dt) {

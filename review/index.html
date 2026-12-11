@@ -4,7 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Urban Atlas · Adventure</title>
 <link rel="stylesheet" href="./style.css?v=touch">
-<main id="stage" aria-label="Urban Atlas adventure">
+<link rel="stylesheet" href="./hud.css?v=1">
+<main id="stage" data-ui="horizon" aria-label="Urban Atlas adventure">
   <canvas tabindex="0" aria-label="Adventure view"></canvas>
   <div id="field" aria-live="polite">
     <h1>Transit Kingdom</h1>
@@ -46,5 +47,5 @@
   <dialog id="panel"><h2></h2><p></p><a id="research" href="../project-transit.html" hidden>Open the transit study</a>
     <form method="dialog"><button>Return to exploration</button></form></dialog>
 </main>
-<script type="module" src="./host.mjs?v=touch"></script>
+<script type="module" src="./host.mjs?v=horizon"></script>
 </html>

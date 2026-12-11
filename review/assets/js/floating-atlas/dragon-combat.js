@@ -462,7 +462,8 @@ export function createDragonCombat({model, clips, root, world, space, input, can
     }
   }
   return {update, unlock: audio.unlock, restorePose, canHunt: () => ready() && !fireRequest(), hunt, setKeyboard, clear, reset, busy, biting: () => state === 'bite', get fighting() {return firing() || state === 'inhale';},
-    hint() {
+    // brief: state only (touch, and the Horizon HUD, which shows the keys as keycaps).
+    hint(brief = input.touchMode) {
       if (!usable()) return '';
       if (state === 'feeding') return 'Feeding';
       if (state === 'bite') return 'Biting';
@@ -471,9 +472,9 @@ export function createDragonCombat({model, clips, root, world, space, input, can
       if (candidate && reachablePrey(candidate)) {
         const inRange = center(candidate).distanceTo(origin) <= (phase === 'flying' ? 4.6 + Math.min(HUNT_SPEED,flightSpeed) * .39 : 2.4);
         const action = inRange ? wildlife.capability(candidate) === 'carcass' ? 'Feed on ' : 'Hunt ' : 'Approach ';
-        return (input.touchMode ? '' : 'Hold LMB / J Fire · ' + (inRange ? 'G ' : '')) + action + candidate.sp.toLowerCase();
+        return (brief ? '' : 'Hold LMB / J Fire · ' + (inRange ? 'G ' : '')) + action + candidate.sp.toLowerCase();
       }
-      if (input.touchMode) return '';
+      if (brief) return '';
       return phase === 'flying' ? 'Hold J Fire · G Hunting glide / bite' : 'Hold LMB / J Fire';
     },
     fireRequest,

@@ -4,8 +4,8 @@ import {createCharacter} from '../assets/js/urban-atlas/character.js?v=50';
 import {createFollowCamera} from '../assets/js/urban-atlas/camera.js?v=e1c';
 import {clearDistance} from '../assets/js/floating-atlas/collision.js?v=73';
 import {createFlightSpace} from './assets/js/floating-atlas/dragon-flight-space.js';
-import {createDragonFlight} from './assets/js/floating-atlas/dragon-free-flight.js?v=touch';
-import {createDragonCombat} from './assets/js/floating-atlas/dragon-combat.js?v=touch';
+import {createDragonFlight} from './assets/js/floating-atlas/dragon-free-flight.js?v=horizon';
+import {createDragonCombat} from './assets/js/floating-atlas/dragon-combat.js?v=horizon';
 import {createInput} from './input.js?v=touch';
 import {createRegionRegistry,distanceToBounds,queryBox} from './registry.mjs';
 import {createTravelState} from './travel-state.mjs';
@@ -14,6 +14,7 @@ import {TRANSIT,MERCHANT,layout,limits} from './terrain.mjs';
 import {readSave,writeSave} from './save.mjs';
 import {createQuestSession,milestoneEvent} from './quest-session.mjs';
 import {loadTransit} from './transit/index.mjs';
+import {createHud} from './hud.mjs';
 import {projectById} from '../assets/js/project-registry.js';
 
 const params=new URLSearchParams(location.search);
@@ -25,6 +26,7 @@ const touchLift=stage.querySelector('.touch-lift'), touchSpeed=stage.querySelect
 const touchLanding=stage.querySelector('.touch-landing');
 const panel=document.querySelector('#panel'), research=document.querySelector('#research');
 const soundButton=document.querySelector('#sound');
+const hud=createHud(stage,params.get('ui'));
 const transitProject=projectById('transit');
 research.href=new URL('../'+transitProject.caseStudyUrl,import.meta.url);
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -150,7 +152,7 @@ function showPanel(heading,copy,{study=false}={}){
   research.hidden=!study;
   panel.showModal();
 }
-function pause(){if(!explorer||panel.open||modalOwner)return;paused=true;showPanel('Exploration paused','Your preview resumes from the last supported ground position after a reload.');}
+function pause(){if(!explorer||panel.open||modalOwner)return;paused=true;showPanel(...(hud?.copy.pause??['Exploration paused','Your preview resumes from the last supported ground position after a reload.']));}
 function interact(event){
   if(!canControl())return;
   if(merchantQuest()?.use(event))return;
@@ -218,7 +220,7 @@ document.addEventListener('visibilitychange',clearInput,listen);
 soundButton.addEventListener('click',()=>{
   muted=!muted;
   soundButton.setAttribute('aria-pressed',String(!muted));
-  soundButton.textContent=muted?'Sound off':'Sound on';
+  (soundButton.querySelector('.hud-label')??soundButton).textContent=muted?'Sound off':'Sound on';
   if(!muted && merchant.detail?.audio && !merchant.detail.audio.state.started)merchant.detail.audio.start();
   canvas.focus({preventScroll:true});
 },listen);
@@ -326,6 +328,7 @@ function frame(now){
   focus.set(point.x,point.y,point.z);
   transit.world.sun.target.position.lerp(focus,.09);
   transit.world.sun.position.copy(transit.world.sun.target.position).add(offset);
+  hud?.frame(camera,point,stage.dataset.region,mounted);
   const submit=performance.now();
   renderer.render(scene,camera);
   if(params.has('qa')){
@@ -354,13 +357,16 @@ function frame(now){
        ?'WASD · Drag to look · X ready/lower staff · Hold/release J to cast · C roll'
        :'WASD · Drag to look · X draw/stow · J or click attack · F heavy · Hold K guard · C roll';
     }
+    hud?.tick({title:title.textContent,merchant:merchant.state,ready:true,
+      context:mounted?({mounted:'mounted',flying:'flying',goAround:'flying',takeoff:'flying',approach:'landing',landing:'landing'})[stage.dataset.dragonState]??null:explorer.combat?(reviewOutfit==='ARC'?'staff':'blade'):activeRegion===MERCHANT?'merchant':'transit'});
     const dragonInteraction=dragon?.interaction(explorer.root.position)?.label;
     const possible=canControl()&&!mounted&&(dragonInteraction||
       (activeRegion===TRANSIT&&transit.guild.interaction(explorer.root.position)?.label)||
       (nearDiscovery()&&'Observe the landscape'));
     const merchantTarget=merchantQuest()?.rpg.interact.state.focus;
     prompt.hidden=!possible||Boolean(merchantTarget);
-    if(possible)label(prompt,input.touchMode?possible:'E · '+possible);
+    if(possible&&hud&&!input.touchMode){if(prompt.dataset.text!==possible){prompt.dataset.text=possible;prompt.replaceChildren(Object.assign(document.createElement('kbd'),{textContent:'E'}),' '+possible);}}
+    else if(possible)label(prompt,input.touchMode?possible:'E · '+possible);
     if(input.touchMode){
       const phase=stage.dataset.dragonState;
       touchInteract.hidden=!canControl()||!(merchantTarget||possible||(mounted&&dragonInteraction));
@@ -432,6 +438,13 @@ async function main(){
   dragon=await createDragonFlight({world,host:stage,camera,input,follow,actor:()=>explorer,spawn:resume??survey,
     reduced,canControl,clearance:cameraClearance,combatFactory:createDragonCombat,wildlife:hunting});
   stage.dataset.ready='true';
+  const home=layout[TRANSIT].origin, citadel=layout[MERCHANT].origin;
+  hud?.track([
+    {id:'guild',label:'Atlas Guild',pos:transit.guild.root.position,show:(r,m)=>!m&&r===TRANSIT},
+    {id:'dragon',label:'Jade dragon',pos:dragon.root.position,show:(r,m)=>!m},
+    {id:'citadel',label:'Merchant Citadel',pos:citadel,show:r=>r!==MERCHANT},
+    {id:'home',label:'Transit Kingdom',pos:home,show:r=>r!==TRANSIT},
+  ]);
   if(params.has('qa'))window.R3B={renderer,scene,camera,registry,player:explorer,dragon,travel,loads,landings,samples,save,requestMerchant,
     get look(){return input.yaw;},
     get quest(){return merchant.detail?.quest?.rpg;},
