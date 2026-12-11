@@ -121,6 +121,28 @@ export function createRegionRegistry({clock=()=>performance.now()}={}) {
     }
     return results.sort((a,b)=>b.y-a.y || a.surfaceId.localeCompare(b.surfaceId));
   }
+  // World-space copies of region-local solids are cached per source object: transforming (and allocating) every solid of a region on every
+  // query cost ~1-2 ms per frame, because collision sub-steps, the camera and the safety checks query several times per frame. A cached copy is
+  // reused while the source box's numbers are unchanged; boxes rebuilt every frame (townsfolk) are simply transformed again, as before.
+  const worldSolids=new WeakMap();
+  const sameSource=(e,o)=>e.x===o.x&&e.z===o.z&&e.h===o.h&&e.w===o.w&&e.d===o.d&&e.minY===o.minY&&e.cameraOnly===o.cameraOnly&&
+    e.oriented===o.oriented&&(!o.oriented||(e.rot===o.oriented.rotation&&e.ow===o.oriented.w&&e.od===o.oriented.d));
+  function worldSolid(r,o) {
+    if (o.worldSpace) {
+      const a=o.oriented;
+      return {world:o,dx:a?(Math.abs(Math.cos(a.rotation))*a.w+Math.abs(Math.sin(a.rotation))*a.d)/2:o.w/2,
+        dz:a?(Math.abs(Math.sin(a.rotation))*a.w+Math.abs(Math.cos(a.rotation))*a.d)/2:o.d/2};
+    }
+    let e=worldSolids.get(o);
+    if (e && e.region===r && sameSource(e,o)) return e;
+    const w=r.transform.solid(o), a=w.oriented;
+    e={region:r,x:o.x,z:o.z,h:o.h,w:o.w,d:o.d,minY:o.minY,cameraOnly:o.cameraOnly,oriented:o.oriented,
+      rot:o.oriented?.rotation,ow:o.oriented?.w,od:o.oriented?.d,world:w,
+      dx:a?(Math.abs(Math.cos(a.rotation))*a.w+Math.abs(Math.sin(a.rotation))*a.d)/2:w.w/2,
+      dz:a?(Math.abs(Math.sin(a.rotation))*a.w+Math.abs(Math.cos(a.rotation))*a.d)/2:w.d/2};
+    worldSolids.set(o,e);
+    return e;
+  }
   function solidsIn(bounds,{camera=false}={}) {
     const results=[];
     for (const r of regions.values()) {
@@ -133,10 +155,7 @@ export function createRegionRegistry({clock=()=>performance.now()}={}) {
       }
       const boxes=(camera ? r.detail.cameraSolids : null) ?? r.detail.solids;
       for (const o of boxes?.() ?? []) {
-        const w=o.worldSpace ? o : r.transform.solid(o);
-        const a=w.oriented;
-        const dx=a?(Math.abs(Math.cos(a.rotation))*a.w+Math.abs(Math.sin(a.rotation))*a.d)/2:w.w/2;
-        const dz=a?(Math.abs(Math.sin(a.rotation))*a.w+Math.abs(Math.cos(a.rotation))*a.d)/2:w.d/2;
+        const e=worldSolid(r,o), w=e.world, dx=e.dx, dz=e.dz;
         if (w.x+dx>=bounds.min.x && w.x-dx<=bounds.max.x && w.z+dz>=bounds.min.z && w.z-dz<=bounds.max.z &&
             w.h>=bounds.min.y && (w.minY??b.min.y)<=bounds.max.y)results.push(w);
       }
