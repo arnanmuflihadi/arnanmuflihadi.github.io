@@ -14,7 +14,7 @@ import { createBoard, withQ3, validateBoard } from '../board.js';
 import { withPart2, withSurvey } from '../part2.js';
 import { recordReading, markSegment, profile } from '../survey-rules.js';
 
-const here = new URL('../../data/', import.meta.url);
+const here = new URL('../../../../merchant-quest-assets/data/', import.meta.url);   // the published game loads quest data from here (review/region-io.mjs)
 const J = (f) => JSON.parse(readFileSync(new URL(f, here), 'utf8'));
 const content = J('rpg/content.json'), questFile = J('rpg/quests.json'), dlgFile = J('rpg/dialogue.json'), world = J('rpg/world.json'), people = J('npc-population.json');
 const survey = J('rpg/survey.json'), weighing = withSurvey(J('rpg/weighing.json'), survey), boardData = J('rpg/board.json'), part2 = J('rpg/part2.json');
