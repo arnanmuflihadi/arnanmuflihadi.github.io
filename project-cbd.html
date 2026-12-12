@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mapping Indonesia's Business Centers with DBSCAN · Arnan Muflihadi</title>
+<title>Mapping Indonesia’s business centers with DBSCAN · Arnan Muflihadi</title>
 <meta name="description" content="Identifying the Central Business District (CBD) of every Indonesian province by density-based clustering (DBSCAN) of 91,940 commercial POIs from OpenStreetMap, with interactive maps.">
 <script src="assets/js/theme-init.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,19 +18,19 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mapping Indonesia's Business Centers with DBSCAN · Arnan Muflihadi">
+<meta property="og:title" content="Mapping Indonesia’s business centers with DBSCAN · Arnan Muflihadi">
 <meta property="og:description" content="Identifying the Central Business District (CBD) of every Indonesian province by density-based clustering (DBSCAN) of 91,940 commercial POIs from OpenStreetMap, with interactive maps.">
 <meta property="og:url" content="https://arnanmuflihadi.github.io/project-cbd.html">
 <meta property="og:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/cbd.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mapping Indonesia's Business Centers with DBSCAN · Arnan Muflihadi">
+<meta name="twitter:title" content="Mapping Indonesia’s business centers with DBSCAN · Arnan Muflihadi">
 <meta name="twitter:description" content="Identifying the Central Business District (CBD) of every Indonesian province by density-based clustering (DBSCAN) of 91,940 commercial POIs from OpenStreetMap, with interactive maps.">
 <meta name="twitter:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/cbd.webp">
 <link rel="stylesheet" href="assets/css/experience.css?v=1">
 <link rel="stylesheet" href="assets/css/living-atlas.css?v=16">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&amp;display=swap">
-<link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=3">
-<link rel="stylesheet" href="assets/css/cartographic-cut.css?v=11">
+<link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=4">
+<link rel="stylesheet" href="assets/css/cartographic-cut.css?v=16">
 </head>
 <body id="top" class="secondary-page case-study-page editorial cut-site cut-study-case" data-project="cbd">
   <a class="editorial-skip" href="#main">Skip to content</a>
@@ -61,13 +61,13 @@
 <main class="wrap editorial-shell" id="main" tabindex="-1">
 <header class="cs-hero">
   <div class="topo cshero__topo" aria-hidden="true"></div>
-  <a href="portfolio.html#atlas-cbd" class="back">←︎ Back to projects</a>
-  <h1 class="reveal">Mapping Indonesia&#x2019;s Business Centers with DBSCAN</h1>
+  <a href="portfolio.html#atlas-cbd" class="back">Back to projects</a>
+  <h1 class="reveal">Mapping Indonesia&#x2019;s business centers with DBSCAN</h1>
   <p class="lede reveal">Identifying the Central Business District (CBD) of every Indonesian province by density-based clustering of 91,940 commercial POIs from OpenStreetMap, with a Jakarta deep-dive and two interactive maps.</p>
   <dl class="cs-meta reveal">
-    <div><dt class="sr-only">Study area</dt><dd>Indonesia · 38 provinces</dd></div>
-    <div><dt class="sr-only">Methods</dt><dd>DBSCAN (haversine) · POI mining</dd></div>
-    <div><dt class="sr-only">Tools</dt><dd>Python · pyosmium · scikit-learn · Folium</dd></div>
+    <div><dt class="sr-only">Study area</dt><dd>Indonesia, 38 provinces</dd></div>
+    <div><dt class="sr-only">Methods</dt><dd>DBSCAN (haversine), POI mining</dd></div>
+    <div><dt class="sr-only">Tools</dt><dd>Python, pyosmium, scikit-learn, Folium</dd></div>
   </dl>
   <figure class="cut-study-cover">
     <div class="cut-study-visual"><img src="assets/img/editorial/studies/cbd.webp" srcset="assets/img/editorial/studies/cbd-640.webp 640w, assets/img/editorial/studies/cbd.webp 1280w" sizes="(max-width: 760px) 91vw, (max-width: 1600px) 43vw, 690px" width="1280" height="720" alt="" data-cut-cover fetchpriority="high" decoding="async"></div>
@@ -80,7 +80,6 @@
   <section class="case-evidence" data-case-journey aria-labelledby="cbd-evidence-title">
     <div class="case-evidence__intro">
       <div>
-        <p class="case-evidence__eyebrow">01 / clustering sequence</p>
         <h2 id="cbd-evidence-title">A central business district is discovered, then benchmarked.</h2>
       </div>
       <p>The graphic tracks a reproducible open-data chain. It does not imply that every commercial point belongs to a cluster or that a cluster is an administrative boundary.</p>
@@ -92,10 +91,10 @@
         <circle class="case-evidence__route-node" data-case-journey-node cx="42" cy="42" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="358" cy="36" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="658" cy="39" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="958" cy="31" r="6"></circle>
       </svg>
       <ol class="case-evidence__steps">
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">mine</span><strong class="case-evidence__value">91,940</strong><h3>Commercial OSM POIs are extracted.</h3><p>A streaming parsing pass keeps a national source file inspectable rather than turning it into a generic map texture.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">assign</span><strong class="case-evidence__value">91,340</strong><h3>Points land inside provincial boundaries.</h3><p>The remainder sits on coastline or border slivers and is not silently forced into the comparison.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">cluster</span><strong class="case-evidence__value">adaptive</strong><h3>DBSCAN parameters scale by province.</h3><p>Haversine distance and local density prevent one threshold from flattening Indonesia&rsquo;s different urban forms.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">benchmark</span><strong class="case-evidence__value">37 / 38</strong><h3>Provinces yield a primary CBD cluster.</h3><p>The next charts switch between total POI size and density to show why the rankings differ.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Mine</span><strong class="case-evidence__value">91,940</strong><h3>Commercial OSM POIs are extracted.</h3><p>One streaming pass reads the full 1.72 GB national extract, so the source file stays inspectable.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Assign</span><strong class="case-evidence__value">91,340</strong><h3>Points land inside provincial boundaries.</h3><p>The remainder sits on coastline or border slivers and is not silently forced into the comparison.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Cluster</span><strong class="case-evidence__value">Adaptive</strong><h3>DBSCAN parameters scale by province.</h3><p>Haversine distance and local density prevent one threshold from flattening Indonesia&rsquo;s different urban forms.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Benchmark</span><strong class="case-evidence__value">37 / 38</strong><h3>Provinces yield a primary CBD cluster.</h3><p>The next charts switch between total POI size and density to show why the rankings differ.</p></li>
       </ol>
     </div>
     <p class="case-evidence__note">Source: processed OSM + DBSCAN outputs. A detected cluster is a density-based analytical result, not a municipal designation.</p>
@@ -126,38 +125,38 @@
     </div>
     <div class="dflow reveal" aria-label="Methodology pipeline, four phases">
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">1</span><span class="ms">database</span><span class="dflow__title">Data</span></div>
+        <div class="dflow__head"><span class="dflow__num">1</span><span class="dflow__title">Data</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node dflow__node--data"><span class="st">Inputs</span><span class="tx">Indonesia OSM extract — 1.72 GB .osm.pbf</span></div>
+          <div class="dflow__node dflow__node--data"><span class="st">Inputs</span><span class="tx">Indonesia OSM extract, 1.72 GB .osm.pbf</span></div>
           <div class="dflow__node"><span class="st">Mine</span><span class="tx">pyosmium streaming pass →︎ 91,940 commercial POIs</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">2</span><span class="ms">join_inner</span><span class="dflow__title">Join</span></div>
+        <div class="dflow__head"><span class="dflow__num">2</span><span class="dflow__title">Join</span></div>
         <div class="dflow__nodes">
           <div class="dflow__node"><span class="st">Province assignment</span><span class="tx">Spatial join →︎ 91,340 points across 38 provinces</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">3</span><span class="ms">scatter_plot</span><span class="dflow__title">Cluster</span></div>
+        <div class="dflow__head"><span class="dflow__num">3</span><span class="dflow__title">Cluster</span></div>
         <div class="dflow__nodes">
           <div class="dflow__node"><span class="st">Adaptive DBSCAN</span><span class="tx">Haversine distances; eps &amp; min_samples scale per province</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">4</span><span class="ms">insights</span><span class="dflow__title">Benchmark</span></div>
+        <div class="dflow__head"><span class="dflow__num">4</span><span class="dflow__title">Benchmark</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node"><span class="st">Compare 38 CBDs</span><span class="tx">POI count · radius · density + Jakarta 19-cluster deep-dive</span></div>
+          <div class="dflow__node"><span class="st">Compare 38 CBDs</span><span class="tx">POI count, radius, density + Jakarta 19-cluster deep-dive</span></div>
           <div class="dflow__node"><span class="st">Result</span><span class="tx">37 of 38 provinces yield a CBD</span></div>
         </div>
       </div>
     </div>
 
     <div class="method-callout reveal">
-      <span class="ms" aria-hidden="true">tips_and_updates</span>
+      
       <p><b>Keep the clustering choices inspectable.</b> The method panels expose the OSM mining, DBSCAN assumptions, adaptive parameters, and coverage caveats without forcing every detail into the first read.</p>
     </div>
 
@@ -178,8 +177,8 @@
       </table>
     </div>
     <div class="cs-prose reveal" data-method-collapsible>
-      <p><strong>Defining the CBD.</strong> Within each province, clusters are ranked by POI count and the largest becomes that province&#x2019;s CBD (<code>cbd_rank = 1</code>); the top three are retained for inspection so a near-tie is visible rather than hidden. The share of points labeled noise is reported alongside, because it is informative in itself: a high noise share (Central Java reaches 95%) means commercial activity is dispersed across many towns with no single dominant center.</p>
-      <p><strong>Jakarta deep-dive and benchmarking.</strong> A separate, larger Jakarta run (15,417 POIs, including building footprints) resolves the city&#x2019;s internal structure into 19 clusters rather than treating the capital as one dot. Every provincial CBD is then described by three comparable indicators: POI count for size, the radius of the cluster extent, and density in POIs per km² of cluster area. Results are rendered as interactive Folium maps and exported as JSON for reuse.</p>
+      <p><strong>Defining the CBD.</strong> Within each province, clusters are ranked by POI count and the largest becomes that province&#x2019;s CBD (<code>cbd_rank = 1</code>); the top three are retained for inspection so a near-tie stays visible. The share of points labeled noise is reported alongside, because it is informative in itself: a high noise share (Central Java reaches 95%) means commercial activity is dispersed across many towns with no single dominant center.</p>
+      <p><strong>Jakarta deep-dive and benchmarking.</strong> A separate, larger Jakarta run (15,417 POIs, including building footprints) resolves the city&#x2019;s internal structure into 19 clusters. Every provincial CBD is then described by three comparable indicators: POI count for size, the radius of the cluster extent, and density in POIs per km² of cluster area. Results are rendered as interactive Folium maps and exported as JSON for reuse.</p>
       <p><strong>Known limitation.</strong> <span data-term="OSM completeness" data-term-definition="OpenStreetMap coverage depends on contributor activity, so mapped POI density can reflect data completeness as well as real commercial activity.">OpenStreetMap is crowdsourced</span>, and mapping completeness varies: Java and Bali are covered far more densely than Papua or Maluku, so values for eastern provinces are best read as lower bounds rather than ground truth.</p>
     </div>
   </section>
@@ -197,7 +196,7 @@
           <tr><td>Commercial POIs</td><td>91,940 nationwide (office, shop, amenity, commercial building)</td><td>OpenStreetMap via Geofabrik (PBF, 1.72 GB)</td></tr>
           <tr><td>Province boundaries</td><td>38 administrative provinces (91,340 POIs matched)</td><td>Administrative boundaries</td></tr>
           <tr><td>Jakarta deep-dive</td><td>15,417 POIs →︎ 19 clusters</td><td>OpenStreetMap (separate run)</td></tr>
-          <tr><td>Parsing &amp; clustering</td><td>pyosmium · scikit-learn DBSCAN (haversine)</td><td>open-source</td></tr>
+          <tr><td>Parsing &amp; clustering</td><td>pyosmium, scikit-learn DBSCAN (haversine)</td><td>open-source</td></tr>
         </tbody>
       </table>
     </div>
@@ -256,21 +255,21 @@
             <span class="story-step__num">02 / 05</span>
             <h4>The interactive map checks whether the cluster pattern is spatially coherent.</h4>
             <p>Map interaction matters here because POI counts alone cannot show whether clusters follow known corridors or scatter into noise.</p>
-            <div class="story-step__meta"><span>Folium map</span><span>cluster markers</span></div>
+            <div class="story-step__meta"><span>Folium map</span><span>Cluster markers</span></div>
           </article>
-          <article class="story-step" data-pane="bars" data-metric="n_poi" data-kpi="3,245" data-label="largest provincial CBD" data-note="The generated ranking shows Jakarta leads the national run by CBD POI count, followed by Bali and West Java.">
+          <article class="story-step" data-pane="bars" data-metric="n_poi" data-kpi="3,245" data-label="Largest provincial CBD" data-note="The generated ranking shows Jakarta leads the national run by CBD POI count, followed by Bali and West Java.">
             <span class="story-step__num">03 / 05</span>
             <h4>The national ranking is generated directly from the processed CBD JSON.</h4>
             <p>Using the data file makes the comparison reproducible and avoids locking the page to a static chart export.</p>
             <div class="story-step__meta"><span>37 provinces</span><span>OSM commercial POIs</span></div>
           </article>
-          <article class="story-step" data-pane="bars" data-metric="density_km2" data-kpi="1,310" data-label="densest CBD POI/km²" data-note="Sorting the same data by density surfaces compact centers such as Aceh, not only the largest POI totals.">
+          <article class="story-step" data-pane="bars" data-metric="density_km2" data-kpi="1,310" data-label="Densest CBD POI/km²" data-note="Sorting the same data by density surfaces compact centers such as Aceh, not only the largest POI totals.">
             <span class="story-step__num">04 / 05</span>
             <h4>Density tells a different story from raw CBD size.</h4>
             <p>Jakarta is broad, but compact provincial cores can score far higher when the metric shifts to POIs per square kilometer.</p>
             <div class="story-step__meta"><span>density_km2</span><span>radius_m</span></div>
           </article>
-          <article class="story-step" data-pane="indonesia-map" data-kpi="37/38" data-label="provinces with CBDs" data-note="The national map shows where DBSCAN identified a provincial CBD and where OSM coverage or diffuse urban form limits clustering.">
+          <article class="story-step" data-pane="indonesia-map" data-kpi="37/38" data-label="Provinces with CBDs" data-note="The national map shows where DBSCAN identified a provincial CBD and where OSM coverage or diffuse urban form limits clustering.">
             <span class="story-step__num">05 / 05</span>
             <h4>The final map returns the ranking to geography.</h4>
             <p>The map helps distinguish island-scale concentration, regional hubs, and provinces where commercial POIs are too sparse or dispersed for a single CBD cluster.</p>
@@ -351,7 +350,7 @@
       <p>OpenStreetMap contributors, via Geofabrik, Indonesia <code>.osm.pbf</code> extract.</p>
       <p>scikit-learn, <code>DBSCAN</code> (haversine metric); pyosmium, PBF parsing.</p>
       <div class="cs-refs__sub">Download the analysis data</div>
-      <p><a href="assets/data/cbd/indonesia_cbd.json">indonesia_cbd.json</a>, CBD per province · <a href="assets/data/cbd/indonesia_all_clusters.json">indonesia_all_clusters.json</a>, top-3 clusters per province · <a href="assets/data/cbd/island_summary.json">island_summary.json</a>, per-island summary.</p>
+      <p><a href="assets/data/cbd/indonesia_cbd.json">indonesia_cbd.json</a>, CBD per province, <a href="assets/data/cbd/indonesia_all_clusters.json">indonesia_all_clusters.json</a>, top-3 clusters per province, <a href="assets/data/cbd/island_summary.json">island_summary.json</a>, per-island summary.</p>
     </div>
   </section>
 
@@ -359,12 +358,12 @@
 
 <!-- ===== PAGER ===== -->
 <nav class="cs-pager" aria-label="Project navigation">
-  <a href="project-mbr.html"><span class="label">Previous project</span><span class="t">←︎ Satellite MBR Proxy in DKI Jakarta</span></a>
-  <a href="portfolio.html"><span class="label">Project index</span><span class="t">All projects →︎</span></a>
+  <a href="project-mbr.html"><span class="label">Previous project</span><span class="t">Low-income community proxy</span></a>
+  <a href="portfolio.html"><span class="label">Project index</span><span class="t">All projects</span></a>
 </nav>
 
 <footer class="editorial-footer editorial-shell">
-    <div><strong>Arnan Muflihadi</strong><p>Urban planner &amp; geospatial analyst</p></div>
+    <div><strong>Arnan Muflihadi</strong><p>Urban planner and GIS analyst</p></div>
     <nav aria-label="Footer links">
       <a href="mailto:arnanmuflihadi@gmail.com">Email</a>
       <a href="https://linkedin.com/in/arnan-m-999ab5165">LinkedIn</a>

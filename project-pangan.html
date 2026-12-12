@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Critical Roads for the Rice Supply Chain in West Java · Arnan Muflihadi</title>
+<title>Critical roads for the rice supply chain in West Java · Arnan Muflihadi</title>
 <meta name="description" content="Identifying critical road segments for West Java's rice supply chain using multi-stage network flow & a doubly-constrained gravity model over 2.1M OSM edges.">
 <script src="assets/js/theme-init.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,19 +18,19 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Critical Roads for the Rice Supply Chain in West Java · Arnan Muflihadi">
+<meta property="og:title" content="Critical roads for the rice supply chain in West Java · Arnan Muflihadi">
 <meta property="og:description" content="Identifying critical road segments for West Java's rice supply chain using multi-stage network flow &amp; a doubly-constrained gravity model over 2.1M OSM edges.">
 <meta property="og:url" content="https://arnanmuflihadi.github.io/project-pangan.html">
 <meta property="og:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/pangan.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Critical Roads for the Rice Supply Chain in West Java · Arnan Muflihadi">
+<meta name="twitter:title" content="Critical roads for the rice supply chain in West Java · Arnan Muflihadi">
 <meta name="twitter:description" content="Identifying critical road segments for West Java's rice supply chain using multi-stage network flow &amp; a doubly-constrained gravity model over 2.1M OSM edges.">
 <meta name="twitter:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/pangan.webp">
 <link rel="stylesheet" href="assets/css/experience.css?v=1">
 <link rel="stylesheet" href="assets/css/living-atlas.css?v=16">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&amp;display=swap">
-<link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=3">
-<link rel="stylesheet" href="assets/css/cartographic-cut.css?v=11">
+<link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=4">
+<link rel="stylesheet" href="assets/css/cartographic-cut.css?v=16">
 </head>
 <body id="top" class="secondary-page case-study-page editorial cut-site cut-study-case" data-project="pangan">
   <a class="editorial-skip" href="#main">Skip to content</a>
@@ -61,13 +61,13 @@
 <main class="wrap editorial-shell" id="main" tabindex="-1">
 <header class="cs-hero">
   <div class="topo cshero__topo" aria-hidden="true"></div>
-  <a href="portfolio.html#atlas-pangan" class="back">←︎ Back to projects</a>
-  <h1 class="reveal">Critical Roads for the Rice Supply Chain in West Java</h1>
+  <a href="portfolio.html#atlas-pangan" class="back">Back to projects</a>
+  <h1 class="reveal">Critical roads for the rice supply chain in West Java</h1>
   <p class="lede reveal">Mapping the most critical road segments for West Java&#x2019;s food security through network-flow modeling of rice logistics over a road network of 2.1 million edges, from 254 rice production centers to 40 processing channels and on to 53 market destinations.</p>
   <dl class="cs-meta reveal">
-    <div><dt class="sr-only">Study area</dt><dd>West Java · 27 regencies/cities · 713 districts</dd></div>
-    <div><dt class="sr-only">Methods</dt><dd>Multi-stage flow · Gravity (Furness)</dd></div>
-    <div><dt class="sr-only">Tools</dt><dd>Python · OSMnx · NetworkX · TomTom API</dd></div>
+    <div><dt class="sr-only">Study area</dt><dd>West Java, 27 regencies/cities, 713 districts</dd></div>
+    <div><dt class="sr-only">Methods</dt><dd>Multi-stage flow, Gravity (Furness)</dd></div>
+    <div><dt class="sr-only">Tools</dt><dd>Python, OSMnx, NetworkX, TomTom API</dd></div>
   </dl>
   <figure class="cut-study-cover">
     <div class="cut-study-visual"><img src="assets/img/editorial/studies/pangan.webp" srcset="assets/img/editorial/studies/pangan-640.webp 640w, assets/img/editorial/studies/pangan.webp 1280w" sizes="(max-width: 760px) 91vw, (max-width: 1600px) 43vw, 690px" width="1280" height="720" alt="" data-cut-cover fetchpriority="high" decoding="async"></div>
@@ -80,7 +80,6 @@
   <section class="case-evidence" data-case-journey aria-labelledby="pangan-evidence-title">
     <div class="case-evidence__intro">
       <div>
-        <p class="case-evidence__eyebrow">01 / modeled supply chain</p>
         <h2 id="pangan-evidence-title">A road becomes critical only after the flow chain is explicit.</h2>
       </div>
       <p>This is a selected model sequence, not a live depiction of truck traffic or a reconstruction of the full road graph.</p>
@@ -92,10 +91,10 @@
         <circle class="case-evidence__route-node" data-case-journey-node cx="42" cy="42" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="358" cy="39" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="658" cy="32" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="958" cy="38" r="6"></circle>
       </svg>
       <ol class="case-evidence__steps">
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">source</span><strong class="case-evidence__value">254</strong><h3>Rice-production centres are modeled as origins.</h3><p>Production is placed into a documented network input rather than inferred from a visual map.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">chain</span><strong class="case-evidence__value">40 + 53</strong><h3>Processing channels and market sinks.</h3><p>These intermediate and destination nodes make the two-stage logistics structure explicit.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">assignment</span><strong class="case-evidence__value">274 OD</strong><h3>Modeled desire links meet the road network.</h3><p>Shortest-path and gravity variants are tested, rather than treating a drawn line as a measured shipment.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">robust core</span><strong class="case-evidence__value">40</strong><h3>Segments remain stable across Monte Carlo runs.</h3><p>The robust core supports priority discussion while the full uncertainty remains in the detailed case.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Source</span><strong class="case-evidence__value">254</strong><h3>Rice-production centres are modeled as origins.</h3><p>BPS production figures enter the network, split by paddy area, instead of being read off a map.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Chain</span><strong class="case-evidence__value">40 + 53</strong><h3>Processing channels and market sinks.</h3><p>These intermediate and destination nodes make the two-stage logistics structure explicit.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Assignment</span><strong class="case-evidence__value">274 OD</strong><h3>Modeled desire links meet the road network.</h3><p>Shortest-path and gravity variants are compared. A line on the map is a modeled flow, not a measured shipment.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Robust core</span><strong class="case-evidence__value">40</strong><h3>Segments remain stable across Monte Carlo runs.</h3><p>The robust core supports priority discussion while the full uncertainty remains in the detailed case.</p></li>
       </ol>
     </div>
     <p class="case-evidence__note">Source: committed rice supply-chain model outputs. Lines and priorities represent modeled logistics flow, not observed traffic volume or freight counts.</p>
@@ -173,70 +172,70 @@
 
       <!-- 1 · DATA SOURCES -->
       <div class="pl-stage pl-stage--src">
-        <div class="pl-h"><span class="pl-num">1</span><span class="ms">database</span><b>Data Sources</b></div>
+        <div class="pl-h"><span class="pl-num">1</span><b>Data sources</b></div>
         <div class="pl-chips">
-          <span class="pl-chip">BPS rice production · 27 kab/kota</span>
-          <span class="pl-chip">OSM road network · 2.13M edges</span>
+          <span class="pl-chip">BPS rice production, 27 kab/kota</span>
+          <span class="pl-chip">OSM road network, 2.13M edges</span>
           <span class="pl-chip">~1M rice-field polygons (BPIW)</span>
           <span class="pl-chip">40 supply-chain channels</span>
-          <span class="pl-chip">Hazard maps · landslide · quake · fault</span>
-          <span class="pl-chip">TomTom Routing API · truck speeds</span>
+          <span class="pl-chip">Hazard maps: landslide, quake, fault</span>
+          <span class="pl-chip">TomTom Routing API, truck speeds</span>
         </div>
       </div>
 
-      <div class="pl-conn"><div class="pl-conn-line"></div><span class="ms">arrow_downward</span><div class="pl-conn-line"></div></div>
+      <div class="pl-conn"><div class="pl-conn-line"></div><div class="pl-conn-line"></div></div>
 
       <!-- 2 · PREPROCESSING -->
       <div class="pl-stage">
-        <div class="pl-h"><span class="pl-num">2</span><span class="ms">join_inner</span><b>Preprocessing</b></div>
+        <div class="pl-h"><span class="pl-num">2</span><b>Preprocessing</b></div>
         <div class="pl-rows">
           <div class="pl-row"><span class="dot"></span>Disaggregate BPS production →︎ 713 kecamatan by paddy-area weight</div>
           <div class="pl-row"><span class="dot"></span>Location Quotient →︎ classify <strong>254 sentra padi</strong> (primer / sekunder)</div>
-          <div class="pl-row"><span class="dot"></span>Weighted farmland centroids as origin points · KP2B cross-check</div>
+          <div class="pl-row"><span class="dot"></span>Weighted farmland centroids as origin points, KP2B cross-check</div>
         </div>
       </div>
 
-      <div class="pl-conn"><div class="pl-conn-line"></div><span class="ms">arrow_downward</span><div class="pl-conn-line"></div></div>
+      <div class="pl-conn"><div class="pl-conn-line"></div><div class="pl-conn-line"></div></div>
 
       <!-- 3 · NETWORK SETUP -->
       <div class="pl-stage">
-        <div class="pl-h"><span class="pl-num">3</span><span class="ms">hub</span><b>Network Setup</b></div>
+        <div class="pl-h"><span class="pl-num">3</span><b>Network setup</b></div>
         <div class="pl-rows">
-          <div class="pl-row"><span class="dot"></span><strong>Origins</strong> 254 production centres  ·  <strong>Channels</strong> 40 Bulog / MRMP / AB2TI nodes  ·  <strong>Sinks</strong> 53 markets + capitals</div>
+          <div class="pl-row"><span class="dot"></span><strong>Origins</strong> 254 production centres; <strong>Channels</strong> 40 Bulog / MRMP / AB2TI nodes; <strong>Sinks</strong> 53 markets + capitals</div>
           <div class="pl-row"><span class="dot"></span>Snap all nodes to OSM graph via osmnx nearest-node</div>
-          <div class="pl-row"><span class="dot"></span>Edge cost = travel-time + distance + surface penalty · corridor speed factors (Pantura 0.55, Cipali 0.70)</div>
+          <div class="pl-row"><span class="dot"></span>Edge cost = travel-time + distance + surface penalty, corridor speed factors (Pantura 0.55, Cipali 0.70)</div>
         </div>
       </div>
 
-      <div class="pl-conn"><div class="pl-conn-line"></div><span class="ms">arrow_downward</span><div class="pl-conn-line"></div></div>
+      <div class="pl-conn"><div class="pl-conn-line"></div><div class="pl-conn-line"></div></div>
 
       <!-- 4 · FLOW ASSIGNMENT -->
       <div class="pl-stage">
-        <div class="pl-h"><span class="pl-num">4</span><span class="ms">account_tree</span><b>Flow Assignment × 3 Models</b></div>
+        <div class="pl-h"><span class="pl-num">4</span><b>Flow assignment, three models</b></div>
         <div class="pl-fork">
           <div class="pl-model">
-            <div class="kk"><span class="ms" style="font-size:13px">route</span>Model 1</div>
-            <b>Shortest Path</b>
+            <div class="kk">Model 1</div>
+            <b>Shortest path</b>
             <p>Each origin →︎ cheapest channel. Transparent baseline; ignores capacity.</p>
           </div>
           <div class="pl-model">
-            <div class="kk"><span class="ms" style="font-size:13px">scatter_plot</span>Model 2</div>
-            <b>Singly-constrained Gravity</b>
+            <div class="kk">Model 2</div>
+            <b>Singly-constrained gravity</b>
             <p>Volume spread by attractiveness × e<sup>−β·cost</sup>, β = 1.5. Origin totals conserved.</p>
           </div>
           <div class="pl-model pl-model--star">
-            <div class="kk"><span class="ms" style="font-size:13px">stars</span>Model 3 · Primary</div>
+            <div class="kk">Model 3 (primary)</div>
             <b>Doubly-constrained + Furness</b>
             <p>Both origins and channels balanced. Furness iteration, tol 1e-4. Physically credible flows.</p>
           </div>
         </div>
       </div>
 
-      <div class="pl-conn"><div class="pl-conn-line"></div><span class="ms">arrow_downward</span><div class="pl-conn-line"></div></div>
+      <div class="pl-conn"><div class="pl-conn-line"></div><div class="pl-conn-line"></div></div>
 
       <!-- 5 · SCORING -->
       <div class="pl-stage">
-        <div class="pl-h"><span class="pl-num">5</span><span class="ms">assessment</span><b>Composite Priority Scoring</b></div>
+        <div class="pl-h"><span class="pl-num">5</span><b>Composite priority score</b></div>
         <div class="pl-dims">
           <div class="pl-dim"><b>0.30</b> Flow</div>
           <div class="pl-dim"><b>0.25</b> Criticality</div>
@@ -253,15 +252,15 @@
         </div>
       </div>
 
-      <div class="pl-conn"><div class="pl-conn-line"></div><span class="ms">arrow_downward</span><div class="pl-conn-line"></div></div>
+      <div class="pl-conn"><div class="pl-conn-line"></div><div class="pl-conn-line"></div></div>
 
       <!-- OUTPUT -->
       <div class="pl-stage pl-stage--out">
-        <div class="pl-h"><span class="pl-num ui-arrow ui-arrow--down" style="background:rgba(255,255,255,.25)" aria-hidden="true"></span><span class="ms" style="color:var(--on-accent)">emoji_events</span><b>Output</b></div>
+        <div class="pl-h"><span class="pl-num ui-arrow ui-arrow--down" style="background:rgba(255,255,255,.25)" aria-hidden="true"></span><b>Output</b></div>
         <div class="pl-outs">
-          <div class="pl-out"><span class="ms">route</span>Top-50 priority road segments with composite score</div>
-          <div class="pl-out"><span class="ms">check_circle</span>40-segment stable core robust across all 4 validation axes</div>
-          <div class="pl-out"><span class="ms">table_chart</span>OD matrix — 254 × 40 (Stage 1) · 40 × 53 (Stage 2)</div>
+          <div class="pl-out">Top-50 priority road segments with composite score</div>
+          <div class="pl-out">40-segment stable core robust across all 4 validation axes</div>
+          <div class="pl-out">OD matrix: 254 × 40 (Stage 1), 40 × 53 (Stage 2)</div>
         </div>
       </div>
 
@@ -278,46 +277,46 @@
     </div>
     <div class="dflow reveal" aria-label="Methodology pipeline, four phases">
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">1</span><span class="ms">database</span><span class="dflow__title">Data</span></div>
+        <div class="dflow__head"><span class="dflow__num">1</span><span class="dflow__title">Data</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node dflow__node--data"><span class="st">Inputs</span><span class="tx">BPS production · ~1M rice-field polygons · 2.13M-edge OSM · 40 channels · 53 markets</span></div>
-          <div class="dflow__node"><span class="st">Centres</span><span class="tx">Disaggregate to 713 districts · Location Quotient →︎ 224 production centres</span></div>
+          <div class="dflow__node dflow__node--data"><span class="st">Inputs</span><span class="tx">BPS production, ~1M rice-field polygons, 2.13M-edge OSM, 40 channels, 53 markets</span></div>
+          <div class="dflow__node"><span class="st">Centres</span><span class="tx">Disaggregate to 713 districts, Location Quotient →︎ 224 production centres</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">2</span><span class="ms">hub</span><span class="dflow__title">Network</span></div>
+        <div class="dflow__head"><span class="dflow__num">2</span><span class="dflow__title">Network</span></div>
         <div class="dflow__nodes">
           <div class="dflow__node"><span class="st">Supply-chain nodes</span><span class="tx">254 centres, 40 channels, 53 sinks snapped onto the road graph</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">3</span><span class="ms">account_tree</span><span class="dflow__title">Modeling</span></div>
+        <div class="dflow__head"><span class="dflow__num">3</span><span class="dflow__title">Modeling</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node"><span class="st">Flow assignment ×3</span><span class="tx">Shortest-path · singly- &amp; doubly-constrained gravity (Furness)</span></div>
+          <div class="dflow__node"><span class="st">Flow assignment ×3</span><span class="tx">Shortest-path, singly- &amp; doubly-constrained gravity (Furness)</span></div>
           <div class="dflow__node"><span class="st">Composite priority</span><span class="tx">Five z-scored dimensions combined per road segment</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">4</span><span class="ms">verified</span><span class="dflow__title">Validation</span></div>
+        <div class="dflow__head"><span class="dflow__num">4</span><span class="dflow__title">Validation</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node"><span class="st">Robustness ×4</span><span class="tx">TomTom calibration · α sensitivity · 3-model · 1,000 Monte Carlo</span></div>
-          <div class="dflow__node"><span class="st">Ranking</span><span class="tx">Pantura #1 in every variant · 40-segment stable core</span></div>
+          <div class="dflow__node"><span class="st">Robustness ×4</span><span class="tx">TomTom calibration, α sensitivity, 3-model, 1,000 Monte Carlo</span></div>
+          <div class="dflow__node"><span class="st">Ranking</span><span class="tx">Pantura #1 in every variant, 40-segment stable core</span></div>
         </div>
       </div>
     </div>
 
     <div class="method-callout reveal">
-      <span class="ms" aria-hidden="true">tips_and_updates</span>
-      <p><b>Follow the logistics model in layers.</b> The collapsed summaries separate data preparation, flow assignment, scoring, and robustness, so the reader can scan the pipeline before expanding the full assumptions.</p>
+      
+      <p><b>The model has four parts:</b> data preparation, flow assignment, scoring, and robustness checks. Open a part to read its assumptions.</p>
     </div>
 
     <div class="cs-prose reveal" data-method-collapsible>
       <p><strong>Why a multi-stage flow.</strong> Rice changes state along the chain: farms ship unhulled grain (gabah) to processing channels, mills convert it to milled rice (beras) at channel-specific yields, and the rice moves on to markets. Modeling this as two linked stages over the West Java OSM network (<strong>2,133,733 edges, 890,273 nodes</strong>) keeps volumes physically consistent: Stage 2 totals equal Stage 1 inflows after each channel&#x2019;s milling yield (0.62 for MRMP, 0.50 for AB2TI, 0.55 for Sub-Divre and warehouses). A single-stage shortcut would route tonnage that never exists. Stage 1 is also scaled by the Bulog absorption parameter α = 0.30, the share of production entering the formal channel system; the rest flows through informal private mills and local markets.</p>
       <p><strong>Locating production.</strong> BPS reports production by regency, but the network needs finer origins. Production is therefore disaggregated to 713 districts by areal weighting over ~1 million mapped rice-field polygons: each district receives production in proportion to its paddy area, and the totals are checked to reconcile with official BPS figures within 0.01%. The <span data-term="Location Quotient" data-term-definition="A ratio comparing a district's production share with its area share, used here to identify primary and secondary rice-production centers.">Location Quotient</span>, a district&#x2019;s production share divided by its area share, then classifies 224 districts as primary (LQ ≥ 2) or secondary (1 ≤ LQ &lt; 2) production centers, with KP2B protected-farmland zones as a spatial cross-check.</p>
-      <p><strong>Three flow models, compared.</strong> Flow assignment changes the result, so three models were run rather than relying on one. <em>Shortest-path</em> sends each origin&#x2019;s entire formal volume to its cheapest channel; it is the transparent baseline, but it ignores capacity (one mill received 352k tons against a 120 ton/day capacity). <em>Singly-constrained gravity</em> spreads each origin&#x2019;s volume across channels in proportion to attractiveness × exp(−β·cost), with β = 1.5 from the agricultural-goods literature; origin totals are conserved, but busy channels can still overload. The <em>doubly-constrained</em> model (Wilson, 1971) conserves both ends: balancing factors for every origin and channel are solved by <span data-term="Furness iteration" data-term-definition="An iterative balancing method that adjusts row and column factors until origin totals and destination totals both match their targets.">Furness iteration</span> (up to 50 iterations, tolerance 1e-4) until each origin ships exactly its supply and each channel receives a capacity-proportional demand. It satisfies both modeled origin and channel constraints.</p>
+      <p><strong>Three flow models, compared.</strong> Flow assignment changes the result, so three models were run side by side. <em>Shortest-path</em> sends each origin&#x2019;s entire formal volume to its cheapest channel; it is the transparent baseline, but it ignores capacity (one mill received 352k tons against a 120 ton/day capacity). <em>Singly-constrained gravity</em> spreads each origin&#x2019;s volume across channels in proportion to attractiveness × exp(−β·cost), with β = 1.5 from the agricultural-goods literature; origin totals are conserved, but busy channels can still overload. The <em>doubly-constrained</em> model (Wilson, 1971) conserves both ends: balancing factors for every origin and channel are solved by <span data-term="Furness iteration" data-term-definition="An iterative balancing method that adjusts row and column factors until origin totals and destination totals both match their targets.">Furness iteration</span> (up to 50 iterations, tolerance 1e-4) until each origin ships exactly its supply and each channel receives a capacity-proportional demand. It satisfies both modeled origin and channel constraints.</p>
       <p><strong>Travel costs.</strong> Route costs combine network distance with road-class speeds, adjusted by sub-corridor speed factors. Twenty truck routes from the TomTom Routing API calibrate those factors against observed driving times: four of five Pantura sub-corridors came in within ±10% of the heuristic, and the Cipali toll factor was revised downward where it overestimated speed.</p>
       <p><strong>From flows to a ranking.</strong> Edge-level flows are aggregated to named road segments (grouping by name + highway class, with osmid for unnamed roads, which prevents artificial mega-segments). Each segment is then scored on five standardized dimensions:</p>
       <div class="formula">score = 0.30·z(flow) + 0.25·z(criticality) + 0.15·z(betweenness)
@@ -344,8 +343,8 @@
           <tr><td>Existing RMU</td><td>West Java Agriculture Agency</td><td>30,941 units</td></tr>
           <tr><td>Channels (Bulog)</td><td>TomTom POI + OSM</td><td>5 Sub-Divre + 2 MRMP + 1 AB2TI + 31 warehouses</td></tr>
           <tr><td>Destinations</td><td>TomTom POI + Data JABAR</td><td>4 central markets + 22 public markets + 27 capitals</td></tr>
-          <tr><td>Hazards</td><td>Data JABAR</td><td>Landslide · earthquake · fault</td></tr>
-          <tr><td>Speed calibration</td><td>TomTom Routing API (truck)</td><td>20 routes · 5 Pantura sub-corridors</td></tr>
+          <tr><td>Hazards</td><td>Data JABAR</td><td>Landslide, earthquake, fault</td></tr>
+          <tr><td>Speed calibration</td><td>TomTom Routing API (truck)</td><td>20 routes, 5 Pantura sub-corridors</td></tr>
         </tbody>
       </table>
       <p style="font-size:14px;color:var(--muted);font-family:var(--font-mono)">Transparently disclosed limitations: flood hazard not covered (excluded, weights renormalized), condition modifier defaulted to 1.0, and 17 regencies/cities estimated via areal weighting.</p>
@@ -390,7 +389,7 @@
             <div class="story-map-card">
               <div>
                 <div class="story-map-card__kpi" data-story-kpi>254</div>
-                <span class="story-map-card__label" data-story-label>production centers</span>
+                <span class="story-map-card__label" data-story-label>Production centers</span>
               </div>
               <p class="story-map-card__note" data-story-note>Location-quotient centers are layered over district surplus and deficit conditions before flow is assigned.</p>
             </div>
@@ -399,13 +398,13 @@
           <p class="story-source-note">Source: committed GeoJSON outputs in <code>maps/data/pangan/</code>; road-flow layer is sampled to the highest-flow segments for browser performance.</p>
         </div>
         <div class="story-steps">
-          <article class="story-step" data-layers="kabkota,sentra" data-chart="production" data-kpi="254" data-label="production centers" data-note="The production surface starts with 254 kecamatan centers, scaled by modeled rice output and backed by district food-balance indicators." data-legend="District balance=balance;Production centers=sentra">
+          <article class="story-step" data-layers="kabkota,sentra" data-chart="production" data-kpi="254" data-label="Production centers" data-note="The production surface starts with 254 kecamatan centers, scaled by modeled rice output and backed by district food-balance indicators." data-legend="District balance=balance;Production centers=sentra">
             <span class="story-step__num">01 / 05</span>
             <h4>Rice supply begins as a scattered agricultural surface.</h4>
             <p>The first layer shows where production clusters appear before the logistics model connects them to formal channels and urban demand.</p>
             <div class="story-step__meta"><span>pangan_sentra.geojson</span><span>pangan_kabkota.geojson</span></div>
           </article>
-          <article class="story-step" data-layers="kabkota,nodes" data-chart="nodes" data-kpi="93" data-label="channels and destinations" data-note="Bulog, MRMP, warehouses, capitals, and markets form the modeled channel and demand nodes." data-legend="District balance=balance;Warehouses=warehouse;Markets=market;Bulog/MRMP=bulog">
+          <article class="story-step" data-layers="kabkota,nodes" data-chart="nodes" data-kpi="93" data-label="Channels and destinations" data-note="Bulog, MRMP, warehouses, capitals, and markets form the modeled channel and demand nodes." data-legend="District balance=balance;Warehouses=warehouse;Markets=market;Bulog/MRMP=bulog">
             <span class="story-step__num">02 / 05</span>
             <h4>Channels decide where rice can realistically move.</h4>
             <p>The node layer separates production geography from the distribution network: warehouses, Bulog facilities, public markets, and city centers.</p>
@@ -415,19 +414,19 @@
             <span class="story-step__num">03 / 05</span>
             <h4>The model turns supply and demand into two-stage desire lines.</h4>
             <p>OD links reveal the hub-and-spoke structure before trips are constrained by the physical road network.</p>
-            <div class="story-step__meta"><span>Stage 1</span><span>Stage 2</span><span>doubly constrained</span></div>
+            <div class="story-step__meta"><span>Stage 1</span><span>Stage 2</span><span>Doubly constrained</span></div>
           </article>
-          <article class="story-step" data-layers="kabkota,flows,nodes" data-chart="flows" data-kpi="900" data-label="top flow segments" data-note="The browser layer samples the 900 highest-flow road geometries from the 6,029-segment modeled flow output." data-legend="Assigned road flow=flow;Supply-chain nodes=nodes">
+          <article class="story-step" data-layers="kabkota,flows,nodes" data-chart="flows" data-kpi="900" data-label="Top flow segments" data-note="The browser layer samples the 900 highest-flow road geometries from the 6,029-segment modeled flow output." data-legend="Assigned road flow=flow;Supply-chain nodes=nodes">
             <span class="story-step__num">04 / 05</span>
             <h4>Road assignment exposes the corridors carrying the largest modeled load.</h4>
             <p>Flow is accumulated along OSM road segments, so the picture moves from abstract OD desire to concrete corridor pressure.</p>
-            <div class="story-step__meta"><span>6,029 modeled segments</span><span>top-flow sample</span></div>
+            <div class="story-step__meta"><span>6,029 modeled segments</span><span>Top-flow sample</span></div>
           </article>
-          <article class="story-step" data-layers="kabkota,flows,priority,nodes,labels" data-chart="priority" data-kpi="50" data-label="priority road segments" data-note="The shortlist combines flow exposure, road class, bridge presence, hazard context, and robustness agreement." data-legend="Top 50 priority roads=priority;Rank labels=labels;Assigned flow=flow">
+          <article class="story-step" data-layers="kabkota,flows,priority,nodes,labels" data-chart="priority" data-kpi="50" data-label="Priority road segments" data-note="The shortlist combines flow exposure, road class, bridge presence, hazard context, and robustness agreement." data-legend="Top 50 priority roads=priority;Rank labels=labels;Assigned flow=flow">
             <span class="story-step__num">05 / 05</span>
             <h4>The final layer shows the highest-ranked modeled road segments.</h4>
             <p>Priority segments are not simply the busiest links; they are the links where flow, strategic context, and sensitivity tests point to the same intervention value.</p>
-            <div class="story-step__meta"><span>composite score</span><span>Monte Carlo stable core</span></div>
+            <div class="story-step__meta"><span>Composite score</span><span>Monte Carlo stable core</span></div>
           </article>
         </div>
       </div>
@@ -457,10 +456,10 @@
 
     <figure class="figure reveal">
       <div class="dash-embed">
-        <iframe src="maps/pangan_dashboard.html?v=2" title="Interactive food-security explorer for West Java — district indicators, supply-chain nodes, agricultural land, roads and hazards" loading="lazy"></iframe>
+        <iframe src="maps/pangan_dashboard.html?v=2" title="Interactive food-security explorer for West Java: district indicators, supply-chain nodes, agricultural land, roads and hazards" loading="lazy"></iframe>
       </div>
       <figcaption class="figcap--row">
-        <span>Interactive explorer — switch district indicators and toggle the agricultural-land, supply-chain, road and hazard layers behind the analysis.</span>
+        <span>Interactive explorer: switch district indicators and toggle the agricultural-land, supply-chain, road and hazard layers behind the analysis.</span>
       </figcaption>
     </figure>
   </section>
@@ -552,12 +551,12 @@
 
 <!-- ===== PAGER ===== -->
 <nav class="cs-pager" aria-label="Project navigation">
-  <a href="project-transit.html"><span class="label">Previous project</span><span class="t">←︎ Transit Accessibility in DKI Jakarta</span></a>
-  <a href="project-alphaearth-food.html"><span class="label">Next project</span><span class="t">Historical paddy screening in West Java →︎</span></a>
+  <a href="project-transit.html"><span class="label">Previous project</span><span class="t">Jakarta transit accessibility</span></a>
+  <a href="project-alphaearth-food.html"><span class="label">Next project</span><span class="t">Historical paddy screening</span></a>
 </nav>
 
 <footer class="editorial-footer editorial-shell">
-    <div><strong>Arnan Muflihadi</strong><p>Urban planner &amp; geospatial analyst</p></div>
+    <div><strong>Arnan Muflihadi</strong><p>Urban planner and GIS analyst</p></div>
     <nav aria-label="Footer links">
       <a href="mailto:arnanmuflihadi@gmail.com">Email</a>
       <a href="https://linkedin.com/in/arnan-m-999ab5165">LinkedIn</a>

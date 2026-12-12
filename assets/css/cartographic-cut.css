@@ -13,9 +13,14 @@
   --button-text: #f9f6f1;
   --map-dark: #1b1d1c;
   --cut-ease: cubic-bezier(.19, 1, .32, 1);
-  overflow-x: clip;
   line-height: 1.45;
 }
+/* Sideways clipping sits on <html>, not <body>: Safari treats overflow-x: clip on body as clipping
+   both axes, and the sticky header then stops following the scroll. On the root it goes to the
+   viewport, where sticky keeps working in every engine. */
+html:has(> body.cut-site), html:has(> body.editorial-case) { overflow-x: hidden; }
+/* Older shared sheets (base.css, style.css) set overflow-x: hidden on body; undo it here only. */
+body.cut-site { overflow-x: visible; }
 
 [data-theme="dark"] .cut-site {
   --paper: #171818;
@@ -273,7 +278,7 @@
 .cut-work-row > a {
   display: grid;
   align-items: center;
-  grid-template-columns: minmax(2.6em,.36fr) minmax(0,1.6fr) minmax(0,2.6fr) auto;
+  grid-template-columns: minmax(0,1.9fr) minmax(0,2.6fr) auto;
   gap: clamp(12px, 2.2vw, 40px);
   min-height: 104px;
   text-decoration: none;
@@ -287,7 +292,6 @@
   color: var(--muted);
   font-size: clamp(.82rem, 1.13vw, 1rem);
 }
-.cut-work-number { font-size: clamp(1.16rem, 3.35vw, 3.3rem); font-weight: 780; letter-spacing: -.06em; }
 .cut-work-row .cut-art {
   margin-block: 6px;
   aspect-ratio: 2.24;
@@ -657,11 +661,11 @@ body.cut-study-case[data-project] .cs-section__head h2 {
   .cut-project h3 { font-size: clamp(1.55rem, 5.3vw, 2.2rem); }
   .cut-page-heading { display: grid; gap: 20px; }
   .cut-site .cut-page-heading h1 { font-size: clamp(3.5rem, 16vw, 6.9rem); }
-  .cut-work-row > a { grid-template-columns: 1.8rem minmax(0, 1fr) auto; min-height: 0; gap: 9px 12px; padding-block: 16px 8px; }
-  .cut-work-row > a > :nth-child(2) { grid-column: 2; }
-  .cut-work-row .cut-art { grid-column: 2 / -1; grid-row: 2; aspect-ratio: 16 / 9; }
+  .cut-work-row > a { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; gap: 9px 12px; padding-block: 16px 8px; }
+  .cut-work-row > a > :nth-child(1) { grid-column: 1; }
+  .cut-work-row .cut-art { grid-column: 1 / -1; grid-row: 2; aspect-ratio: 16 / 9; }
   .cut-work-row .cut-art img { mask-image: none; }
-  .cut-work-arrow { grid-column: 3; grid-row: 1; }
+  .cut-work-arrow { grid-column: 2; grid-row: 1; }
   .cut-site .editorial-case-hero { min-height: auto; }
   .cut-case-city { display: none; }
   .cut-site .editorial-case-intro h1 { font-size: clamp(2.22rem, 10.35vw, 4.45rem); }
@@ -800,3 +804,75 @@ body.cut-site.editorial-case[data-project] .scrolly-static-visual {
 .cut-about-contact { scroll-margin-top: calc(var(--cut-stuck-h, 69px) + var(--cut-fade-h, 36px)); }
 /* Home ends with Selected research now, so it needs its own room before the footer. */
 .cut-selected { padding-bottom: clamp(56px, 7vw, 112px); }
+
+/* ── Case studies use the same visual language as the rest of the site ──
+   One typeface (Archivo), capitals only on display headings, square corners,
+   and paper/ink instead of tinted cards. Code and formulas keep a monospace face. */
+.cut-site { --font-mono: var(--editorial-body); --font-sans: var(--editorial-body); }
+.cut-site :not(h1, h2, h3, h1 *, h2 *, h3 *, .t, .ms, .method-fold__icon) {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+.cut-site :not(code, code *, .formula, .formula *, pre, pre *, .ms, .method-fold__icon) {
+  font-family: var(--editorial-body) !important;
+}
+.cut-site :is(table, .case-evidence__value, .dflow__num, .story-step__num, .idx, .num) {
+  font-variant-numeric: tabular-nums;
+}
+/* Decorative diagram icons were removed from the HTML; control icons (disclosure, close) stay. */
+.cut-site .method-fold__icon,
+.cut-site .method-fold[open] .method-fold__icon { border-radius: 0; background: transparent; color: var(--text); }
+
+/* Rice-roads pipeline: from tinted rounded cards to ruled stages. */
+.cut-site .pl-stage,
+.cut-site .pl-stage--src {
+  border: 0;
+  border-top: 1px solid var(--text);
+  border-radius: 0;
+  background: transparent;
+  padding: 18px 0 16px;
+  color: var(--text);
+}
+.cut-site .pl-stage--out { background: var(--text); color: var(--paper); border-color: var(--text); padding: 18px 20px 16px; }
+.cut-site .pl-stage--out :is(.pl-h b, .pl-out, .pl-num) { color: var(--paper); }
+.cut-site .pl-num,
+.cut-site .pl-stage--src .pl-num,
+.cut-site .pl-stage--out .pl-num {
+  width: auto; height: auto; border-radius: 0; background: none;
+  color: inherit; font-size: 15px; font-weight: 800; display: inline;
+}
+.cut-site .pl-h b { font-size: 17px; font-weight: 800; }
+.cut-site .pl-chips { gap: 0; }
+.cut-site .pl-chip,
+.cut-site .pl-chip--hi,
+.cut-site .pl-stage--src .pl-chip {
+  border: 0 !important; border-radius: 0; background: none !important; padding: 2px 12px 2px 0;
+  margin-right: 12px; border-right: 1px solid var(--rule);
+  font-size: 14px; color: var(--text); white-space: normal;
+}
+.cut-site .pl-chip:last-child { border-right: 0; }
+.cut-site .pl-row { display: block; font-size: 15px; color: var(--secondary-text); }
+.cut-site .pl-row .dot { display: inline-block; width: 10px; height: 1px; border-radius: 0; background: var(--text); margin: 0 10px 0 0; vertical-align: middle; }
+.cut-site .pl-chip:last-child { border-right: 0 !important; }
+.cut-site .pl-chip:not(:last-child) { border-right: 1px solid var(--rule) !important; }
+.cut-site .pl-conn-line { background: var(--rule); height: 28px; }
+.cut-site .pl-model,
+.cut-site .pl-model--star { border-radius: 0; background: transparent; border: 1px solid var(--rule); }
+.cut-site .pl-model--star { border: 2px solid var(--text); }
+.cut-site .pl-model .kk { color: var(--secondary-text); font-size: 13px; }
+.cut-site .pl-model b { font-size: 15px; }
+.cut-site .pl-model p { font-size: 14px; color: var(--secondary-text); }
+.cut-site .pl-dim,
+.cut-site .pl-badge { border-radius: 0; background: transparent; border: 1px solid var(--rule); color: var(--text); font-size: 13px; }
+.cut-site .pl-dim b { color: var(--text); font-size: 13px; }
+.cut-site .pl-robust-lbl { color: var(--secondary-text); font-size: 13px; }
+.cut-site .pl-out { font-size: 15px; }
+@media (max-width: 640px) {
+  .cut-site .pl-fork { grid-template-columns: 1fr; }
+  .cut-site .pl-chip { margin-right: 10px; padding-right: 10px; }
+}
+/* Step headings in the evidence strip sit in four narrow columns. */
+.cut-site .case-evidence__step h3 { font-size: clamp(1.35rem, 2vw, 2.1rem); overflow-wrap: break-word; hyphens: auto; }
+/* "Focus areas" is a small label on About, not a display heading. */
+.cut-site .cut-about-focus-title { text-transform: none; letter-spacing: normal; }
+.cut-site .pl-stage--out .pl-num.ui-arrow { background: none !important; }
