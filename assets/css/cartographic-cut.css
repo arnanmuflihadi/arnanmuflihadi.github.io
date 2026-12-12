@@ -794,3 +794,9 @@ body.cut-site.editorial-case[data-project] .scrolly-static-visual {
   .cut-site .editorial-header,
   .cut-site .editorial-header::after { transition: none; }
 }
+
+/* About now ends with the contact links (the Contact page folded in); the nav's Contact jumps here,
+   so the heading lands below the pinned header. */
+.cut-about-contact { scroll-margin-top: calc(var(--cut-stuck-h, 69px) + var(--cut-fade-h, 36px)); }
+/* Home ends with Selected research now, so it needs its own room before the footer. */
+.cut-selected { padding-bottom: clamp(56px, 7vw, 112px); }
