@@ -46,6 +46,27 @@ const reviewOutfit=params.get('outfit')??'VAN';
 const startAt=params.get('start');
 const combatVariant=params.get('combat')??'native';
 stage.dataset.outfit=reviewOutfit;
+// Start-up used to download its large files one after another: the Transit island, then the explorer, then the outfit, then combat.
+// Request the later ones now, in parallel, and let GLTFLoader parse those bytes when the start-up chain asks for the same URL
+// (each entry is used once and then dropped, so nothing stays in memory). Any other URL, or a failed prefetch, loads exactly as before.
+// ?prefetch=0 restores the old order (for comparison).
+const prefetched=new Map();
+if(params.get('prefetch')!=='0'){
+  const ask=url=>{const href=new URL(url,import.meta.url).href;
+    prefetched.set(href,fetch(href,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error(r.status+' '+href);return r.arrayBuffer();}));};
+  const combatEnabled=combatVariant&&(reviewOutfit==='VAN'||reviewOutfit==='ARC');
+  ask('../assets/game/characters/urban-explorer/urban-explorer.glb');ask('../assets/game/characters/urban-explorer/jump-animations.glb');
+  ask('../signature/signature.glb');ask(combatEnabled?'../combat/native.glb':'../signature/motion.glb');ask('./merchant-proxy.json');
+  const load=T.GLTFLoader.prototype.load;
+  T.GLTFLoader.prototype.load=function(url,onLoad,onProgress,onError){
+    const href=new URL(url,location.href).href, bytes=prefetched.get(href);
+    if(!bytes)return load.call(this,url,onLoad,onProgress,onError);
+    prefetched.delete(href);
+    bytes.then(buffer=>this.parse(buffer,href.slice(0,href.lastIndexOf('/')+1),onLoad,onError),
+      ()=>load.call(this,url,onLoad,onProgress,onError));
+  };
+}
+const takePrefetched=url=>{const href=new URL(url,import.meta.url).href,p=prefetched.get(href);prefetched.delete(href);return p;};
 if(reviewOutfit==='ARC')stage.querySelector('.touch-attack').textContent='Cast';
 function reviewStart() {
  const regions={
@@ -227,9 +248,14 @@ soundButton.addEventListener('click',()=>{
 
 async function makeProxy(){
   if(proxy)return;
-  const res=await fetch('./merchant-proxy.json',{signal:abort.signal});
-  if(!res.ok)throw Error('Merchant silhouette unavailable');
-  const geometry=Object.getPrototypeOf(T.BoxGeometry), data=await res.json();
+  const early=takePrefetched('./merchant-proxy.json');
+  let data=early&&await early.then(buffer=>JSON.parse(new TextDecoder().decode(buffer)),()=>null);
+  if(!data){
+    const res=await fetch('./merchant-proxy.json',{signal:abort.signal});
+    if(!res.ok)throw Error('Merchant silhouette unavailable');
+    data=await res.json();
+  }
+  const geometry=Object.getPrototypeOf(T.BoxGeometry);
   proxy=new T.Group();proxy.name='Merchant Citadel · distance silhouette';
   const colors={meadow:'#68845a',rock:'#777064',town:'#a47355',quay:'#8c775e'};
   for(const [name,row] of Object.entries(data)){
@@ -285,7 +311,7 @@ function clearDocument(event){
   registry.unload(MERCHANT);transit?.dispose();input.destroy();renderer.dispose();
 }
 addEventListener('pagehide',clearDocument,listen);
-let sinceTelemetry=0,lastWalkSave=0,reviewCamera;
+let sinceTelemetry=0,lastWalkSave=0,reviewCamera,warmedGeneration=null;
 const focus=new T.Vector3(), offset=new T.Vector3(-85,110,75);
 function frame(now){
   const wall=last?now-last:16.7,dt=Math.min(.05,wall/1000);
@@ -320,6 +346,10 @@ function frame(now){
     camera.updateProjectionMatrix();
   }
   const ready=['collision-ready','gameplay-ready'].includes(merchant.state);
+  if(merchant.state==='gameplay-ready'&&warmedGeneration!==merchant.detail?.generation){
+    warmedGeneration=merchant.detail?.generation;
+    renderer.compileAsync?.(scene,camera).catch(()=>{});
+  }
   if(proxy)proxy.visible=!ready;
   const gain=registry.soundAt(camera.position).find(r=>r.regionId===MERCHANT)?.gain??0;
   merchant.detail?.tick(dt,time,camera,point,mounted,gain,
@@ -430,7 +460,8 @@ async function main(){
   };
   previewFrame=requestAnimationFrame(frame);
   // Prefetch on the next idle opportunity, while the player can walk around Transit.
-  if(!params.has('manual-stream')){
+  const net=navigator.connection, lightData=Boolean(net?.saveData)||/(^|-)2g$|^3g$/.test(net?.effectiveType??'');
+  if(!params.has('manual-stream')&&!lightData){
     await preload;
     (window.requestIdleCallback??(cb=>setTimeout(cb,350)))(()=>{if(!abort.signal.aborted)requestMerchant();},{timeout:1200});
   }
