@@ -13,9 +13,14 @@
   --button-text: #f9f6f1;
   --map-dark: #1b1d1c;
   --cut-ease: cubic-bezier(.19, 1, .32, 1);
-  overflow-x: clip;
   line-height: 1.45;
 }
+/* Sideways clipping sits on <html>, not <body>: Safari treats overflow-x: clip on body as clipping
+   both axes, and the sticky header then stops following the scroll. On the root it goes to the
+   viewport, where sticky keeps working in every engine. */
+html:has(> body.cut-site), html:has(> body.editorial-case) { overflow-x: hidden; }
+/* Older shared sheets (base.css, style.css) set overflow-x: hidden on body; undo it here only. */
+body.cut-site { overflow-x: visible; }
 
 [data-theme="dark"] .cut-site {
   --paper: #171818;

@@ -359,7 +359,6 @@ body.editorial-case[data-project] {
   --accent-ink: var(--text);
   --font-sans: var(--editorial-body);
   --outline: var(--rule);
-  overflow-x: clip;
   transition: none;
 }
 body.editorial-case[data-project] main.wrap {
