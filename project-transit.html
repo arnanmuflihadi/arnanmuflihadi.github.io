@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transit Accessibility in DKI Jakarta · Arnan Muflihadi</title>
+<title>Transit accessibility in DKI Jakarta · Arnan Muflihadi</title>
 <meta name="description" content="Transit accessibility analysis for DKI Jakarta using an AHP-weighted Cumulative Opportunities Indicator, r5py routing, and Getis-Ord Gi*.">
 <script src="assets/js/theme-init.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,17 +18,17 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Transit Accessibility in DKI Jakarta · Arnan Muflihadi">
+<meta property="og:title" content="Transit accessibility in DKI Jakarta · Arnan Muflihadi">
 <meta property="og:description" content="Transit accessibility analysis for DKI Jakarta using an AHP-weighted Cumulative Opportunities Indicator, r5py routing, and Getis-Ord Gi*.">
 <meta property="og:url" content="https://arnanmuflihadi.github.io/project-transit.html">
 <meta property="og:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/transit.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Transit Accessibility in DKI Jakarta · Arnan Muflihadi">
+<meta name="twitter:title" content="Transit accessibility in DKI Jakarta · Arnan Muflihadi">
 <meta name="twitter:description" content="Transit accessibility analysis for DKI Jakarta using an AHP-weighted Cumulative Opportunities Indicator, r5py routing, and Getis-Ord Gi*.">
 <meta name="twitter:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/transit.webp">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&amp;display=swap">
   <link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=4">
-  <link rel="stylesheet" href="assets/css/cartographic-cut.css?v=12">
+  <link rel="stylesheet" href="assets/css/cartographic-cut.css?v=16">
   <link rel="stylesheet" href="assets/css/cartographic-motion.css?v=1">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("cm")</script>
   <script defer src="assets/js/cartographic-motion.js?v=1"></script>
@@ -53,7 +53,7 @@
       <h1>Jakarta transit accessibility</h1>
       <div class="cut-case-details">
         <p>How evenly can Jakarta’s residents reach essential facilities within 60 minutes by public transit, and how much does Mikrotrans change their access?</p>
-        <p class="editorial-byline">261 urban villages · 27 facility categories</p>
+        <p class="editorial-byline">261 urban villages, 27 facility categories</p>
         <a class="editorial-link" href="#ch-04">Explore the maps</a>
       </div>
     </div>
@@ -87,7 +87,7 @@
       <figure class="editorial-case-map cut-case-map">
         <img src="assets/img/editorial/transit-scenario-b.svg" width="700" height="574" fetchpriority="high" alt="Modeled Scenario B accessibility by kelurahan. The highest-scoring areas cluster in central Jakarta, with lower scores near the northern and eastern edges.">
         <figcaption>
-          <strong>Scenario B · Transit with Mikrotrans</strong>
+          <strong>Scenario B: transit with Mikrotrans</strong>
           <span>Modeled accessibility score, 0–100</span>
           <ol class="transit-score-key" aria-label="Accessibility score ranges">
             <li style="--map-swatch:#4395b7">0–&lt;10</li>
@@ -119,7 +119,7 @@
       <div class="scrolly-static-container">
         <div class="scrolly-static-visual">
           <div class="scrolly-static-stage">
-            <div class="scrolly-static-kicker" data-scrolly-kicker>Scenario B · Transit with Mikrotrans</div>
+            <div class="scrolly-static-kicker" data-scrolly-kicker>Scenario B: transit with Mikrotrans</div>
             <div class="scrolly-data-map" id="transit-story-map" data-transit-data-map data-map-state="overview">
               <div class="transit-plot">
                 <img class="transit-map-fallback" data-transit-fallback src="assets/img/editorial/transit-scenario-b.svg" width="700" height="574" loading="lazy" alt="Scenario B accessibility rises toward central Jakarta and falls toward many northern and eastern boundary areas.">
@@ -161,7 +161,7 @@
               </div>
             </div>
             <label class="transit-compare-control" data-transit-compare hidden>
-              Split position · Scenario A on the left, Scenario B on the right
+              Split position: Scenario A on the left, Scenario B on the right
               <input type="range" min="0" max="100" value="50" data-transit-split>
             </label>
             <p class="scrolly-static-annotation" data-scrolly-note hidden></p>
@@ -217,7 +217,7 @@
     </section>
 
     <div class="cs-prose reveal" style="margin-top: clamp(40px, 6vw, 72px)">
-      <p>Beyond the narrative map, the dashboard now exposes the <strong>raw input layers</strong> and the <strong>60-minute kelurahan accessibility output</strong> used for the figures — the full Jaklingko transit network (TransJakarta, Mikrotrans, MRT, LRT, KRL), administrative boundaries, RW origin points, all <strong>27 facility categories</strong> (11,663 points), Scenario B accessibility scores, Mikrotrans Δ-score, and Getis-Ord Gi* cluster layer.</p>
+      <p>The dashboard also shows the <strong>raw input layers</strong> and the <strong>60-minute kelurahan accessibility output</strong> used for the figures: the full Jaklingko transit network (TransJakarta, Mikrotrans, MRT, LRT, KRL), administrative boundaries, RW origin points, all <strong>27 facility categories</strong> (11,663 points), Scenario B accessibility scores, Mikrotrans Δ-score, and Getis-Ord Gi* cluster layer.</p>
     </div>
 
     <figure class="figure reveal">
@@ -226,22 +226,22 @@
         <div class="dash-embed"><iframe title="Interactive raw-data and score-output explorer for the DKI Jakarta transit accessibility study" data-transit-embed="maps/transit_dashboard.html?v=6" loading="lazy"></iframe></div>
       </details>
       <figcaption class="figcap--row">
-        <span>Interactive explorer — toggle the transit, boundary, facility, accessibility-score, and Mikrotrans-delta layers.</span>
+        <span>Interactive explorer: toggle the transit, boundary, facility, accessibility-score, and Mikrotrans-delta layers.</span>
         <a href="maps/transit_dashboard.html?v=6">Open explorer</a>
       </figcaption>
     </figure>
 
     <div class="cs-prose reveal" style="margin-top: clamp(40px, 6vw, 72px)">
-      <p>The same network also powers <strong>Mini Jabodetabek 3D</strong>, a standalone agent-based digital twin: schedule-driven TransJakarta, MRT, LRT, KRL and airport-rail vehicles animate along their real GTFS shapes, and an agent-based simulation shows residents riding Mikrotrans feeders from their RW centroid to essential facilities — the accessibility model above, in motion.</p>
+      <p>The same network also powers <strong>Mini Jabodetabek 3D</strong>, a standalone agent-based digital twin: schedule-driven TransJakarta, MRT, LRT, KRL and airport-rail vehicles animate along their real GTFS shapes, and an agent-based simulation shows residents riding Mikrotrans feeders from their RW centroid to essential facilities. It is the accessibility model above, in motion.</p>
     </div>
 
     <figure class="figure reveal">
       <details class="transit-embed" hidden>
         <summary>Show simulation inline</summary>
-        <div class="dash-embed"><iframe title="Mini Jabodetabek 3D — agent-based transit simulation" data-transit-embed="dki-3d/" loading="lazy"></iframe></div>
+        <div class="dash-embed"><iframe title="Mini Jabodetabek 3D: agent-based transit simulation" data-transit-embed="dki-3d/" loading="lazy"></iframe></div>
       </details>
       <figcaption class="figcap--row">
-        <span>Mini Jabodetabek 3D — live schedule-based vehicles and an agent-based accessibility simulation.</span>
+        <span>Mini Jabodetabek 3D: live schedule-based vehicles and an agent-based accessibility simulation.</span>
         <a href="dki-3d/">Open the 3D simulation</a>
       </figcaption>
     </figure>
@@ -299,46 +299,46 @@
     </div>
     <div class="dflow reveal" aria-label="Methodology pipeline, four phases">
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">1</span><span class="ms">database</span><span class="dflow__title">Data</span></div>
+        <div class="dflow__head"><span class="dflow__num">1</span><span class="dflow__title">Data</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node dflow__node--data"><span class="st">Inputs</span><span class="tx">GTFS scenarios A &amp; B · OSM network · 27 facility categories · 2,733 RW centroids</span></div>
+          <div class="dflow__node dflow__node--data"><span class="st">Inputs</span><span class="tx">GTFS scenarios A &amp; B, OSM network, 27 facility categories, 2,733 RW centroids</span></div>
           <div class="dflow__node"><span class="st">Prepare</span><span class="tx">Harmonize origins &amp; destinations to EPSG:4326</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">2</span><span class="ms">alt_route</span><span class="dflow__title">Routing</span></div>
+        <div class="dflow__head"><span class="dflow__num">2</span><span class="dflow__title">Routing</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node"><span class="st">Travel-time matrix</span><span class="tx">r5py door-to-door transit + walk · Wed 07:30 · 60-min window</span></div>
+          <div class="dflow__node"><span class="st">Travel-time matrix</span><span class="tx">r5py door-to-door transit + walk, Wed 07:30, 60-min window</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">3</span><span class="ms">tune</span><span class="dflow__title">Scoring</span></div>
+        <div class="dflow__head"><span class="dflow__num">3</span><span class="dflow__title">Scoring</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node"><span class="st">Accessibility</span><span class="tx">AHP-weighted, normalized 0–100 · RW →︎ 261 villages</span></div>
-          <div class="dflow__node"><span class="st">Compare</span><span class="tx">Scenario A vs B · Δ = B − A (Mikrotrans impact)</span></div>
+          <div class="dflow__node"><span class="st">Accessibility</span><span class="tx">AHP-weighted, normalized 0–100, RW →︎ 261 villages</span></div>
+          <div class="dflow__node"><span class="st">Compare</span><span class="tx">Scenario A vs B, Δ = B − A (Mikrotrans impact)</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">4</span><span class="ms">insights</span><span class="dflow__title">Validation &amp; findings</span></div>
+        <div class="dflow__head"><span class="dflow__num">4</span><span class="dflow__title">Validation &amp; findings</span></div>
         <div class="dflow__nodes">
           <div class="dflow__node"><span class="st">Test</span><span class="tx">Getis-Ord Gi* clusters + cutoff + AHP sensitivity</span></div>
-          <div class="dflow__node"><span class="st">Findings</span><span class="tx">34× centre–periphery gap · +26.6% from Mikrotrans</span></div>
+          <div class="dflow__node"><span class="st">Findings</span><span class="tx">34× centre–periphery gap, +26.6% from Mikrotrans</span></div>
         </div>
       </div>
     </div>
 
     <div class="method-callout reveal">
-      <span class="ms" aria-hidden="true">tips_and_updates</span>
+      
       <p><b>Method, in brief.</b> Each panel starts with the decision it documents; expand it for the full modeling detail. Highlighted terms open concise definitions.</p>
     </div>
 
     <div class="cs-prose reveal" data-method-collapsible>
       <p><strong>Conceptual framework.</strong> The study adopts <em><span data-term="Place-based accessibility" data-term-definition="An accessibility view focused on the opportunities reachable from a place, combining land use, transport, time, and traveler assumptions.">place-based accessibility</span></em> (Geurs &amp; van Wee, 2004), which decomposes accessibility into four components: land use (where opportunities are located), transportation (how the network connects them), temporal (when service actually runs), and individual (who is traveling). The first three are modeled explicitly; the fourth is held constant as an average adult traveler. Among the four families of accessibility metrics, the <span data-term="Cumulative opportunities" data-term-definition="A transparent accessibility metric that counts destinations reachable within a fixed travel-time threshold.">cumulative opportunities</span> measure was chosen over gravity-decay and utility-based alternatives because it answers this study&rsquo;s stated question: &#x201C;how many facilities can a resident reach within 60 minutes?&#x201D; Its assumptions can be inspected on the page.</p>
       <p><strong>Origins and spatial units.</strong> The origin set is the 2,733 RW centroids, the smallest administrative unit with reliable boundaries in Jakarta. Scoring at RW level and then averaging up to the 261 urban villages reduces the Modifiable Areal Unit Problem (MAUP): each village score is built from many small samples instead of one arbitrary point. Every centroid also carries its RDTR zoning attribute from a spatial overlay, so accessibility can later be read against land-use designations.</p>
-      <p><strong>Destinations and AHP weighting.</strong> A hospital does not matter the same as an ATM, so the 27 destination categories are weighted with the <span data-term="Analytic Hierarchy Process" data-term-definition="A pairwise-comparison method that converts expert or evidence-based priorities into normalized weights and checks consistency.">Analytic Hierarchy Process</span>. Seven criteria (Employment, Education, Healthcare, Transit-hub access, Food, Public services, Social-inclusion) were compared pairwise on Saaty&#x2019;s 1–9 scale from a literature-derived evidence-scoring matrix, cross-checked two ways (geometric-mean approximation vs. the exact principal eigenvector, agreeing to within 0.1 point) — Consistency Ratio CR = 0.008, far below the 0.10 acceptability threshold. Transit-hub access was then folded out of the operational index (rail stations cannot also be the destination the score is measuring, or it becomes circular) and the remainder renormalized, giving the weights actually used: <strong>Employment 31.0%, Healthcare 25.8%, Education 21.5%</strong> (Primary 10.1% + Secondary 11.4%), <strong>Food 11.6%, Public Services 5.9%, Parks/Social-inclusion 4.2%</strong>.</p>
+      <p><strong>Destinations and AHP weighting.</strong> A hospital does not matter the same as an ATM, so the 27 destination categories are weighted with the <span data-term="Analytic Hierarchy Process" data-term-definition="A pairwise-comparison method that converts expert or evidence-based priorities into normalized weights and checks consistency.">Analytic Hierarchy Process</span>. Seven criteria (Employment, Education, Healthcare, Transit-hub access, Food, Public services, Social-inclusion) were compared pairwise on Saaty&#x2019;s 1–9 scale from a literature-derived evidence-scoring matrix, cross-checked two ways (geometric-mean approximation vs. the exact principal eigenvector, agreeing to within 0.1 point). The Consistency Ratio is 0.008, far below the 0.10 acceptability threshold. Transit-hub access was then folded out of the operational index (rail stations cannot also be the destination the score is measuring, or it becomes circular) and the remainder renormalized, giving the weights actually used: <strong>Employment 31.0%, Healthcare 25.8%, Education 21.5%</strong> (Primary 10.1% + Secondary 11.4%), <strong>Food 11.6%, Public Services 5.9%, Parks/Social-inclusion 4.2%</strong>.</p>
       <p><strong>Routing model.</strong> Travel times come from r5py, the Python interface to Conveyal&#x2019;s R5, the reference engine for time-dependent multimodal routing on GTFS. The mode is TRANSIT + WALK, departing Wednesday 07:30 (a typical AM peak) with a 60-minute departure window. The window matters: R5 averages over many departure times, so a village&#x2019;s score does not hinge on luckily catching a single bus, the &#x201C;first-bus bias&#x201D; documented by Owen &amp; Levinson (2015). The matrix covers every RW × destination pair twice, once per network: <strong>Scenario A</strong> (163 backbone routes: rail + TransJakarta, no Mikrotrans) and <strong>Scenario B</strong> (262 backbone + Mikrotrans routes, including 99 Mikrotrans JAK feeder routes).</p>
       <div class="formula">A(rw,k)     = category-k destinations reachable from the RW centroid within ≤ 60 min transit
 RawScore    = Σ [ A(rw,k) × w_AHP(k) ]   for k = 1..27
@@ -419,12 +419,12 @@ Score(rw)   = (RawScore / S_max) × 100
 
 <!-- ===== PAGER ===== -->
 <nav class="cs-pager" aria-label="Project navigation">
-  <a href="portfolio.html"><span class="label">Project index</span><span class="t">←︎ All projects</span></a>
-  <a href="project-pangan.html"><span class="label">Next project</span><span class="t">Rice supply chain in West Java →︎</span></a>
+  <a href="portfolio.html"><span class="label">Project index</span><span class="t">All projects</span></a>
+  <a href="project-pangan.html"><span class="label">Next project</span><span class="t">Critical roads for rice in West Java</span></a>
 </nav>
 
 <footer class="editorial-footer editorial-shell">
-  <div><strong>Arnan Muflihadi</strong><p>Urban planner &amp; geospatial analyst</p></div>
+  <div><strong>Arnan Muflihadi</strong><p>Urban planner and GIS analyst</p></div>
   <nav aria-label="Footer links">
     <a href="mailto:arnanmuflihadi@gmail.com">Email</a>
     <a href="https://linkedin.com/in/arnan-m-999ab5165">LinkedIn</a>
@@ -433,7 +433,7 @@ Score(rw)   = (RawScore / S_max) × 100
     <a href="assets/cv.pdf">CV</a>
     <a href="#top">Back to top</a>
   </nav>
-  <small class="cut-credit"><a href="https://commons.wikimedia.org/wiki/File:View_of_Jakarta_skyline_seen_from_Jalan_Kendal,_Thamrin_(1).jpg">Jakarta photo by Sam Hidayat</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped, monochrome</small>
+  <small class="cut-credit"><a href="https://commons.wikimedia.org/wiki/File:View_of_Jakarta_skyline_seen_from_Jalan_Kendal,_Thamrin_(1).jpg">Jakarta photo by Sam Hidayat</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped, monochrome</small>
 </footer>
 
 <script defer src="assets/js/main.js?v=29"></script>

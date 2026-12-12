@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Satellite Proxy for Low-Income Communities in DKI Jakarta · Arnan Muflihadi</title>
+<title>Satellite proxy for low-income communities in DKI Jakarta · Arnan Muflihadi</title>
 <meta name="description" content="Mapping low-income communities (MBR) across 261 DKI Jakarta urban villages from public satellite imagery, AlphaEarth embeddings, XGBoost, two-stage validation, and temporal harmonization (2017–2024).">
 <script src="assets/js/theme-init.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,19 +18,19 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Satellite Proxy for Low-Income Communities in DKI Jakarta · Arnan Muflihadi">
+<meta property="og:title" content="Satellite proxy for low-income communities in DKI Jakarta · Arnan Muflihadi">
 <meta property="og:description" content="Mapping low-income communities (MBR) across 261 DKI Jakarta urban villages from public satellite imagery, AlphaEarth embeddings, XGBoost, two-stage validation, and temporal harmonization (2017–2024).">
 <meta property="og:url" content="https://arnanmuflihadi.github.io/project-mbr.html">
 <meta property="og:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/mbr.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Satellite Proxy for Low-Income Communities in DKI Jakarta · Arnan Muflihadi">
+<meta name="twitter:title" content="Satellite proxy for low-income communities in DKI Jakarta · Arnan Muflihadi">
 <meta name="twitter:description" content="Mapping low-income communities (MBR) across 261 DKI Jakarta urban villages from public satellite imagery, AlphaEarth embeddings, XGBoost, two-stage validation, and temporal harmonization (2017–2024).">
 <meta name="twitter:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/mbr.webp">
 <link rel="stylesheet" href="assets/css/experience.css?v=1">
 <link rel="stylesheet" href="assets/css/living-atlas.css?v=16">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&amp;display=swap">
 <link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=4">
-<link rel="stylesheet" href="assets/css/cartographic-cut.css?v=12">
+<link rel="stylesheet" href="assets/css/cartographic-cut.css?v=16">
 </head>
 <body id="top" class="secondary-page case-study-page editorial cut-site cut-study-case" data-project="mbr">
   <a class="editorial-skip" href="#main">Skip to content</a>
@@ -61,13 +61,13 @@
 <main class="wrap editorial-shell" id="main" tabindex="-1">
 <header class="cs-hero">
   <div class="topo cshero__topo" aria-hidden="true"></div>
-  <a href="portfolio.html#atlas-mbr" class="back">←︎ Back to projects</a>
-  <h1 class="reveal">A Satellite Proxy for Low-Income Communities in DKI Jakarta</h1>
+  <a href="portfolio.html#atlas-mbr" class="back">Back to projects</a>
+  <h1 class="reveal">A satellite proxy for low-income communities in DKI Jakarta</h1>
   <p class="lede reveal">Mapping the morphological-economic character of all 261 urban villages in DKI Jakarta as a proxy for low-income communities (MBR), built from public satellite imagery alone, without household-survey data, across 2017–2024.</p>
   <dl class="cs-meta reveal">
-    <div><dt class="sr-only">Study area</dt><dd>DKI Jakarta · 261 urban villages · 2017–2024</dd></div>
-    <div><dt class="sr-only">Methods</dt><dd>Satellite embeddings · XGBoost · Two-stage validation</dd></div>
-    <div><dt class="sr-only">Tools</dt><dd>Google Earth Engine · AlphaEarth · Python · XGBoost</dd></div>
+    <div><dt class="sr-only">Study area</dt><dd>DKI Jakarta, 261 urban villages, 2017–2024</dd></div>
+    <div><dt class="sr-only">Methods</dt><dd>Satellite embeddings, XGBoost, two-stage validation</dd></div>
+    <div><dt class="sr-only">Tools</dt><dd>Google Earth Engine, AlphaEarth, Python, XGBoost</dd></div>
   </dl>
   <figure class="cut-study-cover">
     <div class="cut-study-visual"><img src="assets/img/editorial/studies/mbr.webp" srcset="assets/img/editorial/studies/mbr-640.webp 640w, assets/img/editorial/studies/mbr.webp 1280w" sizes="(max-width: 760px) 91vw, (max-width: 1600px) 43vw, 690px" width="1280" height="720" alt="" data-cut-cover fetchpriority="high" decoding="async"></div>
@@ -80,8 +80,7 @@
   <section class="case-evidence" data-case-journey aria-labelledby="mbr-evidence-title">
     <div class="case-evidence__intro">
       <div>
-        <p class="case-evidence__eyebrow">01 / proxy evidence chain</p>
-        <h2 id="mbr-evidence-title">The proxy earns its claim in stages, not from one map.</h2>
+        <h2 id="mbr-evidence-title">The proxy is checked in two stages before it is used.</h2>
       </div>
       <p>These checkpoints distinguish visible urban morphology from household income, and make the subsequent validation and harmonization legible.</p>
     </div>
@@ -92,10 +91,10 @@
         <circle class="case-evidence__route-node" data-case-journey-node cx="42" cy="42" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="358" cy="34" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="658" cy="37" r="6"></circle><circle class="case-evidence__route-node" data-case-journey-node cx="958" cy="30" r="6"></circle>
       </svg>
       <ol class="case-evidence__steps">
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">source frame</span><strong class="case-evidence__value">2,088</strong><h3>Village-year embedding records.</h3><p>261 urban villages across eight years form a visible-morphology input, not a household survey.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">stage 1</span><strong class="case-evidence__value">0.806 R²</strong><h3>Embeddings recover the morphology target.</h3><p>The first test checks what satellites can see before making a deprivation interpretation.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">stage 2</span><strong class="case-evidence__value">260 / 261</strong><h3>Villages match the official IPKS index.</h3><p>Convergent validation makes the proxy complementary to—not a replacement for—official measures.</p></li>
-        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">harmonized output</span><strong class="case-evidence__value">103</strong><h3>Stable-deprived proxy categories.</h3><p>Final counts follow temporal harmonization; the raw export remains labelled separately below.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Source frame</span><strong class="case-evidence__value">2,088</strong><h3>Village-year embedding records.</h3><p>261 urban villages across eight years form a visible-morphology input, not a household survey.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Stage 1</span><strong class="case-evidence__value">0.806 R²</strong><h3>Embeddings recover the morphology target.</h3><p>The first test checks what satellites can see before making a deprivation interpretation.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Stage 2</span><strong class="case-evidence__value">260 / 261</strong><h3>Villages match the official IPKS index.</h3><p>Convergent validation supports using the proxy alongside official measures.</p></li>
+        <li class="case-evidence__step" data-case-journey-step><span class="case-evidence__step-label">Harmonized output</span><strong class="case-evidence__value">103</strong><h3>Stable-deprived proxy categories.</h3><p>Final counts follow temporal harmonization; the raw export remains labelled separately below.</p></li>
       </ol>
     </div>
     <p class="case-evidence__note">Interpretation gate: a satellite morphology proxy can complement deprivation evidence; it does not identify household income or replace survey data.</p>
@@ -128,39 +127,39 @@
     </div>
     <div class="dflow reveal" aria-label="Methodology pipeline, four phases">
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">1</span><span class="ms">database</span><span class="dflow__title">Data</span></div>
+        <div class="dflow__head"><span class="dflow__num">1</span><span class="dflow__title">Data</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node dflow__node--data"><span class="st">Inputs</span><span class="tx">AlphaEarth 64-d satellite embeddings (GEE) · 261 villages × 8 yrs = 2,088 rows</span></div>
+          <div class="dflow__node dflow__node--data"><span class="st">Inputs</span><span class="tx">AlphaEarth 64-d satellite embeddings (GEE), 261 villages × 8 yrs = 2,088 rows</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">2</span><span class="ms">model_training</span><span class="dflow__title">Model</span></div>
+        <div class="dflow__head"><span class="dflow__num">2</span><span class="dflow__title">Model</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node"><span class="st">Stage 1</span><span class="tx">XGBoost regresses embeddings on building morphology · R² = 0.806</span></div>
+          <div class="dflow__node"><span class="st">Stage 1</span><span class="tx">XGBoost regresses embeddings on building morphology, R² = 0.806</span></div>
           <div class="dflow__node"><span class="st">Wealth score</span><span class="tx">Percentile →︎ quintiles Q1–Q5 →︎ PDRB-equivalent estimate</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">3</span><span class="ms">fact_check</span><span class="dflow__title">Validate</span></div>
+        <div class="dflow__head"><span class="dflow__num">3</span><span class="dflow__title">Validate</span></div>
         <div class="dflow__nodes">
           <div class="dflow__node"><span class="st">Stage 2</span><span class="tx">Match the official IPKS BPS index (260/261 villages)</span></div>
           <div class="dflow__node"><span class="st">Diagnose</span><span class="tx">Trace the suspicious 2023 city-wide artifact</span></div>
         </div>
       </div>
-      <div class="dflow__link"><span class="ms">arrow_forward</span></div>
+      <div class="dflow__link"></div>
       <div class="dflow__phase">
-        <div class="dflow__head"><span class="dflow__num">4</span><span class="ms">auto_graph</span><span class="dflow__title">Harmonize</span></div>
+        <div class="dflow__head"><span class="dflow__num">4</span><span class="dflow__title">Harmonize</span></div>
         <div class="dflow__nodes">
-          <div class="dflow__node"><span class="st">Correction</span><span class="tx">3-year centred rolling mean · slope bias −88%</span></div>
-          <div class="dflow__node"><span class="st">Proxy</span><span class="tx">103 stable-deprived · 22 worsening · 5 improving villages</span></div>
+          <div class="dflow__node"><span class="st">Correction</span><span class="tx">3-year centred rolling mean, slope bias −88%</span></div>
+          <div class="dflow__node"><span class="st">Proxy</span><span class="tx">103 stable-deprived, 22 worsening, 5 improving villages</span></div>
         </div>
       </div>
     </div>
 
     <div class="method-callout reveal">
-      <span class="ms" aria-hidden="true">tips_and_updates</span>
+      
       <p><b>Scan the modeling risk first.</b> The collapsed panels separate proxy logic, feature extraction, validation, artifact diagnosis, and smoothing so the evidence chain stays readable.</p>
     </div>
 
@@ -193,7 +192,7 @@
           <tr><td>IPKS BPS DKI 2020</td><td>5 dimensions (IRK, IKLK, IKPF, IKMS, IKA)</td><td>267 DKI villages</td><td>Convergent validator</td></tr>
           <tr><td>Meta Relative Wealth Index</td><td>RWI Indonesia, 2.4 km</td><td>Nationwide</td><td>Reference spatial join</td></tr>
           <tr><td>PDRB per capita (BPS 2023)</td><td>City-level gross regional product</td><td>5 administrative cities</td><td>Tier-3 calibration</td></tr>
-          <tr><td>Kelurahan shapefile</td><td>Administrative boundaries (UTM-48S)</td><td>261 villages · 644.5 km²</td><td>Geometry</td></tr>
+          <tr><td>Kelurahan shapefile</td><td>Administrative boundaries (UTM-48S)</td><td>261 villages, 644.5 km²</td><td>Geometry</td></tr>
         </tbody>
       </table>
     </div>
@@ -245,31 +244,31 @@
             <p>The first check establishes that public satellite foundation-model embeddings can approximate the morphology target before any spatial interpretation is made.</p>
             <div class="story-step__meta"><span>5-fold OOF</span><span>Spearman ρ=0.935</span></div>
           </article>
-          <article class="story-step" data-pane="diagnosis" data-kpi="2023" data-label="artifact year" data-note="The diagnostic figure exposes the amplification that would otherwise overstate or mask local trajectory changes.">
+          <article class="story-step" data-pane="diagnosis" data-kpi="2023" data-label="Artifact year" data-note="The diagnostic figure exposes the amplification that would otherwise overstate or mask local trajectory changes.">
             <span class="story-step__num">02 / 06</span>
             <h4>The pipeline catches a temporal amplification artifact before mapping results.</h4>
             <p>The diagnostic stage keeps the case study from treating model drift as urban change, which is essential for a trajectory-based poverty proxy.</p>
-            <div class="story-step__meta"><span>temporal QA</span><span>model artifact</span></div>
+            <div class="story-step__meta"><span>Temporal QA</span><span>Model artifact</span></div>
           </article>
-          <article class="story-step" data-pane="chart" data-chart="trajectory" data-kpi="88%" data-label="slope bias cut" data-note="The smoothed trajectory chart is generated from the local investigation output; the published category counts stay sourced from the final exported results.">
+          <article class="story-step" data-pane="chart" data-chart="trajectory" data-kpi="88%" data-label="Slope bias cut" data-note="The smoothed trajectory chart is generated from the local investigation output; the published category counts stay sourced from the final exported results.">
             <span class="story-step__num">03 / 06</span>
             <h4>The correction turns the model output into a usable time series.</h4>
             <p>After harmonization, the analysis can separate stable deprivation from worsening and improving trajectories instead of letting a single year dominate.</p>
             <div class="story-step__meta"><span>22 worsening</span><span>5 improving</span></div>
           </article>
-          <article class="story-step" data-pane="category-map" data-kpi="128 / 2 / 0" data-label="raw exported categories" data-note="This exported diagnostic retains raw category counts. The harmonized 103 / 22 / 5 findings are reported in the sourced table below, not inferred from this image.">
+          <article class="story-step" data-pane="category-map" data-kpi="128 / 2 / 0" data-label="Raw exported categories" data-note="This exported diagnostic retains raw category counts. The harmonized 103 / 22 / 5 findings are reported in the sourced table below, not inferred from this image.">
             <span class="story-step__num">04 / 06</span>
             <h4>The raw export remains a diagnostic, not the harmonized result map.</h4>
             <p>The page keeps this original export visible for auditability while the final harmonized category counts remain clearly separated in the table below.</p>
-            <div class="story-step__meta"><span>raw diagnostic</span><span>261 villages</span></div>
+            <div class="story-step__meta"><span>Raw diagnostic</span><span>261 villages</span></div>
           </article>
-          <article class="story-step" data-pane="chart" data-chart="quintile" data-kpi="Q1-Q5" data-label="economic quintiles" data-note="The chart is generated from the IPKS validation table, showing deprivation scores across calibrated wealth quintiles.">
+          <article class="story-step" data-pane="chart" data-chart="quintile" data-kpi="Q1-Q5" data-label="Economic quintiles" data-note="The chart is generated from the IPKS validation table, showing deprivation scores across calibrated wealth quintiles.">
             <span class="story-step__num">05 / 06</span>
             <h4>The quintile map shows why neighborhood-scale geography matters.</h4>
             <p>City-level summaries hide a patchwork pattern where high- and low-income villages can sit side by side.</p>
-            <div class="story-step__meta"><span>quintile surface</span><span>neighborhood scale</span></div>
+            <div class="story-step__meta"><span>Quintile surface</span><span>Neighborhood scale</span></div>
           </article>
-          <article class="story-step" data-pane="chart" data-chart="ipks" data-kpi="ρ=0.300" data-label="strongest IPKS link" data-note="The satellite proxy aligns most strongly with Social Capital, suggesting it captures spatial-physical deprivation rather than replacing income data.">
+          <article class="story-step" data-pane="chart" data-chart="ipks" data-kpi="ρ=0.300" data-label="Strongest IPKS link" data-note="The satellite proxy aligns most strongly with Social Capital, suggesting it captures spatial-physical deprivation rather than replacing income data.">
             <span class="story-step__num">06 / 06</span>
             <h4>IPKS confirms the proxy is complementary, not a survey substitute.</h4>
             <p>The validation step keeps the interpretation grounded: morphology helps reveal a spatial dimension of deprivation but does not replace official poverty measurement.</p>
@@ -362,12 +361,12 @@
 
 <!-- ===== PAGER ===== -->
 <nav class="cs-pager" aria-label="Project navigation">
-  <a href="project-alphaearth-food.html"><span class="label">Previous project</span><span class="t">←︎ Historical paddy screening in West Java</span></a>
-  <a href="project-cbd.html"><span class="label">Next project</span><span class="t">Indonesia Business Centers (DBSCAN) →︎</span></a>
+  <a href="project-alphaearth-food.html"><span class="label">Previous project</span><span class="t">Historical paddy screening</span></a>
+  <a href="project-cbd.html"><span class="label">Next project</span><span class="t">Indonesia’s business centers</span></a>
 </nav>
 
 <footer class="editorial-footer editorial-shell">
-    <div><strong>Arnan Muflihadi</strong><p>Urban planner &amp; geospatial analyst</p></div>
+    <div><strong>Arnan Muflihadi</strong><p>Urban planner and GIS analyst</p></div>
     <nav aria-label="Footer links">
       <a href="mailto:arnanmuflihadi@gmail.com">Email</a>
       <a href="https://linkedin.com/in/arnan-m-999ab5165">LinkedIn</a>
