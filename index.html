@@ -15,12 +15,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&amp;display=swap">
   <link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=3">
-  <link rel="stylesheet" href="assets/css/cartographic-cut.css?v=7">
+  <link rel="stylesheet" href="assets/css/cartographic-cut.css?v=9">
   <link rel="stylesheet" href="assets/css/cartographic-motion.css?v=1">
+  <link rel="stylesheet" href="assets/css/fragment-hero.css?v=7">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("cm")</script>
   <script defer src="assets/js/cartographic-motion.js?v=1"></script>
-  <script defer src="assets/js/editorial-opening.js?v=2"></script>
-  <script defer src="assets/js/main.js?v=28"></script>
+  <script defer src="assets/js/fragment-hero.js?v=5"></script>
+  <script defer src="assets/js/main.js?v=29"></script>
   <script defer src="assets/js/editorial-project-transition.js?v=3"></script>
   <script defer src="assets/js/editorial-study-index.js?v=1"></script>
 </head>
@@ -37,26 +38,21 @@
     <button class="editorial-theme" type="button" data-theme-toggle hidden><span data-theme-label>Dark</span></button>
   </header>
   <main id="main" class="editorial-shell" tabindex="-1">
-    <section class="cut-hero" aria-labelledby="editorial-title" data-cut-opening>
-      <div class="cut-city" aria-hidden="true"><img src="assets/img/editorial/jakarta-thamrin.jpg" width="1280" height="720" alt="" fetchpriority="high"></div>
-      <h1 id="editorial-title" class="cut-title">
-        <span>Mapping</span>
-        <span>decisions</span>
-        <span>into</span>
-        <span class="cut-title-ending">space.</span>
-      </h1>
-      <a class="cut-hero-map" href="project-transit.html" aria-label="Jakarta transit accessibility case study">
-        <img src="assets/img/editorial/transit-scenario-b.svg" width="700" height="574" alt="" data-cut-cover decoding="async">
-        <span>Jakarta / Transit accessibility <span aria-hidden="true"><svg viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-.1em"><path d="M4 16 16 4M6 4h10v10"/></svg></span></span>
-      </a>
-      <div class="cut-hero-controls">
-        <p>Urban planning and <br>spatial research.</p>
+    <section class="frag-hero" aria-labelledby="editorial-title" data-frag-hero>
+      <div class="frag-field" aria-hidden="true"></div>
+      <div class="frag-copy">
+        <h1 id="editorial-title" class="frag-title">
+          <span class="frag-sr">Mapping decisions into space.</span>
+          <span aria-hidden="true">Mapping</span>
+          <span class="frag-line" aria-hidden="true"><span class="frag-phrase">decisions into space.</span></span>
+        </h1>
+        <p class="frag-lede">Urban planning and spatial research.</p>
         <div class="editorial-actions">
           <a class="editorial-action" href="#selected-work">Explore the work <span aria-hidden="true">→︎</span></a>
           <a class="editorial-link" href="atlas.html">Enter the atlas</a>
         </div>
-        <button class="cut-replay" type="button" data-cut-replay hidden><span aria-hidden="true">↻</span> Replay opening</button>
       </div>
+      <p class="frag-foot"><span data-frag-source>Fragments from six studies</span><button class="frag-pause" type="button" data-frag-pause aria-pressed="false">Pause animation</button></p>
     </section>
 
     <section id="selected-work" class="cut-selected" aria-labelledby="selected-work-title">
@@ -153,7 +149,6 @@
       <a href="contact.html">Contact</a>
       <a href="#top">Back to top</a>
     </nav>
-    <small class="cut-credit"><a href="https://commons.wikimedia.org/wiki/File:View_of_Jakarta_skyline_seen_from_Jalan_Kendal,_Thamrin_(1).jpg">Jakarta photo by Sam Hidayat</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped, monochrome</small>
   </footer>
 </body>
 </html>

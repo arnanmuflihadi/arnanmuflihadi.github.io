@@ -745,3 +745,52 @@ body.cut-study-case[data-project] .cs-section__head h2 {
 @media (prefers-reduced-motion: reduce) {
   .cut-site :is(.cut-art img, .cut-hero-map img, .editorial-nav a::after) { transition: none; }
 }
+
+/* The header follows the scroll. At the top it sits on its ink rule; once the page moves,
+   the rule gives way to a short paper fade, so content softens as it slides under.
+   On phones the wordmark row slides away and only the nav row stays (main.js sets the shift). */
+.cut-site {
+  --cut-fade-h: clamp(20px, 2.6vw, 36px);
+  --cut-stuck-h: 69px;
+}
+.cut-site .editorial-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition: border-color .3s ease, transform .3s var(--cut-ease);
+}
+.cut-site .editorial-header::before,
+.cut-site .editorial-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(50% - 50vw);
+  pointer-events: none;
+}
+.cut-site .editorial-header::before {
+  z-index: -1;
+  top: 0;
+  bottom: 1px;
+  background: var(--paper);
+}
+.cut-site .editorial-header::after {
+  top: 100%;
+  height: var(--cut-fade-h);
+  background: linear-gradient(var(--paper), transparent);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.cut-site .editorial-header.is-stuck { border-color: transparent; }
+.cut-site .editorial-header.is-stuck::before { bottom: 0; }
+.cut-site .editorial-header.is-stuck::after { opacity: 1; }
+.cut-site .editorial-header.is-stuck:not(:focus-within) { transform: translateY(calc(-1 * var(--cut-head-shift, 0px))); }
+
+/* Story maps stick below the header and its fade instead of under them */
+body.cut-site[data-project] .story-visual,
+body.cut-site[data-project] .scrolly-static-visual,
+body.cut-site.editorial-case[data-project] .scrolly-static-visual {
+  top: calc(var(--cut-stuck-h) + var(--cut-fade-h));
+}
+@media (prefers-reduced-motion: reduce) {
+  .cut-site .editorial-header,
+  .cut-site .editorial-header::after { transition: none; }
+}
