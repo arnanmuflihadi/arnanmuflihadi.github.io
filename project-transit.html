@@ -28,7 +28,10 @@
 <meta name="twitter:image" content="https://arnanmuflihadi.github.io/assets/img/editorial/studies/transit.webp">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&amp;display=swap">
   <link rel="stylesheet" href="assets/css/cartographic-editorial.css?v=3">
-  <link rel="stylesheet" href="assets/css/cartographic-cut.css?v=7">
+  <link rel="stylesheet" href="assets/css/cartographic-cut.css?v=11">
+  <link rel="stylesheet" href="assets/css/cartographic-motion.css?v=1">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("cm")</script>
+  <script defer src="assets/js/cartographic-motion.js?v=1"></script>
 </head>
 <body id="top" class="secondary-page case-study-page editorial editorial-case cut-site" data-project="transit">
   <a class="editorial-skip" href="#main">Skip to content</a>
@@ -38,7 +41,7 @@
       <a href="portfolio.html" aria-current="page">Work</a>
       <a href="atlas.html">Atlas</a>
       <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="about.html#contact">Contact</a>
     </nav>
     <button class="editorial-theme" type="button" data-theme-toggle hidden><span data-theme-label>Dark</span></button>
   </header>
@@ -185,12 +188,12 @@
             <p>The full network raises the mean modeled score by 26.6%. Central Jakarta retains the highest scores.</p>
           </article>
 
-          <article class="scrolly-static-step" id="gain" data-scrolly-step data-layer-target="delta" data-state="delta" data-kicker="Accessibility gain" data-control-label="Gain" data-note="Delta score isolates the gain from Mikrotrans by subtracting Scenario A from Scenario B for each urban village." data-legend="Data layer: marginal accessibility impact, Delta = Scenario B minus Scenario A." data-scale="1.06" data-pan-x="-2%" data-pan-y="1%">
+          <article class="scrolly-static-step" id="gain" data-camera="SUKABUMI UTARA|1.75" data-scrolly-step data-layer-target="delta" data-state="delta" data-kicker="Accessibility gain" data-control-label="Gain" data-note="Delta score isolates the gain from Mikrotrans by subtracting Scenario A from Scenario B for each urban village." data-legend="Data layer: marginal accessibility impact, Delta = Scenario B minus Scenario A." data-scale="1.06" data-pan-x="-2%" data-pan-y="1%">
             <h4>Where the feeder network changes the score</h4>
             <p>The Mikrotrans effect is measurable and spatially uneven, improving many villages without eliminating the broader accessibility gap.</p>
           </article>
 
-          <article class="scrolly-static-step" id="score-bands" data-scrolly-step data-layer-target="categories" data-state="categories" data-kicker="Accessibility categories" data-control-label="Score bands" data-note="The category view converts continuous Scenario B scores into interpretable groups for planning discussion." data-legend="Data layer: Scenario B accessibility categories." data-scale="1.02" data-pan-x="0%" data-pan-y="0%">
+          <article class="scrolly-static-step" id="score-bands" data-camera="PONDOK RANGGON|1.4" data-scrolly-step data-layer-target="categories" data-state="categories" data-kicker="Accessibility categories" data-control-label="Score bands" data-note="The category view converts continuous Scenario B scores into interpretable groups for planning discussion." data-legend="Data layer: Scenario B accessibility categories." data-scale="1.02" data-pan-x="0%" data-pan-y="0%">
             <h4>Interpreting the score bands</h4>
             <p>Grouping the score makes the equity pattern easier to read: 32 kelurahan leave the Very Low category, while large low-access areas remain visible.</p>
           </article>
@@ -425,15 +428,15 @@ Score(rw)   = (RawScore / S_max) × 100
   <nav aria-label="Footer links">
     <a href="mailto:arnanmuflihadi@gmail.com">Email</a>
     <a href="https://linkedin.com/in/arnan-m-999ab5165">LinkedIn</a>
+    <a href="https://github.com/arnanmuflihadi">GitHub</a>
     <a href="https://public.tableau.com/app/profile/arnan.muflihadi">Tableau</a>
     <a href="assets/cv.pdf">CV</a>
-    <a href="contact.html">Contact</a>
     <a href="#top">Back to top</a>
   </nav>
   <small class="cut-credit"><a href="https://commons.wikimedia.org/wiki/File:View_of_Jakarta_skyline_seen_from_Jalan_Kendal,_Thamrin_(1).jpg">Jakarta photo by Sam Hidayat</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped, monochrome</small>
 </footer>
 
-<script defer src="assets/js/main.js?v=28"></script>
+<script defer src="assets/js/main.js?v=29"></script>
 <script defer src="assets/js/collapsible.js?v=1"></script>
 <script defer src="assets/js/microinteraction.js?v=1"></script>
 <script defer src="assets/js/scrolly-transit-static.js?v=19"></script>

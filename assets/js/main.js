@@ -189,4 +189,29 @@
     });
   }
 
+  /* Header that follows the scroll: is-stuck once the page moves. On phones the nav sits on a
+     second row, so the header also slides up by the wordmark row and only the nav row stays. */
+  var stickyHeader = document.querySelector(".cut-site .editorial-header");
+  if (stickyHeader) {
+    var headerNav = stickyHeader.querySelector(".editorial-nav");
+    var measureHeader = function () {
+      var shift = headerNav && headerNav.offsetTop > 20 ? headerNav.offsetTop : 0;
+      stickyHeader.style.setProperty("--cut-head-shift", shift + "px");
+      document.body.style.setProperty("--cut-stuck-h", (stickyHeader.offsetHeight - shift) + "px");
+    };
+    var headerStuck = null;
+    var updateHeader = function () {
+      var next = window.scrollY > 8;
+      if (next !== headerStuck) {
+        headerStuck = next;
+        stickyHeader.classList.toggle("is-stuck", next);
+      }
+    };
+    measureHeader();
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    window.addEventListener("resize", measureHeader);
+    window.addEventListener("load", measureHeader);
+  }
+
 })();
